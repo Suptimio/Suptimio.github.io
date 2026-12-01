@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>BLACKOUT – Lösungen (Spoiler)</title>
+  <link rel="stylesheet" href="material.css">
+</head>
+<body>
+  <main>
+    <p class="warning">Spoiler: Hier stehen alle Lösungen. Erst selbst probieren!</p>
+    <h1>BLACKOUT – Lösungen und Lösungshilfen</h1>
+<p>Pro Schritt gibt es im Spiel drei gestufte Lösungshilfen. Stufe 3 verrät jeweils die vollständige Lösung.</p>
+<hr>
+<h2>Sektor 1 · Energiekern (Binärzahlen)</h2>
+<p>Acht Hebel mit den Werten <strong>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</strong>. Die Summe der eingeschalteten Hebel muss exakt dem Zielwert entsprechen.</p>
+<div class="table"><table><thead><tr><th>Generator</th><th>Ziel</th><th>Rechnung</th><th>Hebelmuster</th></tr></thead><tbody><tr><td>I</td><td>9</td><td>8 + 1</td><td><code>00001001</code></td></tr><tr><td>II</td><td>42</td><td>32 + 8 + 2</td><td><code>00101010</code></td></tr><tr><td>III</td><td>76</td><td>64 + 8 + 4</td><td><code>01001100</code></td></tr></tbody></table></div>
+<p><strong>Fragment 1:</strong> <code>01001100</code> (= 76 = <strong>L</strong>)</p>
+<p><strong>Lösungshilfen (für jeden Generator gleich aufgebaut):</strong></p>
+<ol><li>Die Hebel haben die Werte 128 … 1. Die Energie ist die Summe der eingeschalteten Hebel.</li><li>Beim größten Wert beginnen, der noch passt, einschalten, abziehen, mit dem Rest weitermachen.</li><li>Zerlegung + Bitmuster (siehe Tabelle).</li></ol>
+<hr>
+<h2>Sektor 2 · Logikfabrik (Logikgatter)</h2>
+<p>Symbole nach DIN EN 60617: <code>&amp;</code> = UND, <code>≥1</code> = ODER, <code>1</code> mit Kreis = NICHT, <code>=1</code> = XOR.</p>
+<h3>Maschine 1 – Förderband</h3>
+<p>Schaltung: MOTOR = A UND (NICHT B) <strong>Lösung:</strong> A = 1, B = 0</p>
+<p>Hilfen: (1) Erklärung UND/NICHT · (2) A muss 1 sein und hinter dem NICHT muss 1 ankommen · (3) Lösung</p>
+<h3>Maschine 2 – Montageroboter</h3>
+<p>Schaltung: ARM = (A XOR B) UND C · GREIFER = NICHT (B ODER D) – beide müssen leuchten. <strong>Lösung (eindeutig):</strong> A = 1, B = 0, C = 1, D = 0</p>
+<p>Hilfen: (1) Rückwärts bei GREIFER anfangen · (2) B und D müssen 0 sein; XOR muss 1 liefern, C = 1 · (3) Lösung</p>
+<h3>Maschine 3 – Hauptprozessor</h3>
+<p>Schaltung: CPU = [(A ODER B) UND NICHT (A UND B)] UND C – der Teil in eckigen Klammern ist ein aus Grundgattern gebautes XOR. ALARM = B UND C – muss <strong>aus</strong> bleiben. <strong>Lösung (eindeutig):</strong> A = 1, B = 0, C = 1</p>
+<p>Hilfen: (1) Alarm hängt an B UND C · (2) Die drei linken Gatter bilden ein XOR; C = 1, deshalb B = 0 · (3) Lösung</p>
+<p><strong>Fragment 2:</strong> <code>01001111</code> (= 79 = <strong>O</strong>)</p>
+<hr>
+<h2>Sektor 3 · Krypto-Archiv (Caesar-Verschlüsselung)</h2>
+<p><strong>Geheimtext:</strong></p>
+<pre><code>LDPNL KHALU SLILU DLPALY. KHZ WHZZDVYA OLPZZA NLKHLJOAUPZ</code></pre>
+<p><strong>Häufigkeitsanalyse:</strong> Der häufigste Geheimbuchstabe ist <strong>L</strong> (10×). Im Deutschen ist <strong>E</strong> am häufigsten → E wurde zu L verschoben → <strong>Schlüssel = 7</strong>.</p>
+<p><strong>Klartext:</strong></p>
+<pre><code>EWIGE DATEN LEBEN WEITER. DAS PASSWORT HEISST GEDAECHTNIS</code></pre>
+<p><strong>Passwort:</strong> <code>GEDAECHTNIS</code> (auch <code>GEDÄCHTNIS</code> wird akzeptiert, Groß-/Kleinschreibung egal)</p>
+<p>Hilfen: (1) Häufigsten Geheimbuchstaben suchen, er steht wohl für E · (2) L steht für E, Scheibe auf Verschiebung 7 drehen und ablesen · (3) Klartext und Passwort</p>
+<p><strong>Fragment 3:</strong> <code>01000111</code> (= 71 = <strong>G</strong>)</p>
+<hr>
+<h2>Sektor 4 · Router-Knoten (kürzeste Wege)</h2>
+<p>Netz (Verzögerungen in ms):</p>
+<pre><code>Start–Modem 4      Start–Switch 2
+Modem–Satellit 5   Modem–Glasfaser 3
+Switch–Glasfaser 6 Switch–Funkmast 3
+Satellit–Seekabel 4
+Glasfaser–Seekabel 7   Glasfaser–Rechenzentrum 2
+Funkmast–Rechenzentrum 5
+Seekabel–Kernel-Tor 3  Rechenzentrum–Kernel-Tor 6</code></pre>
+<h3>Testpaket 1 (alle Knoten aktiv)</h3>
+<p><strong>Lösung (eindeutig):</strong> Start → Modem → Glasfaser → Rechenzentrum → Kernel-Tor = 4 + 3 + 2 + 6 = <strong>15 ms</strong></p>
+<p>Falle: Der billigste erste Schritt (Switch, 2 ms) führt höchstens zu 16 ms.</p>
+<p>Hilfen: (1) ms addieren, nicht Stationen zählen; frühestmögliche Ankunft je Knoten notieren · (2) Falle über Switch; Modem 4, Glasfaser 7, Rechenzentrum 9 · (3) Lösung</p>
+<h3>Testpaket 2 (Glasfaser ausgefallen)</h3>
+<p><strong>Lösung (zwei gleichwertige Wege, beide werden akzeptiert):</strong></p>
+<ul><li>Start → Modem → Satellit → Seekabel → Kernel-Tor = 4 + 5 + 4 + 3 = <strong>16 ms</strong></li><li>Start → Switch → Funkmast → Rechenzentrum → Kernel-Tor = 2 + 3 + 5 + 6 = <strong>16 ms</strong></li></ul>
+<p>Hilfen: (1) Wege über Glasfaser sind gesperrt · (2) Zwei Routen bleiben – beide ausrechnen · (3) Lösung</p>
+<p>Das Spiel prüft intern mit dem <strong>Dijkstra-Algorithmus</strong>, ob die gewählte Route optimal ist.</p>
+<p><strong>Fragment 4:</strong> <code>01001001</code> (= 73 = <strong>I</strong>)</p>
+<hr>
+<h2>Sektor 5 · Pixelviertel (RGB &amp; Hexadezimal)</h2>
+<p>Hex-Paar → Dezimal: erste Ziffer · 16 + zweite Ziffer (A = 10 … F = 15). Regler in 17er-Schritten (0, 17, 34, … 255).</p>
+<div class="table"><table><thead><tr><th>Schild</th><th>Hex-Code</th><th>Rot</th><th>Grün</th><th>Blau</th></tr></thead><tbody><tr><td>CAFÉ CACHE</td><td><code>#00FFFF</code></td><td>0</td><td>255</td><td>255</td></tr><tr><td>BIT-BAR</td><td><code>#FF8800</code></td><td>255</td><td>136</td><td>0</td></tr><tr><td>PIXELWERK</td><td><code>#9933CC</code></td><td>153</td><td>51</td><td>204</td></tr></tbody></table></div>
+<p>Hilfen: (1) Code in drei Paare zerlegen · (2) Umrechnungsregel mit Beispiel · (3) Werte (siehe Tabelle)</p>
+<p><strong>Fragment 5:</strong> <code>01001110</code> (= 78 = <strong>N</strong>)</p>
+<hr>
+<h2>Finale · KERNEL (ASCII)</h2>
+<div class="table"><table><thead><tr><th>Fragment</th><th>Binär</th><th>Dezimal</th><th>ASCII</th></tr></thead><tbody><tr><td>1</td><td><code>01001100</code></td><td>64 + 8 + 4 = 76</td><td>L</td></tr><tr><td>2</td><td><code>01001111</code></td><td>64 + 8 + 4 + 2 + 1 = 79</td><td>O</td></tr><tr><td>3</td><td><code>01000111</code></td><td>64 + 4 + 2 + 1 = 71</td><td>G</td></tr><tr><td>4</td><td><code>01001001</code></td><td>64 + 8 + 1 = 73</td><td>I</td></tr><tr><td>5</td><td><code>01001110</code></td><td>64 + 8 + 4 + 2 = 78</td><td>N</td></tr></tbody></table></div>
+<p><strong>Anmeldewort:</strong> <code>LOGIN</code></p>
+<p>Hilfen: (1) Fragmente sind Bytes, Stellenwerte wie im Energiekern · (2) Beispiel 01001100 = 76 = L · (3) Lösung</p>
+<p><strong>Hintergrund:</strong> Am 29. Oktober 1969 sollte im ARPANET (Vorläufer des Internets) das Wort „LOGIN“ übertragen werden. Nach „L“ und „O“ stürzte das System ab – die erste Nachricht des Internets war „LO“.</p>
+  </main>
+</body>
+</html>

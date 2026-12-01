@@ -1,0 +1,19 @@
+﻿KITE – Visual Novels (Web-App)
+
+Web-App: internationales Studierendenteam im Software-Engineering-Labor (SS 2026), Hochschule Heilbronn.
+
+Inhalte (Texte, Novels, Bilder, Audio):
+  © 2025 Hochschule Heilbronn / Lab for Social Informatics, Projekt „KITE“,
+  gefördert durch das BMBFSFJ (2023–2025).
+  Lizenz: Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/deed.de
+  Vollständiger Lizenz- und Urheberhinweis: LICENSE_ASSETS.txt
+  Software des ursprünglichen KITE-Projekts: MIT-Lizenz (siehe LICENSE_SOFTWARE.txt)
+
+Schrift: Lato von Łukasz Dziedzic, SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Änderungen für die Web-Demo im Portfolio (nur in dieser Kopie, das Original-Repo bleibt unverändert):
+- index.html: Content-Security-Policy und sandbox-storage.js ergänzt
+- Bildpfade "../Assets/…" → "./Assets/…", weil die Demo in einem Unterordner liegt
+- Fehlende Lato-Schnitte (Light, Bold, Italic …) zeigen auf Lato-Regular
+- Inhalte (Texte, Bilder, Audio, Novels) sind unverändert.

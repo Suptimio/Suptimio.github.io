@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <script src="./sandbox-storage.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLACKOUT – Demo</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Obere Leiste -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo">BLACKOUT</span>
+      <span class="badge">DEMO</span>
+    </div>
+    <div class="topbar-title" id="topbar-title">Minigame-Auswahl</div>
+    <div class="topbar-right">
+      <button class="button small hidden" id="restart-button">↺ Neu starten</button>
+      <button class="button small hidden" id="back-button">◂ Zur Auswahl</button>
+    </div>
+  </header>
+
+  <!-- Bildschirm 1: Auswahl der Minigames -->
+  <main class="screen" id="menu-screen">
+    <p class="kicker">// MINT-RÄTSELSPIEL · DEMO-VERSION</p>
+    <h1 class="big-title">BLACKOUT</h1>
+    <div class="menu-cards" id="menu-cards">
+      <!-- Die Karten werden in main.js erzeugt -->
+    </div>
+  </main>
+
+  <!-- Bildschirm 2: Ein Minigame -->
+  <main class="screen hidden" id="game-screen">
+    <div class="game-area" id="game-area">
+      <!-- Das jeweilige Minigame zeichnet sich hier hinein -->
+    </div>
+  </main>
+
+  <noscript>Diese Demo braucht JavaScript. Bitte Firefox oder Chrome verwenden.</noscript>
+
+  <!--
+    Reihenfolge ist wichtig:
+    1. Jedes Minigame trägt sich in die Liste GAMES ein.
+    2. main.js baut daraus das Menü.
+  -->
+  <script src="js/games/binary.js"></script>
+  <script src="js/games/logic.js"></script>
+  <script src="js/games/caesar.js"></script>
+  <script src="js/games/routing.js"></script>
+  <script src="js/games/colors.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

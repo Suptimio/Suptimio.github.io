@@ -1,0 +1,9 @@
+﻿BLACKOUT – Neustart im Cyberspace
+Online-MINT-Rätselspiel, entstanden im Kurs „MINT-Spiele entwickeln“ an der Hochschule Heilbronn (WS 2026/27).
+
+Autoren: Kevin Ganske & Lukas Alischer
+Lizenz: Es ist (noch) keine Open-Source-Lizenz festgelegt; alle Rechte liegen bei den Autoren.
+Grafiken und Klänge werden im Code erzeugt (SVG, Canvas, Web Audio API). Es gibt keine Fremd-Assets.
+Das Projekt-Canvas basiert auf der Vorlage „The Project Canvas“ von Over the Fence (CC BY-SA 4.0).
+
+Diese Version enthält die fünf Rätsel einzeln (Minigame-Auswahl).

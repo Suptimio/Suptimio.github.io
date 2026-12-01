@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#05070b">
+  <title>Lukas Alischer · Softwareentwickler</title>
+  <meta name="description" content="Lukas Alischer - Software Engineering Student an der HHN und begeistert für Automatisierung und Digitalisierung. Projekte zum Ausprobieren im Browser.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/boot.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="toolbar" id="toolbar">
+    <nav class="toolbar__inner" aria-label="Hauptnavigation">
+      <a class="brand" href="#top" id="brand" aria-label="Zum Anfang">
+        <span class="brand__mark" data-bind="initials">LA</span>
+        <span class="brand__name" data-bind="handle">suptimio.github.io</span>
+      </a>
+
+      <div class="nav" id="nav-menu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#ich" data-section="ich">Ich</a></li>
+          <li class="nav__projects">
+            <button class="nav__link nav__trigger" type="button" id="projects-trigger" aria-expanded="false" aria-controls="projects-menu" data-section="projekte">
+              Projekte
+              <svg class="icon icon--sm nav__chevron" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg>
+            </button>
+            <div class="mega" id="projects-menu" hidden>
+            </div>
+          </li>
+          <li><a class="nav__link" href="#aktivitaet" data-section="aktivitaet">Aktivität</a></li>
+          <li><a class="nav__link" href="#automation" data-section="automation">Automation</a></li>
+          <li><a class="nav__link" href="#ueber" data-section="ueber">Über</a></li>
+          <li><a class="nav__link" href="#quellen" data-section="quellen">Quellen</a></li>
+        </ul>
+      </div>
+
+      <div class="toolbar__actions">
+        <button class="icon-btn icon-btn--wide" type="button" id="palette-open" aria-label="Befehlspalette öffnen (Strg+K)" title="Befehle &amp; Suche (Strg+K)">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg>
+          <kbd class="kbd-hint">Strg K</kbd>
+        </button>
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Zum hellen Design wechseln" title="Hell / Dunkel">
+          <svg class="icon theme-icon theme-icon--sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>
+          <svg class="icon theme-icon theme-icon--moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
+        </button>
+        <div class="picker">
+          <button class="icon-btn" type="button" id="color-toggle" aria-expanded="false" aria-controls="color-panel" aria-label="Akzentfarbe wählen" title="Akzentfarbe">
+            <span class="picker__dot" aria-hidden="true"></span>
+          </button>
+          <div class="popover" id="color-panel" role="dialog" aria-label="Darstellung" hidden>
+            <p class="popover__title">Akzentfarbe</p>
+            <div class="swatches" id="swatches" role="radiogroup" aria-label="Farbvorlagen"></div>
+            <label class="custom-color">
+              <input type="color" id="color-input" value="#3d8bff">
+              <span>Eigene Farbe</span>
+              <code class="mono" id="color-value">#3d8bff</code>
+            </label>
+            <div class="popover__row">
+              <span>Animationen</span>
+              <div class="segmented" role="group" aria-label="Animationen">
+                <button type="button" data-motion="full" aria-pressed="true">An</button>
+                <button type="button" data-motion="reduced" aria-pressed="false">Reduziert</button>
+              </div>
+            </div>
+            <button class="btn btn--ghost btn--sm btn--block" type="button" id="color-reset">Zurücksetzen</button>
+          </div>
+        </div>
+        <button class="icon-btn toolbar__burger" type="button" id="burger" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
+          <svg class="icon icon--open" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg>
+          <svg class="icon icon--close" aria-hidden="true"><use href="assets/icons.svg#i-close"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-label="Intro">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__glow" data-parallax="0.35" aria-hidden="true"></div>
+      <div class="hero__content container" data-parallax="0.18" data-fade>
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-bind="status">Status</span></p>
+        <h1 class="hero__title">
+          <span class="hero__hello">Hi, ich bin</span>
+          <span class="hero__name" data-bind="name" data-scramble>Lukas Alischer</span>
+        </h1>
+        <p class="hero__role"><span data-bind="role">Softwareentwickler</span> für <span class="typer" id="typer">Automatisierung für Everyday Tasks</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero__lead" data-bind="lead"></p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#projekte">
+            Projekte ansehen
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#kontakt">Kontakt</a>
+        </div>
+      </div>
+
+      <div class="algo-dock" id="algo-dock" role="group" aria-label="Hintergrund-Animation" data-fade="0.5">
+        <span class="algo-dock__live" aria-hidden="true"></span>
+        <button class="algo-dock__text" type="button" id="algo-menu-toggle" aria-expanded="false" aria-controls="algo-menu" title="Algorithmus auswählen">
+          <span class="algo-dock__label"><span id="algo-label">Algorithmus</span><svg class="icon icon--sm algo-dock__chevron" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></span>
+          <span class="algo-dock__stat mono" id="algo-stat"></span>
+        </button>
+        <div class="algo-menu" id="algo-menu" hidden>
+          <p class="algo-menu__title">Hintergrund wählen</p>
+          <ul></ul>
+        </div>
+        <button class="dock-btn" type="button" id="algo-pause" aria-label="Animation pausieren" title="Pause">
+          <svg class="icon icon--sm dock-icon--pause" aria-hidden="true"><use href="assets/icons.svg#i-pause"/></svg>
+          <svg class="icon icon--sm dock-icon--play" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg>
+        </button>
+        <button class="dock-btn" type="button" id="algo-next" aria-label="Nächster Algorithmus" title="Nächster Algorithmus">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-skip"/></svg>
+        </button>
+        <span class="algo-dock__sep" aria-hidden="true"></span>
+        <button class="dock-btn dock-btn--label" type="button" id="algo-life" title="Game of Life selbst zeichnen">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-grid"/></svg>
+          <span>Life</span>
+        </button>
+        <button class="dock-btn dock-btn--label" type="button" id="algo-snake" title="Snake spielen">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-gamepad"/></svg>
+          <span>Snake</span>
+        </button>
+        <button class="dock-btn dock-btn--label" type="button" id="algo-blocks" title="Blockstapel spielen">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-blocks"/></svg>
+          <span>Blöcke</span>
+        </button>
+        <button class="dock-btn dock-btn--label" type="button" id="algo-signal" title="Signalfolge spielen (Merkspiel)">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-signal"/></svg>
+          <span>Signal</span>
+        </button>
+      </div>
+
+      <div class="game-hud snake-hud" id="snake-hud" hidden>
+        <div class="game-hud__stats mono"><span>Score <b id="snake-score">0</b></span><span>Best <b id="snake-best">0</b></span></div>
+        <p class="game-hud__hint" id="snake-hint">Pfeiltasten / WASD · Wischen auf Mobilgeräten · <kbd>Esc</kbd> beendet</p>
+        <button class="btn btn--ghost btn--sm" type="button" id="snake-exit">Beenden</button>
+      </div>
+
+      <div class="life-dock" id="life-hud" hidden>
+        <div class="life-panel" id="life-panel" role="group" aria-label="Game of Life – Werkzeuge">
+          <div class="life-panel__head">
+            <div class="game-hud__stats mono"><span>Gen <b id="life-gen">0</b></span><span>Zellen <b id="life-pop">0</b></span></div>
+            <div class="life-panel__actions">
+              <button class="dock-btn life-panel__play is-running" type="button" id="life-play" aria-pressed="true" aria-label="Pause (Leertaste)" title="Pause / weiter (Leertaste)">
+                <svg class="icon icon--sm life-icon--play" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg>
+                <svg class="icon icon--sm life-icon--pause" aria-hidden="true"><use href="assets/icons.svg#i-pause"/></svg>
+              </button>
+              <button class="dock-btn" type="button" id="life-random" aria-label="Zufällig füllen (R)" title="Zufällig füllen (R)">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-dice"/></svg>
+              </button>
+              <button class="dock-btn" type="button" id="life-clear" aria-label="Alles leeren (C)" title="Alles leeren (C)">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-trash"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="life-panel__label">Werkzeug <span>Muster bleiben nach dem Setzen in der Hand</span></p>
+          <div class="life-tools" id="life-tools" role="group" aria-label="Werkzeug wählen"></div>
+          <div class="life-panel__foot">
+            <label class="life-speed">
+              <span class="mono">Tempo</span>
+              <input type="range" id="life-speed" min="1" max="30" step="1" value="10" aria-label="Generationen pro Sekunde">
+              <output class="mono" id="life-speed-value" for="life-speed">10/s</output>
+            </label>
+            <button class="btn btn--ghost btn--sm" type="button" id="life-exit">Beenden</button>
+          </div>
+          <p class="game-hud__hint">Klicken &amp; ziehen zeichnet · <kbd>Esc</kbd> / Rechtsklick legt ein Muster ab · <kbd>Esc</kbd> beendet</p>
+        </div>
+        <div class="life-dock__row">
+          <button class="life-bubble is-running" type="button" id="life-bubble" aria-expanded="true" aria-controls="life-panel" aria-label="Werkzeuge einfahren" title="Werkzeuge ein-/ausfahren">
+            <svg class="icon life-bubble__icon life-bubble__icon--tools" aria-hidden="true"><use href="assets/icons.svg#i-grid"/></svg>
+            <svg class="icon life-bubble__icon life-bubble__icon--close" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg>
+          </button>
+          <button class="life-held" type="button" id="life-held" title="Muster ablegen" hidden></button>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#ich" aria-label="Weiter nach unten" data-fade="0.3"><span></span></a>
+    </section>
+
+    <section class="section" id="ich" aria-labelledby="ich-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>01</span> Ich</p>
+          <h2 id="ich-title" data-scramble>Wer hier baut</h2>
+        </header>
+
+        <div class="about">
+          <div class="about__text reveal">
+            <div class="prose" id="about-text"></div>
+            <dl class="facts" id="facts"></dl>
+            <div class="about__actions" id="about-actions"></div>
+          </div>
+
+          <div class="reveal">
+          <div class="terminal" id="terminal" data-tilt>
+            <div class="terminal__bar">
+              <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal__title mono">~/portfolio — zsh</span>
+            </div>
+            <div class="terminal__body mono" id="terminal-output" role="log" aria-live="polite" aria-label="Terminal-Ausgabe"></div>
+            <form class="terminal__prompt mono" id="terminal-form" autocomplete="off">
+              <label for="terminal-input"><span class="terminal__ps1">gast@portfolio</span><span class="terminal__path">:~$</span></label>
+              <input id="terminal-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Befehl eingeben (help für Hilfe)" placeholder="help">
+            </form>
+          </div>
+          </div>
+        </div>
+
+        <div class="stats reveal" id="stats"></div>
+
+        <div class="two-col">
+          <div>
+            <h3 class="sub-title reveal">Werdegang</h3>
+            <ol class="timeline" id="timeline"></ol>
+          </div>
+          <div>
+            <h3 class="sub-title reveal">Werkzeugkasten</h3>
+            <p class="muted reveal">Klick auf eine Technologie, um passende Projekte zu sehen.</p>
+            <div class="skills" id="skills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" id="ticker" aria-hidden="true"></div>
+
+    <section class="section section--alt" id="projekte" aria-labelledby="projekte-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>02</span> Projekte</p>
+          <h2 id="projekte-title" data-scramble>Dinge, die ich gebaut habe</h2>
+          <p class="lead">Klick auf ein Projekt: Es wird hier gestartet und läuft direkt auf der Seite, ohne Umweg über GitHub.</p>
+        </header>
+        <div class="filters reveal" id="filters" role="toolbar" aria-label="Projekte filtern"></div>
+        <p class="filter-note" id="filter-note" hidden></p>
+        <div class="projects" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="aktivitaet" aria-labelledby="aktivitaet-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>03</span> Aktivität</p>
+          <h2 id="aktivitaet-title" data-scramble>Was gerade passiert</h2>
+          <p class="lead">Öffentliche Aktivität von GitHub, alle 3 Stunden als Snapshot aktualisiert.</p>
+        </header>
+        <div class="activity" id="activity" aria-busy="true">
+          <div class="activity__loading muted">Lade Aktivität …</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="automation" aria-labelledby="automation-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>04</span> Automation</p>
+          <h2 id="automation-title" data-scramble>Was sich wiederholt, wird automatisiert</h2>
+          <p class="lead">Automatisierung und Digitalisierung machen mir am meisten Spaß: Abläufe, die vorher Handarbeit waren, laufen danach von selbst. Diese Seite ist selbst ein Beispiel dafür.</p>
+        </header>
+
+        <div class="auto">
+          <article class="panel auto__pipeline reveal" aria-labelledby="pipeline-title">
+            <div class="panel__head">
+              <h3 class="panel__title" id="pipeline-title">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-flow"/></svg>
+                So aktualisiert sich diese Seite
+              </h3>
+              <span class="panel__meta" id="pipeline-meta"></span>
+            </div>
+            <ol class="pipeline" id="pipeline-steps"></ol>
+            <div class="pipeline__log mono" id="pipeline-log" role="log" aria-live="polite" aria-label="Pipeline-Protokoll">
+              <p class="pl-dim">Klick auf „Pipeline abspielen“, um die Schritte des GitHub-Workflows nachzuverfolgen.</p>
+            </div>
+            <div class="pipeline__foot">
+              <button class="btn btn--primary btn--sm" type="button" id="pipeline-run">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg>
+                Pipeline abspielen
+              </button>
+              <span class="muted mono" id="pipeline-next"></span>
+            </div>
+          </article>
+
+          <article class="panel auto__calc reveal" aria-labelledby="calc-title">
+            <div class="panel__head">
+              <h3 class="panel__title" id="calc-title">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-clock"/></svg>
+                Lohnt sich das?
+              </h3>
+              <span class="panel__meta">gerechnet auf 5 Jahre</span>
+            </div>
+            <p class="muted auto__intro">Wie viel Zeit darf man ins Automatisieren stecken, bevor es sich nicht mehr lohnt? Stell ein, wie oft eine Aufgabe anfällt und wie viel Zeit die Automation jedes Mal spart.</p>
+            <div class="calc" id="calc"></div>
+          </article>
+        </div>
+
+        <article class="panel flow reveal" aria-labelledby="flow-title">
+          <div class="panel__head">
+            <h3 class="panel__title" id="flow-title">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-branch"/></svg>
+              Workflow: Rechnungseingang
+            </h3>
+            <span class="panel__meta">Beispiel · läuft nur in deinem Browser</span>
+          </div>
+          <p class="muted auto__intro">So sieht Digitalisierung im Büro aus: Ein Workflow, wie man ihn mit n8n oder Zapier baut, übernimmt den Rechnungseingang. Schick eine Beispiel-Mail los und klick danach auf einen Knoten, um zu sehen, welche Daten er erzeugt hat.</p>
+          <div class="flow__mails" id="flow-mails" role="group" aria-label="Beispiel-Mail losschicken"></div>
+          <div class="flow__canvas" id="flow-canvas"></div>
+          <div class="flow__bottom">
+            <div class="flow__inspect" id="flow-inspect"></div>
+            <div class="flow__side" id="flow-side"></div>
+          </div>
+        </article>
+
+        <h3 class="sub-title auto__examples-title reveal">Wo ich schon automatisiert und digitalisiert habe</h3>
+        <div class="auto-examples" id="auto-examples"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="ueber" aria-labelledby="ueber-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>05</span> Über</p>
+          <h2 id="ueber-title" data-scramble>Über diese Seite</h2>
+        </header>
+
+        <div class="features">
+          <article class="feature reveal">
+            <svg class="icon icon--lg" aria-hidden="true"><use href="assets/icons.svg#i-box"/></svg>
+            <h3>Demos in der Sandbox</h3>
+            <p>Jede Projekt-Demo läuft in einem abgeschotteten <code>iframe</code> ohne Zugriff auf diese Seite.</p>
+          </article>
+          <article class="feature reveal">
+            <svg class="icon icon--lg" aria-hidden="true"><use href="assets/icons.svg#i-branch"/></svg>
+            <h3>GitHub-Snapshot</h3>
+            <p>Eine GitHub Action holt alle 3 Stunden die öffentliche Aktivität und legt sie als JSON ab. Dein Browser spricht nicht mit der GitHub-API.</p>
+          </article>
+        </div>
+
+        <div class="two-col two-col--top">
+          <div class="reveal">
+            <h3 class="sub-title">Tastenkürzel</h3>
+            <dl class="shortcuts">
+              <div><dt><kbd>Strg</kbd> <kbd>K</kbd> / <kbd>/</kbd></dt><dd>Befehlspalette &amp; Suche</dd></div>
+              <div><dt><kbd>T</kbd></dt><dd>Hell / Dunkel</dd></div>
+              <div><dt><kbd>Esc</kbd></dt><dd>Schließen / Spiel beenden / Terminal verlassen</dd></div>
+              <div><dt><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd></dt><dd>Snake, Blockstapel und Signalfolge steuern</dd></div>
+              <div><dt><kbd>Leertaste</kbd> <kbd>R</kbd> <kbd>C</kbd></dt><dd>Life-Editor: Pause/weiter, Zufall, Leeren</dd></div>
+            </dl>
+          </div>
+          <div class="reveal">
+            <h3 class="sub-title">Versteckte Dinge</h3>
+            <div class="eggs" id="eggs">
+              <details>
+                <summary>Was läuft da im Hintergrund?</summary>
+                <p>Acht Algorithmen wechseln sich im Intro ab: zwei Labyrinth-Generatoren (DFS und Prim), A*- und Breitensuche, 14 Sortierverfahren (von Quick- bis Pancakesort), Langtons Ameise, elementare zelluläre Automaten und Conway's Game of Life. Ein Klick auf den Namen unten links öffnet die Auswahl.</p>
+              </details>
+              <details>
+                <summary>Gibt es ein Spiel?</summary>
+                <p>Sogar vier, direkt auf dem Hintergrund-Raster: Snake, Blockstapel (fallende Blöcke, volle Zeilen verschwinden), Signalfolge (ein Merkspiel) und ein Game-of-Life-Editor, in dem du eigene Muster zeichnest. Starten über die Buttons im Intro, im Terminal mit <code>snake</code>, <code>blocks</code>, <code>signal</code> oder <code>life</code>, oder mit einem sehr bekannten Cheat-Code.</p>
+              </details>
+              <details>
+                <summary>Und sonst?</summary>
+                <p>Probier im Terminal mal <code>sudo</code>, <code>hire</code> oder <code>color</code>. Und klick ein paar Mal schnell hintereinander auf das Logo.</p>
+              </details>
+            </div>
+            <p class="egg-counter muted mono" id="egg-counter"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="container contact__inner reveal">
+        <p class="kicker"><span>→</span> Kontakt</p>
+        <h2 id="kontakt-title" class="contact__title" data-scramble>Lass uns reden.</h2>
+        <p class="lead" data-bind="contactText"></p>
+        <div class="contact__actions" id="contact-actions"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="quellen" aria-labelledby="quellen-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>06</span> Quellen</p>
+          <h2 id="quellen-title" data-scramble>Quellen &amp; Credits</h2>
+          <p class="lead">Woher die Ideen und Bausteine stammen und unter welchen Lizenzen sie stehen.</p>
+        </header>
+        <div class="sources">
+          <div class="source-group reveal">
+            <h3>Algorithmen im Hintergrund</h3>
+            <ul>
+              <li><a href="https://en.wikipedia.org/wiki/Maze_generation_algorithm" target="_blank" rel="noopener noreferrer">Maze generation algorithm (Randomized DFS)</a> <span>Wikipedia</span></li>
+              <li><a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html" target="_blank" rel="noopener noreferrer">Introduction to the A* Algorithm</a> <span>Red Blob Games</span></li>
+              <li><a href="https://en.wikipedia.org/wiki/Maze_generation_algorithm#Iterative_randomized_Prim's_algorithm_(without_stack,_without_sets)" target="_blank" rel="noopener noreferrer">Randomized Prim (Labyrinth)</a> <span>Wikipedia</span></li>
+              <li><a href="https://en.wikipedia.org/wiki/Breadth-first_search" target="_blank" rel="noopener noreferrer">Breitensuche (BFS)</a> <span>Wikipedia</span></li>
+              <li><a href="https://en.wikipedia.org/wiki/Sorting_algorithm" target="_blank" rel="noopener noreferrer">Sortierverfahren: Quick-, Merge-, Heap-, Radix-, Pancake-, Cyclesort u. a.</a> <span>Wikipedia; Shellsort-Lückenfolge nach Ciura (2001)</span></li>
+              <li><a href="https://en.wikipedia.org/wiki/Langton%27s_ant" target="_blank" rel="noopener noreferrer">Langtons Ameise</a> <span>Wikipedia</span></li>
+              <li><a href="https://mathworld.wolfram.com/ElementaryCellularAutomaton.html" target="_blank" rel="noopener noreferrer">Elementare zelluläre Automaten</a> <span>Wolfram MathWorld</span></li>
+              <li><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener noreferrer">Conway's Game of Life</a> <span>Wikipedia</span></li>
+              <li><a href="https://conwaylife.com/wiki/Main_Page" target="_blank" rel="noopener noreferrer">Muster: Gleiterkanone, Pulsar, Eichel …</a> <span>LifeWiki</span></li>
+              <li><a href="https://en.wikipedia.org/wiki/Snake_(video_game_genre)" target="_blank" rel="noopener noreferrer">Snake (Genre)</a> <span>Wikipedia</span></li>
+            </ul>
+          </div>
+          <div class="source-group reveal">
+            <h3>Eingebettete Demos</h3>
+            <ul>
+              <li><a href="demos/viewlive/LICENSE.txt" target="_blank" rel="noopener">ViewLive</a> <span>Zlib-Lizenz</span></li>
+              <li><a href="demos/viewlive/THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">ViewLive: Drittanbieter-Lizenzen</a> <span>KaTeX, Prism, Tree-sitter, jsPDF, html2canvas u. a. (MIT), pako (MIT + Zlib), DOMPurify (MPL-2.0 oder Apache-2.0)</span></li>
+              <li><a href="demos/kite/NOTICE.txt" target="_blank" rel="noopener">KITE · Visual Novels</a> <span>Inhalte © Hochschule Heilbronn / Lab for Social Informatics, Projekt KITE, gefördert vom BMBFSFJ, <a href="demos/kite/LICENSE_ASSETS.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a>; Schrift Lato (SIL OFL 1.1)</span></li>
+              <li><a href="demos/blackout/NOTICE.txt" target="_blank" rel="noopener">BLACKOUT</a> <span>© Kevin Ganske &amp; Lukas Alischer; Grafiken und Klänge im Code erzeugt</span></li>
+              <li><a href="https://overthefence.com.de/" target="_blank" rel="noopener noreferrer">The Project Canvas</a> <span>Vorlage für das BLACKOUT-Projekt-Canvas, Over the Fence, CC BY-SA 4.0</span></li>
+            </ul>
+          </div>
+          <div class="source-group reveal">
+            <h3>Diese Seite</h3>
+            <ul>
+              <li><span class="source-plain">Code, Icons, Animationen</span> <span>eigene Arbeit, keine Fremdbibliotheken</span></li>
+              <li><span class="source-plain">Schriften</span> <span>Systemschriften des Geräts, nichts wird nachgeladen</span></li>
+              <li><a href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer">GitHub REST API</a> <span>Datenquelle für „Aktivität“</span></li>
+              <li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a> <span>Referenz für Web-APIs</span></li>
+              <li><a href="https://xkcd.com/1205/" target="_blank" rel="noopener noreferrer">xkcd 1205 „Is It Worth the Time?“</a> <span>Idee für „Lohnt sich das?“, Randall Munroe; Rechnung und Darstellung eigene Umsetzung</span></li>
+              <li><a href="https://n8n.io/" target="_blank" rel="noopener noreferrer">n8n</a> <span>Vorbild für den Workflow-Editor; Firmen und Mails im Beispiel sind erfunden</span></li>
+            </ul>
+          </div>
+          <div class="source-group reveal">
+            <h3>Rechtliches</h3>
+            <ul>
+              <li><a href="datenschutz.html">Datenschutzerklärung</a></li>
+              <li><span class="source-plain">Marken</span> <span>GitHub, VS Code, Java, n8n und Zapier sind Marken ihrer jeweiligen Inhaber. Diese Seite ist mit ihnen nicht verbunden.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> <span data-bind="name">Lukas Alischer</span></p>
+      <nav class="footer__links" aria-label="Rechtliches">
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="#quellen">Quellen</a>
+        <a href="#top">Nach oben ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="pd-title">
+    <div class="pd">
+      <header class="pd__head">
+        <div class="pd__meta">
+          <span class="badge" id="pd-category"></span>
+          <span class="badge badge--status" id="pd-status"></span>
+        </div>
+        <h2 class="pd__title" id="pd-title"></h2>
+        <button class="icon-btn pd__close" type="button" id="pd-close" aria-label="Schließen">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-close"/></svg>
+        </button>
+      </header>
+      <div class="pd__body">
+        <div class="stage" id="stage">
+          <div class="stage__bar">
+            <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="stage__variants" id="stage-variants" role="group" aria-label="Demo-Version" hidden></div>
+            <span class="stage__url mono" id="stage-url"></span>
+            <div class="stage__actions">
+              <button class="dock-btn" type="button" id="stage-rebuild" aria-label="Neu bauen" title="Neu bauen">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-refresh"/></svg>
+              </button>
+              <button class="dock-btn" type="button" id="stage-full" aria-label="Vollbild" title="Vollbild">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg>
+              </button>
+              <a class="dock-btn" id="stage-newtab" href="#" target="_blank" rel="noopener" aria-label="In neuem Tab öffnen" title="In neuem Tab öffnen">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-external"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="stage__screen">
+            <div class="buildlog mono" id="buildlog" role="log" aria-live="polite" aria-label="Build-Ausgabe"></div>
+            <div class="stage__frame" id="stage-frame"></div>
+          </div>
+        </div>
+        <aside class="pd__info" id="pd-info"></aside>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="palette" id="palette" aria-label="Befehlspalette">
+    <div class="palette__box">
+      <div class="palette__search">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg>
+        <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Wohin? Projekte, Theme, Snake …" spellcheck="false" autocomplete="off">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette__list" id="palette-list" role="listbox" aria-label="Befehle"></ul>
+      <p class="palette__foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> wählen</span><span><kbd>↵</kbd> ausführen</span></p>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Die interaktiven Teile dieser Seite (Projekte, Demos, Aktivität) benötigen JavaScript.</div>
+  </noscript>
+</body>
+</html>

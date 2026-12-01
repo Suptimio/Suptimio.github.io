@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>BLACKOUT – Dokumentation &amp; Anleitung</title>
+  <link rel="stylesheet" href="material.css">
+</head>
+<body>
+  <main>
+    
+    <h1>BLACKOUT – Neustart im Cyberspace</h1>
+<p>Ein Online-MINT-Rätselspiel für „MINT-Spiele entwickeln“ (Hochschule Heilbronn, WS 2026/27).</p>
+<blockquote><strong>Hinweis:</strong> Der Spielname „BLACKOUT“ ist ein Arbeitstitel und muss noch mit Prof. König-Birk abgesprochen werden. Siehe Abschnitt <em>Spielname ändern</em>.</blockquote>
+<hr>
+<h2>1. Geschichte</h2>
+<p>Der Cyberspace ist kein abstraktes Netz, sondern eine <strong>Stadt</strong>, in der Daten wie Menschen leben. Ein gewaltiger Sonnensturm verursacht den <strong>Großen Blackout</strong>: Alle Sektoren fallen aus, und ohne Strom und Verbindung verblassen die Bewohner langsam zu Rauschen.</p>
+<p>Die Spielerinnen und Spieler sind <strong>Ping</strong>, ein kleines Datenpaket – das Einzige, das sich noch bewegen kann. Die alte Systemroutine <strong>ARIA</strong> begleitet sie. Im Zentrum liegt der <strong>KERNEL</strong>, der das Internet neu starten kann – doch er verlangt ein Anmeldewort, das in fünf Fragmente zerlegt in den fünf Sektoren der Stadt liegt.</p>
+<h2>2. Eckdaten</h2>
+<div class="table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Zielgruppe</strong></td><td>ab ca. 12 Jahren (Klasse 7+), auch Erwachsene</td></tr><tr><td><strong>Spieldauer</strong></td><td>ca. 30–45 Minuten</td></tr><tr><td><strong>Spieler</strong></td><td>1–4 Personen an einem Gerät (gemeinsam rätseln)</td></tr><tr><td><strong>Benötigt</strong></td><td>Firefox oder Chrome, Maus/Touchpad, optional Papier &amp; Stift, optional Lautsprecher</td></tr></tbody></table></div>
+<h2>3. Spielanleitung</h2>
+<ol><li><strong>Neues Spiel</strong> starten. Nach dem Intro erscheint die <strong>Netzkarte</strong>.</li><li>Einen Sektor anklicken und <strong>„Sektor betreten“</strong> wählen. Die Sektoren werden der Reihe nach freigeschaltet.</li><li>In jedem Sektor erklärt eine Figur ihr Problem. Das Rätsel wird direkt im Hauptbereich gelöst.</li><li>Links stehen der <strong>Auftrag</strong> und die <strong>Lösungshilfen</strong>: Pro Schritt gibt es drei Hinweise. Der dritte verrät die Lösung (mit Sicherheitsabfrage).</li><li>Für jeden reparierten Sektor gibt es ein <strong>Neustart-Fragment</strong> (oben rechts sichtbar) und einen Eintrag im <strong>Wissensarchiv</strong>.</li><li>Mit allen fünf Fragmenten wird im <strong>KERNEL</strong> das Anmeldewort eingegeben → das Internet startet neu.</li><li>Am Ende werden Spielzeit und genutzte Hinweise angezeigt.</li></ol>
+<p><strong>Steuerung:</strong> Alles per Mausklick. Dialoge mit Klick, Leertaste oder Enter weiterschalten. Esc schließt Fenster.</p>
+<p><strong>Beenden &amp; Zurücksetzen:</strong> Über <em>Menü → Spiel beenden &amp; zurücksetzen</em> (oder den Button am Spielende) werden Cookie und lokaler Speicher gelöscht, und das Spiel startet wieder im Anfangszustand.</p>
+<h2>4. Die Rätsel im Überblick</h2>
+<div class="table"><table><thead><tr><th>#</th><th>Sektor</th><th>Figur</th><th>MINT-Thema</th><th>Aufgabe</th></tr></thead><tbody><tr><td>1</td><td>Energiekern</td><td>Watt</td><td>Binärzahlen</td><td>8 Hebel (128…1) so schalten, dass 3 Generatoren exakt 9, 42 und 76 Einheiten bekommen</td></tr><tr><td>2</td><td>Logikfabrik</td><td>Bool</td><td>Logikgatter (UND, ODER, NICHT, XOR)</td><td>3 Schaltungen: Schalter so setzen, dass die Lampen leuchten (und der Alarm aus bleibt)</td></tr><tr><td>3</td><td>Krypto-Archiv</td><td>Krypta</td><td>Verschlüsselung (Caesar), Häufigkeitsanalyse</td><td>Schlüssel per Häufigkeitsanalyse finden, Notiz mit Chiffrierscheibe entschlüsseln, Passwort eingeben</td></tr><tr><td>4</td><td>Router-Knoten</td><td>Hop</td><td>Netzwerke, Graphen, kürzeste Wege</td><td>Paket auf dem schnellsten Weg zum Ziel schicken; danach fällt ein Knoten aus → neu routen</td></tr><tr><td>5</td><td>Pixelviertel</td><td>Pixel</td><td>RGB-Farbmischung, Hexadezimalsystem</td><td>Hex-Farbcodes in Dezimalwerte umrechnen und an Reglern einstellen</td></tr><tr><td>★</td><td>KERNEL</td><td>ARIA / KERNEL</td><td>ASCII-Code</td><td>5 Fragmente (Bytes) → Dezimal → Buchstaben → Anmeldewort</td></tr></tbody></table></div>
+<p>Die Rätsel bauen aufeinander auf: Das Binärwissen aus Sektor 1 wird im Finale wieder gebraucht.</p>
+<p>Lösungen und alle Lösungshilfen: siehe <strong><code>LOESUNGEN.md</code></strong>.</p>
+<h2>5. Aufbauanleitung / Installation</h2>
+<p>Das Spiel ist eine <strong>rein statische Webseite</strong> (HTML, CSS, JavaScript, nur clientseitig). Es braucht keinen Server-Code, keine Datenbank und keine Internetverbindung.</p>
+<p><strong>Auf einem Webserver:</strong></p>
+<ol><li>Den kompletten Ordner <code>blackout/</code> auf einen beliebigen Webserver kopieren, sodass er erreichbar ist unter <code>https://&lt;beliebige-domain&gt;/blackout/</code>.</li><li>Im Browser <code>https://&lt;domain&gt;/blackout/</code> (bzw. <code>/blackout/index.html</code>) öffnen.</li></ol>
+<p><strong>Lokal testen:</strong></p>
+<ul><li>Doppelklick auf <code>index.html</code> funktioniert (in Chrome wird der Spielstand dann im localStorage statt im Cookie gespeichert, weil Chrome für <code>file://</code> keine Cookies erlaubt).</li><li>Oder: im Elternordner <code>python3 -m http.server 8000</code> ausführen und <code>http://localhost:8000/blackout/</code> öffnen.</li></ul>
+<h2>6. Einhaltung der Randbedingungen (Online-Game)</h2>
+<div class="table"><table><thead><tr><th>Vorgabe</th><th>Umsetzung</th></tr></thead><tbody><tr><td>Statische Webseite, serverunabhängig</td><td>Nur HTML/CSS/JS-Dateien, keine Serverlogik</td></tr><tr><td>Nur HTML, CSS, JavaScript (clientseitig)</td><td>✔ – kein TypeScript, kein Build-Schritt, keine Frameworks</td></tr><tr><td>Keine externen Referenzen/Abhängigkeiten</td><td>✔ – keine CDNs, keine Webfonts, keine Bilder von außen. Grafiken sind SVG/Canvas im Code, Sounds werden per Web Audio API erzeugt</td></tr><tr><td>Cookies erlaubt</td><td>Spielstand im Cookie <code>blackout_save</code> (Pfad = erstes Pfadsegment), zusätzlich localStorage als Fallback</td></tr><tr><td>Spiel beendbar, zurück in Anfangszustand</td><td>Button „Spiel beenden &amp; zurücksetzen“ löscht Cookie + localStorage und lädt neu</td></tr><tr><td>Erstes Pfadsegment = Spielname (auch Ressourcen)</td><td>Alle Dateien liegen im Ordner <code>blackout/</code> und werden <strong>relativ</strong> eingebunden (<code>css/…</code>, <code>js/…</code>, <code>img/…</code>)</td></tr><tr><td>Domain-unabhängig</td><td>Keine absoluten URLs</td></tr><tr><td>Browser: Firefox und Chrome</td><td>Getestet mit Chromium; nur Standard-Webtechnik (Canvas 2D, SVG, Web Audio)</td></tr></tbody></table></div>
+<h2>7. Spielname ändern</h2>
+<ol><li>Ordner <code>blackout/</code> umbenennen (z. B. in <code>datenrettung/</code>).</li><li>In <code>js/storage.js</code> die Zeile <code>BO.GAME_ID = 'blackout';</code> anpassen (Name von Cookie/Speicher).</li><li>Optional: Titel in <code>index.html</code> (<code>&lt;title&gt;</code>, <code>&lt;h1 … data-text=&quot;…&quot;&gt;</code>) und Logo-Text anpassen.</li></ol>
+<p>Alle Pfade sind relativ – sonst muss nichts geändert werden.</p>
+<h2>8. Dateistruktur</h2>
+<pre><code>blackout/
+├── index.html               Einstiegspunkt, alle Bildschirme
+├── css/style.css            Gestaltung (Neon-/Cyberspace-Look)
+├── img/favicon.svg
+├── js/
+│   ├── storage.js           Speicherstand (Cookie + localStorage), Reset
+│   ├── audio.js             Synthesizer-Sounds (Web Audio API)
+│   ├── background.js        Animierte Stadt im Hintergrund (Canvas)
+│   ├── characters.js        Figuren und ihre SVG-Avatare
+│   ├── ui.js                Bildschirme, Dialoge, Fenster, Meldungen
+│   ├── story.js             Intro, Kommentare, Finale-Texte
+│   ├── main.js              Spielablauf, Netzkarte, Hinweise, Menü, Ende
+│   └── puzzles/
+│       ├── p1_binary.js     Sektor 1: Binärzahlen
+│       ├── p2_logic.js      Sektor 2: Logikgatter
+│       ├── p3_caesar.js     Sektor 3: Caesar-Verschlüsselung
+│       ├── p4_routing.js    Sektor 4: Kürzeste Wege (inkl. Dijkstra zur Prüfung)
+│       ├── p5_rgb.js        Sektor 5: RGB &amp; Hexadezimal
+│       └── finale.js        KERNEL: ASCII
+├── README.md                diese Datei
+└── LOESUNGEN.md             Lösungen &amp; Lösungshilfen</code></pre>
+<p>Jedes Rätsel ist ein eigenes Modul mit gleicher Schnittstelle (<code>intro</code>, <code>outro</code>, <code>task</code>, <code>hints</code>, <code>mount</code>, <code>unmount</code>, <code>knowledge</code>). Neue Rätsel lassen sich so leicht ergänzen oder austauschen.</p>
+<h2>9. Team</h2>
+<p><em>[Namen eintragen]</em> – Platzhalter auch im Abspann (<code>js/main.js</code>, Funktion <code>showEnd</code>).</p>
+  </main>
+</body>
+</html>

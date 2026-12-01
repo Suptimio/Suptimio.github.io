@@ -1,0 +1,41 @@
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  --vscode-font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --vscode-font-size: 13px;
+  --vscode-editor-font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --vscode-markdown-font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body.vscode-dark {
+  background: #0c1018;
+  color: #d6deeb;
+  --vscode-editor-background: #0c1018;
+  --vscode-editor-foreground: #d6deeb;
+  --vscode-descriptionForeground: #8f9bb0;
+  --vscode-widget-border: #273246;
+  --vscode-panel-border: #273246;
+  --vscode-textLink-foreground: #6aa6ff;
+  --vscode-textPreformat-foreground: #e2c08d;
+  --vscode-textPreformat-background: #1a2230;
+  --vscode-textCodeBlock-background: #111723;
+  --vscode-textBlockQuote-border: #3d8bff;
+  --vscode-textBlockQuote-background: #111723;
+  --vscode-editor-selectionBackground: #264b80;
+}
+body.vscode-light {
+  background: #f3f6fb;
+  color: #1f2937;
+  --vscode-editor-background: #ffffff;
+  --vscode-editor-foreground: #1f2937;
+  --vscode-descriptionForeground: #5b6779;
+  --vscode-widget-border: #d5dce6;
+  --vscode-panel-border: #d5dce6;
+  --vscode-textLink-foreground: #2563eb;
+  --vscode-textPreformat-foreground: #a3451f;
+  --vscode-textPreformat-background: #eef2f8;
+  --vscode-textCodeBlock-background: #f3f6fb;
+  --vscode-textBlockQuote-border: #2563eb;
+  --vscode-textBlockQuote-background: #f3f6fb;
+  --vscode-editor-selectionBackground: #bcd4ff;
+}

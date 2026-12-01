@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <script src="./sandbox-storage.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLACKOUT – Neustart im Cyberspace</title>
+  <meta name="description" content="Ein MINT-Rätselspiel: Bring das Internet nach dem Großen Blackout zurück.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Animierter Hintergrund (Cyberspace-Stadt) -->
+  <canvas id="bg"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Obere Leiste (Hub + Sektoren) -->
+  <header id="topbar" class="hidden">
+    <div class="tb-left">
+      <span class="logo-small" data-text="BLACKOUT">BLACKOUT</span>
+      <div class="power" title="Netzleistung">
+        <span class="power-label">NETZ</span>
+        <div class="power-bar"><div id="power-fill"></div></div>
+        <span id="power-pct">0%</span>
+      </div>
+    </div>
+    <div class="tb-center" id="tb-title"></div>
+    <div class="tb-right">
+      <div class="fragments" id="tb-fragments" title="Gesammelte Neustart-Fragmente"></div>
+      <span class="timer" id="tb-timer" title="Spielzeit">00:00</span>
+      <button class="icon-btn" id="btn-sound" title="Ton an/aus" aria-label="Ton an/aus"></button>
+      <button class="icon-btn" id="btn-menu" title="Menü" aria-label="Menü">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- TITEL -->
+    <section id="screen-title" class="screen">
+      <div class="title-wrap">
+        <div class="title-kicker">// SYSTEMSTATUS: <span class="blink-red">OFFLINE</span></div>
+        <h1 class="glitch" data-text="BLACKOUT">BLACKOUT</h1>
+        <div class="title-sub">Neustart im Cyberspace</div>
+        <div class="title-buttons" id="title-buttons"></div>
+        <div class="title-foot">Ein MINT-Rätselspiel · ca. 30–45 Minuten · ab 12 Jahren</div>
+      </div>
+    </section>
+
+    <!-- INTRO (Boot-Terminal) -->
+    <section id="screen-intro" class="screen">
+      <pre class="terminal" id="intro-terminal"></pre>
+      <button class="btn ghost skip-btn" id="intro-skip">Überspringen ▸</button>
+    </section>
+
+    <!-- HUB: Netzkarte -->
+    <section id="screen-hub" class="screen">
+      <div class="hub-wrap">
+        <svg id="hub-map" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet"></svg>
+        <aside class="hub-info panel" id="hub-info"></aside>
+      </div>
+    </section>
+
+    <!-- SEKTOR -->
+    <section id="screen-sector" class="screen">
+      <div class="sector-layout">
+        <aside class="sector-side panel">
+          <div class="side-char" id="side-char"></div>
+          <h3 class="side-h">Auftrag</h3>
+          <div class="side-task" id="side-task"></div>
+          <div class="side-steps" id="side-steps"></div>
+          <h3 class="side-h">Lösungshilfen</h3>
+          <div class="hints" id="hints"></div>
+          <button class="btn small" id="btn-hint">Hinweis anfordern</button>
+          <div class="side-bottom">
+            <button class="btn ghost small" id="btn-back">◂ Zur Netzkarte</button>
+          </div>
+        </aside>
+        <div class="sector-main panel" id="puzzle"></div>
+      </div>
+    </section>
+
+    <!-- ENDE -->
+    <section id="screen-end" class="screen">
+      <div class="end-wrap panel">
+        <div class="title-kicker">// SYSTEMSTATUS: <span class="ok">ONLINE</span></div>
+        <h1 class="end-title">Das Internet lebt!</h1>
+        <p class="end-text" id="end-text"></p>
+        <div class="end-stats" id="end-stats"></div>
+        <div class="end-credits" id="end-credits"></div>
+        <div class="end-buttons">
+          <button class="btn" id="btn-archive-end">Wissensarchiv ansehen</button>
+          <button class="btn danger" id="btn-finish">Spiel beenden &amp; zurücksetzen</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dialog-Overlay (Visual-Novel-Stil) -->
+  <div id="dialogue" class="hidden" role="dialog" aria-live="polite">
+    <div class="dlg-box">
+      <div class="dlg-avatar" id="dlg-avatar"></div>
+      <div class="dlg-body">
+        <div class="dlg-name" id="dlg-name"></div>
+        <div class="dlg-text" id="dlg-text"></div>
+      </div>
+      <div class="dlg-next" id="dlg-next">▼</div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="hidden">
+    <div class="modal-box panel" id="modal-box"></div>
+  </div>
+
+  <div id="toasts"></div>
+  <div id="flash"></div>
+
+  <noscript><p class="noscript">Dieses Spiel benötigt JavaScript. Bitte nutze Firefox oder Chrome.</p></noscript>
+
+  <!-- Skripte: klassisch (keine ES-Module), damit das Spiel auch lokal per Doppelklick läuft -->
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/puzzles/p1_binary.js"></script>
+  <script src="js/puzzles/p2_logic.js"></script>
+  <script src="js/puzzles/p3_caesar.js"></script>
+  <script src="js/puzzles/p4_routing.js"></script>
+  <script src="js/puzzles/p5_rgb.js"></script>
+  <script src="js/puzzles/finale.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

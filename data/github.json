@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "login": "Suptimio",
+  "generatedAt": "2026-11-29T17:38:05.968Z",
+  "profile": {
+    "publicRepos": 1,
+    "followers": 0,
+    "createdAt": "2026-03-18T13:29:27Z",
+    "url": "https://github.com/Suptimio"
+  },
+  "days": {
+    "2026-11-29": 2,
+    "2026-11-28": 1,
+    "2026-11-27": 2,
+    "2026-11-22": 3,
+    "2026-11-21": 1,
+    "2026-11-20": 3,
+    "2026-11-19": 1,
+    "2026-11-15": 2,
+    "2026-11-14": 1,
+    "2026-11-12": 3,
+    "2026-11-11": 2
+  },
+  "languages": [
+    {
+      "name": "TypeScript",
+      "bytes": 199793
+    },
+    {
+      "name": "CSS",
+      "bytes": 70185
+    },
+    {
+      "name": "HTML",
+      "bytes": 4523
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 2201
+    }
+  ],
+  "repos": [
+    {
+      "name": "ViewLive",
+      "description": "Markdown live editor as VS Code Extension",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-11-29T06:40:21Z",
+      "url": "https://github.com/Suptimio/ViewLive"
+    }
+  ],
+  "recent": [
+    {
+      "repo": "ViewLive",
+      "message": "katex math with price-safe $ parsing, code block syntax colors with box, language label and cop…",
+      "date": "2026-11-29T06:40:18Z",
+      "url": "https://github.com/Suptimio/ViewLive/commit/7c36f2b345236ecf7880ae1d4bf68b4b94c4d358"
+    },
+    {
+      "repo": "ViewLive",
+      "message": "link autocomplete, table align/sort bars, table fitting, list continuation and central delays",
+      "date": "2026-11-29T02:39:48Z",
+      "url": "https://github.com/Suptimio/ViewLive/commit/a51bcead9afcf5763f6cfbc7b55e02730609ab05"
+    },
+    {
+      "repo": "ViewLive",
+      "message": "setext, nested lists, quotes, images, task lists, links and footnotes",
+      "date": "2026-11-28T07:32:23Z",
+      "url": "https://github.com/Suptimio/ViewLive/commit/7622386942f365d6c831e2fa6d75075e057a3e88"
+    },
+    {
+      "repo": "ViewLive",
+      "message": "details blocks, link previews, icons folder and rename to ViewLive",
+      "date": "2026-11-27T05:37:49Z",
+      "url": "https://github.com/Suptimio/ViewLive/commit/682395a1cdeecbd7b4050b23fd9748727846ea7e"
+    },
+    {
+      "repo": "ViewLive",
+      "message": "restructure and dark-style css implemented",
+      "date": "2026-11-27T03:20:36Z",
+      "url": "https://github.com/Suptimio/ViewLive/commit/bdedc1dd15caee5c507febb7b799cfd59ed74728"
+    },
+    {
+      "repo": "ViewLive",
+      "message": "fixed table focus problems",
+      "date": "2026-11-22T18:22:49Z",
+      "url": "https://github.com/Suptimio/ViewLive/commit/2920a60d1027194f73b6453c81120cff899fbdc0"
+    },
+    {
+      "repo": "ViewLive",
+      "message": "fixed table problems and emptyline renders",
+      "date": "2026-11-22T17:24:06Z",
+      "url": "https://github.com/Suptimio/ViewLive/commit/c08310879c8583715cfa6262cd0394bd09044f75"
+    },
+    {
+      "repo": "ViewLive",
+      "message": "implemented (finally) table stayrender",
+      "date": "2026-11-22T05:05:43Z",
+      "url": "https://github.com/Suptimio/ViewLive/commit/a854cb063da16776f73fde6b44ab718ac3344f2d"
+    }
+  ],
+  "events": [
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-27T05:38:35Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-27T05:39:50Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-27T03:20:41Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-22T05:05:46Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-21T17:58:03Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-19T15:15:37Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-20T09:00:50Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-20T09:00:19Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-20T23:57:12Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-14T00:18:32Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-12T22:32:20Z"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-12T22:32:14Z"
+    },
+    {
+      "type": "CreateEvent",
+      "repo": "Suptimio/ViewLive",
+      "date": "2026-11-11T15:19:31Z"
+    }
+  ]
+}

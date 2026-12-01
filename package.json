@@ -1,0 +1,17 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Persönliche Portfolio-Website – statisch, ohne Abhängigkeiten.",
+  "scripts": {
+    "dev": "node tools/serve.mjs 8080",
+    "github": "node tools/fetch-github.mjs",
+    "sync:viewlive": "node tools/sync-viewlive.mjs",
+    "sync:demos": "node tools/sync-demos.mjs",
+    "previews": "node tools/shoot-previews.mjs",
+    "placeholders": "node tools/list-placeholders.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
