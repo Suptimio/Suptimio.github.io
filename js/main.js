@@ -26,3 +26,6 @@ const MODULES = {
 for (const [selector, start] of Object.entries(MODULES)) {
   document.querySelectorAll(selector).forEach((el) => start(el));
 }
+// Erst jetzt ist alles gezeichnet und die Schrift da, css/hero.css zeigt die Seite.
+await document.fonts.ready;
+document.documentElement.classList.add("ready");

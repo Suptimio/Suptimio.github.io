@@ -18,7 +18,8 @@ const DESCRIPTION = "Lukas Alischer studiert Software Engineering an der Hochsch
 const URL = "https://suptimio.github.io/";
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
 
-export const page = (content) => html`<!doctype html>
+// modules: Pfade aller Module, damit der Browser sie gleichzeitig lädt statt eins nach dem anderen.
+export const page = ({ modules, ...content }) => html`<!doctype html>
 <!-- Erzeugt von tools/build.mjs aus content/ und site/. Nicht von Hand ändern. -->
 <html lang="de" data-theme="light">
 <head>
@@ -39,8 +40,9 @@ export const page = (content) => html`<!doctype html>
   <meta property="og:image" content="${URL}assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/hubot-sans.woff2" as="font" type="font/woff2" crossorigin>
-  ${STYLES.map((name) => html`<link rel="stylesheet" href="css/${name}.css">
+  ${["hubot-sans", "geist-mono"].map((name) => html`<link rel="preload" href="assets/fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>
+  `)}  ${STYLES.map((name) => html`<link rel="stylesheet" href="css/${name}.css">
+  `)}${modules.map((path) => html`<link rel="modulepreload" href="${path}">
   `)}<script src="js/theme.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>

@@ -19,11 +19,11 @@ for (const commit of snapshot.recent) {
 // Ergebnisse der Fun Facts. Die Ausdrücke kommen aus content/facts.js.
 const facts = content.facts.map((f) => ({ ...f, result: inspect(Function(`return ${f.code}`)()) }));
 
+// Alle Skripte und Stile in diesen Ordnern
+const list = async (...folders) => (await Promise.all(folders.map(async (dir) => (await readdir(file(dir), { recursive: true })).filter((f) => /\.(m?js|css)$/.test(f)).map((f) => `${dir}/${f}`.replaceAll("\\", "/")).sort()))).flat();
+
 // Diese Seite in Zahlen
-const lines = async (...folders) => {
-  const files = (await Promise.all(folders.map(async (dir) => (await readdir(file(dir), { recursive: true })).filter((f) => /\.(m?js|css)$/.test(f)).map((f) => `${dir}/${f}`)))).flat();
-  return (await Promise.all(files.map(read))).join("").split("\n").length - 1;
-};
+const lines = async (...folders) => (await Promise.all((await list(...folders)).map(read))).join("").split("\n").length - 1;
 const pkg = JSON.parse(await read("package.json"));
 const numbers = [
   ["Zeilen JavaScript im Browser", await lines("js")],
@@ -32,6 +32,8 @@ const numbers = [
   ["Installierte Pakete", Object.keys({ ...pkg.dependencies, ...pkg.devDependencies }).length],
 ];
 
-export const output = page({ ...content, facts, numbers, recent, days: Object.entries(snapshot.days) }).toString().replace(/[ \t]+$/gm, "").replace(/\n{2,}/g, "\n");
+const modules = (await list("js", "content")).filter((path) => path !== "js/theme.js");
+
+export const output = page({ ...content, modules, facts, numbers, recent, days: Object.entries(snapshot.days) }).toString().replace(/[ \t]+$/gm, "").replace(/\n{2,}/g, "\n");
 
 if (process.argv[1]?.endsWith("build.mjs")) await writeFile(file("index.html"), output);

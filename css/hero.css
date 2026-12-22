@@ -1,3 +1,8 @@
+/* Bis das JavaScript fertig ist, bleibt die Seite leer, sonst blitzt sie ungestaltet auf.
+   Klappt etwas nicht, erscheint sie nach drei Sekunden trotzdem. */
+.js:not(.ready) body { visibility: hidden; animation: show 0s 3s forwards; }
+@keyframes show { to { visibility: visible; } }
+
 /* Der Name als Zellen */
 .hero { scroll-padding-left: var(--edge); }
 .hero canvas { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; }
