@@ -1,0 +1,53 @@
+import { html } from "./html.js";
+import { automation } from "./sections/automation.js";
+import { contact, footer } from "./sections/contact.js";
+import { header } from "./sections/header.js";
+import { overview } from "./sections/overview.js";
+import { projectStrip } from "./sections/projects.js";
+import { search } from "./sections/search.js";
+
+// Reihenfolge der Abschnitte. Neuer Abschnitt: Datei in sections/ anlegen, hier eintragen, CSS-Datei in STYLES ergänzen.
+const SECTIONS = [overview, projectStrip, automation, contact];
+export const STYLES = ["base", "header", "overview", "projects", "automation", "contact", "search", "print"];
+
+const TITLE = "Lukas Alischer, Softwareentwickler aus Heilbronn";
+const DESCRIPTION = "Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Werdegang und Kenntnisse auf einen Blick.";
+const URL = "https://suptimio.github.io/";
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
+
+export const page = (content) => html`<!doctype html>
+<!-- Erzeugt von tools/build.mjs aus content/ und site/. Nicht von Hand ändern. -->
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="${CSP}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eceef2">
+  <title>${TITLE}</title>
+  <meta name="description" content="${DESCRIPTION}">
+  <link rel="canonical" href="${URL}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="${URL}">
+  <meta property="og:title" content="${TITLE}">
+  <meta property="og:description" content="${DESCRIPTION}">
+  <meta property="og:image" content="${URL}assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  ${STYLES.map((name) => html`<link rel="stylesheet" href="css/${name}.css">
+  `)}<script src="js/theme.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+${header(content)}
+  <main id="inhalt">${SECTIONS.map((section) => section(content))}
+  </main>
+${footer(content)}
+${search(content)}
+</body>
+</html>
+`;

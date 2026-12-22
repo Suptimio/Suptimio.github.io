@@ -1,0 +1,56 @@
+/* Der erste Bildschirm: Name und alles Wichtige auf einen Blick */
+.overview { padding: 0 var(--edge) 72px; }
+
+.name { position: relative; margin: 0 calc(var(--edge) * -1); padding: 0.4vw var(--edge) 1.6vw; background: var(--ground); color: var(--ink); overflow: hidden; }
+.name h1 { font-size: 14.15vw; font-weight: 700; line-height: 1; letter-spacing: -0.045em; margin-left: -0.055em; white-space: nowrap; }
+.name canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.inked h1 { color: transparent; }
+
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; padding-bottom: 28px; }
+.intro p { max-width: 56ch; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.4; }
+.intro p + p { color: var(--soft); }
+
+.index { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.2fr) minmax(0, 1.28fr); gap: 0 40px; font-size: 15px; line-height: 1.4; }
+.index h2 { padding-bottom: 10px; font-size: 20px; }
+.index-skills header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.index-skills header p { color: var(--soft); }
+.index b { font-weight: 600; }
+.index-projects li, .index-stations li, .index-skills dl > div { border-top: 1px solid var(--line); }
+
+.index-projects a { display: block; padding: 10px 0 14px; text-decoration: none; }
+.index-projects b { display: block; font-size: 17px; }
+.index-projects span, .index-stations span, .index-stations time { color: var(--soft); }
+
+.index-stations li { display: grid; grid-template-columns: 11em 1fr; padding: 7px 0 8px; }
+.index-stations :is(b, span) { grid-column: 2; }
+.index-stations time { grid-row: 1; white-space: nowrap; }
+
+.index-skills dl > div { padding: 8px 0 10px; }
+.index-skills dt { color: var(--soft); }
+.index-skills dd ul { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.index-skills :is(button, span) { display: inline-block; padding: 2px 0; }
+.index-skills button { font-weight: 640; }
+.index-skills button[aria-pressed="true"] { text-decoration: underline 2px currentColor; text-underline-offset: 0.22em; }
+
+/* Verknüpfungen: was nicht dazugehört, verwischt */
+.index :is([data-id], [data-in], dd span) { transition: opacity 220ms ease, filter 220ms ease; }
+.tracing :is([data-id], [data-in], dd span):not(.hit) { opacity: 0.32; filter: blur(2.5px); }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.index-projects a:hover b, .index-skills button:hover) { text-decoration: underline 1px; text-underline-offset: 0.22em; }
+}
+@media screen and (max-width: 1100px) {
+  .index { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .index-skills { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 700px) {
+  .name { padding-top: 12px; padding-bottom: 12px; }
+  .name h1 { font-size: 24.5vw; line-height: 0.92; white-space: normal; }
+  .intro, .index { grid-template-columns: minmax(0, 1fr); }
+  .intro { gap: 12px; }
+  .index { gap: 36px; font-size: 16px; }
+  .index-stations li { grid-template-columns: 1fr; }
+  .index-stations :is(b, span, time) { grid-column: 1; grid-row: auto; }
+  .index-skills dd ul { gap: 0 18px; }
+  .index-skills :is(button, span) { padding: 10px 0; }
+}

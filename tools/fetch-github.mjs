@@ -1,11 +1,11 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { profile } from "../data/profile.js";
+import { profile } from "../content/profile.js";
 
 const LOGIN = process.argv[2] || process.env.GH_LOGIN || profile.github?.login;
 if (!LOGIN || !/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(LOGIN)) {
-  console.error("Kein gültiger GitHub-Login (data/profile.js → github.login).");
+  console.error("Kein gültiger GitHub-Login (content/profile.js → github.login).");
   process.exit(1);
 }
 const TOKEN = process.env.GITHUB_TOKEN || "";

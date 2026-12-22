@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Erzeugt von tools/build.mjs aus content/ und site/. Nicht von Hand ändern. -->
 <html lang="de" data-theme="light">
 <head>
   <meta charset="utf-8">
@@ -6,250 +7,229 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#1231d6">
+  <meta name="theme-color" content="#eceef2">
   <title>Lukas Alischer, Softwareentwickler aus Heilbronn</title>
-  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Ein Programm macht aus Zetteln einen Lebenslauf, dazu drei Projekte zum Ausprobieren.">
+  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Werdegang und Kenntnisse auf einen Blick.">
   <link rel="canonical" href="https://suptimio.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://suptimio.github.io/">
   <meta property="og:title" content="Lukas Alischer, Softwareentwickler aus Heilbronn">
-  <meta property="og:description" content="Ein Programm macht aus Zetteln einen Lebenslauf, dazu drei Projekte zum Ausprobieren.">
+  <meta property="og:description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Werdegang und Kenntnisse auf einen Blick.">
   <meta property="og:image" content="https://suptimio.github.io/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/reenie-beanie.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/overview.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/automation.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/search.css">
+  <link rel="stylesheet" href="css/print.css">
   <script src="js/theme.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-
   <header class="bar">
-    <a class="bar-name" href="#oben">suptimio</a>
-    <nav class="bar-links" id="menu" aria-label="Hauptnavigation">
-      <a href="#werdegang">Werdegang</a>
+    <a class="bar-home" href="#oben">Lukas Alischer</a>
+    <nav aria-label="Hauptnavigation">
       <a href="#projekte">Projekte</a>
-      <a href="#kenntnisse">Kenntnisse</a>
+      <a href="#automatisierung">Automatisierung</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
-    <button class="icon-button" type="button" id="theme" aria-label="Dunkles Design" aria-pressed="false">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+    <button class="bar-search" type="button" data-open-search hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.25"/><path d="m12.5 12.5 4 4"/></svg>
+      <span>Suchen</span><kbd>Strg K</kbd>
     </button>
-    <button class="icon-button bar-menu" type="button" id="menu-button" aria-label="Menü" aria-expanded="false" aria-controls="menu">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <button class="bar-theme" type="button" data-theme-toggle aria-label="Dunkles Design" aria-pressed="false" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2c2.9 3.6 5 6.4 5 9.3a5 5 0 0 1-10 0c0-2.9 2.1-5.7 5-9.3z"/><path class="fill" d="M10 2.2v14.3a5 5 0 0 0 5-5c0-2.9-2.1-5.7-5-9.3z"/></svg>
     </button>
   </header>
-
   <main id="inhalt">
-    <section class="hero blue" id="oben">
-      <div class="wrap intro">
-        <h1 class="name"><span class="typed">Lukas Alischer</span><span class="hand" aria-hidden="true">Lukas Alischer</span></h1>
-        <div>
-          <p class="lead">Ich studiere Software Engineering in Heilbronn und will in die Automatisierung und Digitalisierung.</p>
-          <p>Gerade bin ich im Praxissemester bei Mayer &amp; Ott und offen für eine Stelle als Werkstudent.</p>
-          <div class="actions">
-            <a class="button" href="#projekte">Projekte ausprobieren</a>
-            <a class="button button-quiet" href="mailto:lukas.alischer04@gmail.com">E-Mail schreiben</a>
-          </div>
-        </div>
+  <section class="overview" id="oben">
+    <div class="name" data-smear><h1>Lukas Alischer</h1></div>
+    <div class="intro">
+      <p>Ich studiere Software Engineering in Heilbronn und will in die Automatisierung und Digitalisierung.</p>
+      <p>Gerade bin ich im Praxissemester bei Mayer &amp; Ott. Offen bin ich für eine Werkstudentenstelle und für eine Abschlussarbeit im Unternehmen.</p>
+    </div>
+    <div class="index" id="uebersicht" data-trace>
+      <section class="index-projects" aria-labelledby="i-projekte">
+        <h2 id="i-projekte">Projekte</h2>
+        <ul>
+          <li data-id="viewlive"><a href="#viewlive"><b>ViewLive</b><span>Ein Markdown-Editor für VS Code, in dem du direkt im fertigen Dokument schreibst.</span></a></li>
+          <li data-id="kite"><a href="#kite"><b>KITE</b><span>Interaktive Geschichten, mit denen Gründerinnen schwierige Gespräche üben.</span></a></li>
+          <li data-id="blackout"><a href="#blackout"><b>Blackout</b><span>Ein Rätselspiel, in dem du nach einem Sonnensturm das Internet neu startest.</span></a></li>
+          <li data-id="website"><a href="#website"><b>Diese Website</b><span>Aus Daten gebaut: Ein neues Projekt ist ein neuer Eintrag in einer Datei.</span></a></li>
+        </ul>
+      </section>
+      <section class="index-stations" aria-labelledby="i-stationen">
+        <h2 id="i-stationen">Werdegang</h2>
+        <ul>
+          <li data-id="praxissemester"><time>seit 08/2026</time><b>Praktikum Softwareentwicklung</b><span>Mayer &amp; Ott</span></li>
+          <li data-id="hiwi"><time>seit 08/2025</time><b>Wissenschaftliche Hilfskraft</b><span>Hochschule Heilbronn</span></li>
+          <li data-id="nachhilfe"><time>05/2025 bis 06/2025</time><b>Nachhilfe in Scratch und Java</b><span>Sputnik e. V.</span></li>
+          <li data-id="mentoring"><time>03/2025 bis 08/2025</time><b>Mentoring für Studierende</b><span>Hochschule Heilbronn</span></li>
+          <li data-id="studium"><time>seit 09/2024</time><b>Software Engineering, B. Sc.</b><span>Hochschule Heilbronn</span></li>
+          <li data-id="patiententransport"><time>04/2024 bis 08/2024</time><b>Patiententransport</b><span>SLK-Kliniken Heilbronn</span></li>
+          <li data-id="physik"><time>10/2023 bis 04/2024</time><b>Physik, B. Sc.</b><span>KIT Karlsruhe</span></li>
+          <li data-id="abitur"><time>2015 bis 2023</time><b>Abitur</b><span>Justinus-Kerner-Gymnasium</span></li>
+        </ul>
+      </section>
+      <section class="index-skills" aria-labelledby="i-kenntnisse">
+        <header><h2 id="i-kenntnisse">Kenntnisse</h2><p>Fett: hier zu sehen</p></header>
+        <dl>
+          <div><dt>Sprachen</dt><dd><ul><li><button type="button" data-in="nachhilfe" aria-pressed="false">Java</button></li><li><button type="button" data-in="kite blackout website" aria-pressed="false">JavaScript</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">TypeScript</button></li><li><button type="button" data-in="viewlive kite blackout website" aria-pressed="false">HTML &amp; CSS</button></li><li><span>Python</span></li><li><span>SQL</span></li><li><span>MATLAB</span></li></ul></dd></div>
+          <div><dt>Frameworks und Web</dt><dd><ul><li><span>React</span></li><li><span>React Native</span></li><li><span>Expo</span></li><li><span>StyleX</span></li><li><button type="button" data-in="kite" aria-pressed="false">Tailwind CSS</button></li><li><button type="button" data-in="kite" aria-pressed="false">Web Components</button></li><li><span>JavaFX</span></li><li><span>JUnit</span></li><li><button type="button" data-in="viewlive" aria-pressed="false">VS Code API</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Canvas</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Web Audio</button></li><li><button type="button" data-in="website" aria-pressed="false">WebGL</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">WebAssembly</button></li></ul></dd></div>
+          <div><dt>Werkzeuge</dt><dd><ul><li><button type="button" data-in="viewlive kite blackout website" aria-pressed="false">Git</button></li><li><button type="button" data-in="kite" aria-pressed="false">GitLab CI</button></li><li><button type="button" data-in="website" aria-pressed="false">GitHub Actions</button></li><li><span>Gradle</span></li><li><button type="button" data-in="viewlive" aria-pressed="false">Vite</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">esbuild</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">pnpm</button></li><li><span>PostgreSQL</span></li><li><button type="button" data-in="kite website" aria-pressed="false">KI-Agenten</button></li></ul></dd></div>
+          <div><dt>Arbeitsweise</dt><dd><ul><li><button type="button" data-in="kite" aria-pressed="false">Scrum</button></li><li><span>TDD</span></li><li><span>OOP</span></li><li><span>MVVM</span></li><li><span>Softwarearchitektur</span></li><li><span>Clean Code</span></li><li><span>UML &amp; C4</span></li><li><span>REST &amp; GraphQL</span></li><li><button type="button" data-in="viewlive kite website" aria-pressed="false">Testing</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Algorithmen</button></li><li><button type="button" data-in="viewlive website" aria-pressed="false">Open-Source-Lizenzen</button></li></ul></dd></div>
+          <div><dt>Gesprochen</dt><dd><ul><li><span>Deutsch</span></li><li><button type="button" data-in="kite" aria-pressed="false">Englisch (C1)</button></li><li><span>Rumänisch (B1)</span></li><li><span>Latinum</span></li></ul></dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+  <section class="projects" id="projekte" aria-labelledby="projekte-titel">
+    <div class="projects-head">
+      <h2 id="projekte-titel">Projekte</h2>
+      <nav aria-label="Projekt auswählen"><a href="#viewlive" data-jump="viewlive">ViewLive</a><a href="#kite" data-jump="kite">KITE</a><a href="#blackout" data-jump="blackout">Blackout</a><a href="#website" data-jump="website">Diese Website</a></nav>
+      <div class="projects-arrows" hidden data-arrows>
+        <button type="button" data-step="-1" aria-label="Zurück"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button>
+        <button type="button" data-step="1" aria-label="Weiter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.5 13.5 10 8 15.5"/></svg></button>
       </div>
-
-      <div class="wrap machine" id="werdegang">
-        <div class="input" id="machine-input" hidden>
-          <ol class="notes" id="notes" aria-hidden="true"></ol>
-          <div class="program">
-            <pre id="source" aria-label="Quelltext des Programms"></pre>
-            <div class="controls">
-              <button class="button button-quiet" type="button" id="run">Anhalten</button>
-              <button class="button button-quiet" type="button" id="step">Einzelschritt</button>
-            </div>
-          </div>
-        </div>
-        <table class="sheet" id="cv" role="table">
-          <caption>Werdegang</caption>
-          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><mark data-kind="zeit">Zeit</mark></th><th role="columnheader" scope="col"><mark data-kind="was">Was</mark></th><th role="columnheader" scope="col"><mark data-kind="wo">Wo</mark></th></tr></thead>
-          <tbody id="rows">
-            <tr role="row"><td role="cell">seit 08/2026</td><td role="cell">Praktikum Softwareentwicklung</td><td role="cell">Mayer &amp; Ott</td></tr>
-            <tr role="row"><td role="cell">seit 08/2025</td><td role="cell">Wissenschaftliche Hilfskraft</td><td role="cell">Hochschule Heilbronn</td></tr>
-            <tr role="row"><td role="cell">05/2025 bis 06/2025</td><td role="cell">Nachhilfe in Scratch und Java</td><td role="cell">Sputnik e. V.</td></tr>
-            <tr role="row"><td role="cell">03/2025 bis 08/2025</td><td role="cell">Mentoring für Studierende</td><td role="cell">Hochschule Heilbronn</td></tr>
-            <tr role="row"><td role="cell">seit 09/2024</td><td role="cell">Software Engineering, B. Sc.</td><td role="cell">Hochschule Heilbronn</td></tr>
-            <tr role="row"><td role="cell">04/2024 bis 08/2024</td><td role="cell">Patiententransport</td><td role="cell">SLK-Kliniken Heilbronn</td></tr>
-            <tr role="row"><td role="cell">10/2023 bis 04/2024</td><td role="cell">Physik, B. Sc.</td><td role="cell">KIT Karlsruhe</td></tr>
-            <tr role="row"><td role="cell">2015 bis 2023</td><td role="cell">Abitur</td><td role="cell">Justinus-Kerner-Gymnasium</td></tr>
-          </tbody>
-        </table>
-        <p class="hint">Ein kleines Programm macht hier aus acht Zetteln meinen Lebenslauf. Der Quelltext daneben ist genau die Funktion, die gerade läuft.</p>
-      </div>
-    </section>
-
-    <section class="wrap" id="automatisierung">
-      <div class="section-head">
-        <h2>Was schon von allein läuft</h2>
-        <p>Ich bin noch im Studium und habe noch kein riesiges System gebaut. Aber was sich wiederholt, lasse ich ein Programm machen, und genau das will ich auch beruflich tun.</p>
-      </div>
-      <table class="jobs" role="table">
-        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><mark data-kind="zeit">Wann</mark></th><th role="columnheader" scope="col"><mark data-kind="was">Was</mark></th><th role="columnheader" scope="col"><mark data-kind="wo">Wo</mark></th></tr></thead>
-        <tbody role="rowgroup">
-          <tr role="row"><td role="cell">Alle drei Stunden<small id="next-run"></small></td><td role="cell">Eine GitHub Action holt meine neuesten Commits, prüft die Daten und veröffentlicht diese Website neu.</td><td role="cell">Diese Website<a class="link" href="https://github.com/Suptimio/Suptimio.github.io/blob/main/.github/workflows/pages.yml">Workflow ansehen</a></td></tr>
-          <tr role="row"><td role="cell">Bei jedem Push</td><td role="cell">GitLab CI lässt die Tests laufen und veröffentlicht den Hauptzweig.</td><td role="cell">KITE<small>im Team</small></td></tr>
-          <tr role="row"><td role="cell">Auf einen Befehl</td><td role="cell">Editor und Erweiterung werden gebaut, Typen und Stil geprüft. Die Tests laufen in einer echten VS-Code-Instanz.</td><td role="cell">ViewLive</td></tr>
-          <tr role="row"><td role="cell">Auf einen Befehl</td><td role="cell">Ein Skript öffnet die Projekte in einem unsichtbaren Browser und fotografiert die Vorschaubilder für diese Seite.</td><td role="cell">Diese Website</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="wrap" id="projekte">
-      <div class="section-head">
-        <h2>Projekte</h2>
-        <p>Hier laufen die echten Programme. Starte sie direkt auf der Seite.</p>
-      </div>
-
-      <article class="project" id="viewlive">
-        <div class="project-head">
-          <h3>ViewLive</h3>
-          <p class="lead">Ein Markdown-Editor für VS&nbsp;Code, in dem du direkt im fertigen Dokument schreibst.</p>
-        </div>
-        <div class="stage wide">
-          <img class="on-light" src="assets/viewlive-light.webp" width="1920" height="1200" alt="ViewLive mit einem geöffneten Dokument: Überschriften, Zitat und eine Tabelle, fertig formatiert.">
-          <img class="on-dark" src="assets/viewlive-dark.webp" width="1920" height="1200" loading="lazy" alt="ViewLive mit einem geöffneten Dokument im dunklen Design.">
-          <button class="button" type="button" data-demo="viewlive">Editor starten</button>
-        </div>
-        <div class="facts">
-          <p>Tabellen, Formeln und Code bearbeitest du dort, wo du sie liest. In der Datei bleibt normales Markdown stehen, deshalb funktionieren Speichern, Rückgängig und Git wie immer.</p>
-          <dl>
-            <div><dt>Rolle</dt><dd>Allein entwickelt</dd></div>
-            <div><dt>Technik</dt><dd>TypeScript, Tree-sitter als WebAssembly, KaTeX, Vite, esbuild</dd></div>
-            <div><dt>Prüfung</dt><dd>Typen, Lint und Tests in einer echten VS-Code-Instanz</dd></div>
-          </dl>
-        </div>
-        <div class="actions">
-          <a class="link" href="https://github.com/Suptimio/ViewLive">Quellcode auf GitHub</a>
-          <a class="link" href="demos/viewlive/index.html" target="_blank" rel="noopener">Im eigenen Tab öffnen</a>
-        </div>
-        <div class="commits" id="commits" hidden>
-          <h4>Letzte Commits</h4>
-          <ol id="commit-list"></ol>
-        </div>
-      </article>
-
-      <article class="project project-phone" id="kite">
-        <div class="stage phone">
-          <img src="assets/kite.webp" width="780" height="1560" loading="lazy" alt="KITE auf dem Handy: Eine gezeichnete Figur begrüßt dich, darüber stehen drei Antworten zur Auswahl.">
-          <button class="button" type="button" data-demo="kite">App starten</button>
-        </div>
-        <div>
-          <div class="project-head">
-            <h3>KITE</h3>
-            <p class="lead">Interaktive Geschichten, mit denen Gründerinnen schwierige Gespräche üben.</p>
-          </div>
-          <div class="facts">
-            <p>Bei der Bank, mit der Presse, mit den Eltern: Du wählst Antworten, erkennst diskriminierende Muster und bekommst am Ende eine Auswertung. Die ursprüngliche Unity-App haben wir im Software-Engineering-Labor komplett für das Web neu gebaut.</p>
-            <dl>
-              <div><dt>Rolle</dt><dd>Teil eines internationalen, englischsprachigen Scrum-Teams, Sommersemester 2026</dd></div>
-              <div><dt>Technik</dt><dd>Web Components ohne Framework, eigener Router, Engine für Szenen aus JSON</dd></div>
-              <div><dt>Prüfung</dt><dd>GitLab CI testet jeden Push und veröffentlicht den Hauptzweig</dd></div>
-            </dl>
-          </div>
-          <div class="actions">
-            <a class="link" href="https://kite-app.de">Offizielle App</a>
-            <a class="link" href="https://www.hs-heilbronn.de/de/kite-II">Forschungsprojekt</a>
-            <a class="link" href="demos/kite/index.html" target="_blank" rel="noopener">Im eigenen Tab öffnen</a>
-          </div>
-          <p class="small">KITE ist ein Forschungsprojekt der Hochschule Heilbronn, hier läuft unser Stand aus dem Labor. Inhalte: Hochschule Heilbronn, Lab for Social Informatics, <a href="demos/kite/NOTICE.txt">CC BY-SA 4.0</a>.</p>
-        </div>
-      </article>
-
-      <article class="project" id="blackout">
-        <div class="project-head">
-          <h3>Blackout</h3>
-          <p class="lead">Ein Rätselspiel, in dem du nach einem Sonnensturm das Internet neu startest.</p>
-        </div>
-        <div class="stage wide">
-          <img src="assets/blackout.webp" width="1920" height="1200" loading="lazy" alt="Startbildschirm von Blackout: der Titel in Leuchtschrift vor einer dunklen Stadt.">
-          <button class="button" type="button" data-demo="blackout">Spiel starten</button>
-        </div>
-        <div class="facts">
-          <p>Du lernst Binärzahlen, Logikgatter, Verschlüsselung und Routing, indem du sie benutzt. Eine Runde dauert 30 bis 45 Minuten, ab etwa 12 Jahren und ohne Vorwissen.</p>
-          <dl>
-            <div><dt>Rolle</dt><dd>Zu zweit mit Kevin Ganske, Kurs „MINT-Spiele entwickeln“, Wintersemester 2026/27</dd></div>
-            <div><dt>Technik</dt><dd>JavaScript, SVG und Canvas, Klang über Web Audio</dd></div>
-            <div><dt>Algorithmik</dt><dd>Dijkstra prüft, ob dein Weg durchs Netz der schnellste ist</dd></div>
-          </dl>
-        </div>
-        <div class="actions">
-          <a class="link" href="demos/blackout/index.html" target="_blank" rel="noopener">Im eigenen Tab öffnen</a>
-          <a class="link" href="demos/blackout/material/anleitung.html">Anleitung</a>
-          <a class="link" href="demos/blackout/material/blackout-zwischenpraesentation.pdf">Präsentation (PDF)</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="wrap skills" id="kenntnisse">
-      <div class="section-head">
-        <h2>Kenntnisse</h2>
-        <p>Wähl ein Projekt, dann wird angestrichen, was darin steckt.</p>
-        <div class="filter" role="group" aria-label="Projekt auswählen">
-          <button type="button" data-pick="blackout" aria-pressed="false">Blackout</button>
-          <button type="button" data-pick="kite" aria-pressed="false">KITE</button>
-          <button type="button" data-pick="viewlive" aria-pressed="false">ViewLive</button>
-        </div>
-      </div>
-      <dl class="tools">
-        <div><dt>Sprachen</dt><dd><ul>
-          <li>Java</li><li data-in="kite blackout">JavaScript</li><li data-in="viewlive">TypeScript</li><li data-in="viewlive kite blackout">HTML &amp; CSS</li><li>Python</li><li>SQL</li><li>MATLAB</li>
-        </ul></dd></div>
-        <div><dt>Frameworks und Web</dt><dd><ul>
-          <li>React</li><li>React Native</li><li>Expo</li><li>StyleX</li><li data-in="kite">Tailwind CSS</li><li data-in="kite">Web Components</li><li>JavaFX</li><li>JUnit</li><li data-in="viewlive">VS Code API</li><li data-in="blackout">Canvas</li><li data-in="blackout">Web Audio</li><li data-in="viewlive">WebAssembly</li>
-        </ul></dd></div>
-        <div><dt>Werkzeuge</dt><dd><ul>
-          <li data-in="viewlive kite blackout">Git</li><li data-in="kite">GitLab CI</li><li>GitHub Actions</li><li>Gradle</li><li data-in="viewlive">Vite</li><li data-in="viewlive">esbuild</li><li data-in="viewlive">pnpm</li><li>PostgreSQL</li><li data-in="kite">KI-Agenten</li>
-        </ul></dd></div>
-        <div><dt>Arbeitsweise</dt><dd><ul>
-          <li data-in="kite">Scrum</li><li>TDD</li><li>OOP</li><li>MVVM</li><li>Softwarearchitektur</li><li>Clean Code</li><li>UML &amp; C4</li><li>REST &amp; GraphQL</li><li data-in="viewlive kite">Testing</li><li data-in="blackout">Algorithmen</li><li data-in="viewlive">Open-Source-Lizenzen</li>
-        </ul></dd></div>
-        <div><dt>Gesprochen</dt><dd><ul>
-          <li>Deutsch</li><li>Englisch (C1)</li><li>Rumänisch (B1)</li><li>Latinum</li>
-        </ul></dd></div>
-      </dl>
-    </section>
-
-    <section class="contact blue" id="kontakt">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Schreib einfach drauflos</h2>
-          <p>Das Programm sucht heraus, worum es geht, und bereitet daraus eine <span class="nobr">E-Mail</span> vor. Es läuft nur in deinem Browser. Abgeschickt wird erst etwas, wenn du es in deinem Mailprogramm tust.</p>
-        </div>
-        <div class="reader" id="reader" hidden>
-          <div class="paper">
-            <label for="message">Deine Nachricht</label>
-            <div class="paper-text">
-              <div class="mirror" id="mirror" aria-hidden="true"></div>
-              <textarea id="message" rows="7" maxlength="1500" placeholder="Hi Lukas, wir suchen ab März …"></textarea>
-            </div>
-            <button class="link" type="button" id="example">Beispiel einsetzen</button>
-          </div>
-          <div class="result">
-            <dl id="fields"></dl>
-            <a class="button" id="send" href="mailto:lukas.alischer04@gmail.com">Als E-Mail öffnen</a>
-          </div>
-        </div>
-        <div class="direct">
-          <a class="address" href="mailto:lukas.alischer04@gmail.com">lukas.alischer04<wbr>@gmail.com</a>
-          <div class="actions">
-            <button class="button button-quiet" type="button" id="copy">Adresse kopieren</button>
-            <button class="button button-quiet" type="button" id="print">Lebenslauf drucken</button>
-            <a class="link" href="https://github.com/Suptimio">GitHub</a>
-            <a class="link" href="https://www.linkedin.com/in/Lukas-Alischer">LinkedIn</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
+    <div class="strip" data-strip tabindex="0" role="region" aria-label="Projekte, seitwärts scrollen">
+  <article class="project" id="viewlive" aria-labelledby="viewlive-titel">
+    <div class="project-text">
+      <h3 id="viewlive-titel">ViewLive</h3>
+      <p class="lead">Ein Markdown-Editor für VS Code, in dem du direkt im fertigen Dokument schreibst.</p>
+      <p>Tabellen, Formeln und Code bearbeitest du dort, wo du sie liest. In der Datei bleibt normales Markdown stehen, deshalb funktionieren Speichern, Rückgängig und Git wie immer.</p>
+      <dl><div><dt>Rolle</dt><dd>Allein entwickelt</dd></div><div><dt>Technik</dt><dd>TypeScript, Tree-sitter als WebAssembly, KaTeX, Vite, esbuild</dd></div><div><dt>Prüfung</dt><dd>Typen, Lint und Tests in einer echten VS-Code-Instanz</dd></div></dl>
+      <p class="links"><a href="https://github.com/Suptimio/ViewLive">Quellcode</a><a href="demos/viewlive/index.html" target="_blank" rel="noopener">Im eigenen Tab</a></p>
+      <h4>Letzte Commits</h4>
+      <ol class="commits"><li><time datetime="2026-11-29T06:40:18Z">29.11.2026</time><a href="https://github.com/Suptimio/ViewLive/commit/7c36f2b345236ecf7880ae1d4bf68b4b94c4d358" lang="en">katex math with price-safe $ parsing, code block syntax colors with box, language label and cop…</a></li><li><time datetime="2026-11-29T02:39:48Z">29.11.2026</time><a href="https://github.com/Suptimio/ViewLive/commit/a51bcead9afcf5763f6cfbc7b55e02730609ab05" lang="en">link autocomplete, table align/sort bars, table fitting, list continuation and central delays</a></li><li><time datetime="2026-11-28T07:32:23Z">28.11.2026</time><a href="https://github.com/Suptimio/ViewLive/commit/7622386942f365d6c831e2fa6d75075e057a3e88" lang="en">setext, nested lists, quotes, images, task lists, links and footnotes</a></li></ol>
+    </div>
+  <div class="shot" data-shape="wide">
+    <img class="on-light" src="assets/viewlive-light.webp" width="1920" height="1200" alt="ViewLive mit einem geöffneten Dokument: Überschriften, ein Zitat und eine Tabelle, fertig formatiert." draggable="false" loading="lazy"><img class="on-dark" src="assets/viewlive-dark.webp" width="1920" height="1200" alt="ViewLive mit einem geöffneten Dokument: Überschriften, ein Zitat und eine Tabelle, fertig formatiert." draggable="false" loading="lazy">
+    <button class="button" type="button" data-demo="viewlive" hidden>Editor starten</button>
+  </div>
+  <div class="shot" data-shape="wide">
+    <img class="" src="assets/viewlive-tabelle.webp" width="1920" height="1200" alt="Weiter unten im Dokument: eine Tabelle, eine gesetzte Summenformel und ein Codeblock." draggable="false" loading="lazy">
+  </div>
+  <div class="shot" data-shape="wide">
+    <img class="" src="assets/viewlive-mathe.webp" width="1920" height="1200" alt="Dasselbe Dokument im dunklen Design mit Formel, farbigem Code und Aufgabenliste." draggable="false" loading="lazy">
+  </div>
+  </article>
+  <article class="project" id="kite" aria-labelledby="kite-titel">
+    <div class="project-text">
+      <h3 id="kite-titel">KITE</h3>
+      <p class="lead">Interaktive Geschichten, mit denen Gründerinnen schwierige Gespräche üben.</p>
+      <p>Bei der Bank, mit der Presse, mit den Eltern: Du wählst Antworten, erkennst diskriminierende Muster und bekommst am Ende eine Auswertung. Die ursprüngliche Unity-App haben wir im Software-Engineering-Labor komplett für das Web neu gebaut.</p>
+      <dl><div><dt>Rolle</dt><dd>Teil eines internationalen, englischsprachigen Scrum-Teams, Sommersemester 2026</dd></div><div><dt>Technik</dt><dd>Web Components ohne Framework, eigener Router, Engine für Szenen aus JSON</dd></div><div><dt>Prüfung</dt><dd>GitLab CI testet jeden Push und veröffentlicht den Hauptzweig</dd></div></dl>
+      <p class="links"><a href="https://kite-app.de">Offizielle App</a><a href="https://www.hs-heilbronn.de/de/kite-II">Forschungsprojekt</a><a href="demos/kite/index.html" target="_blank" rel="noopener">Im eigenen Tab</a></p>
+      <p class="note">KITE ist ein Forschungsprojekt der Hochschule Heilbronn, hier läuft unser Stand aus dem Labor. Inhalte: Hochschule Heilbronn, Lab for Social Informatics, <a href="demos/kite/NOTICE.txt">CC BY-SA 4.0</a>.</p>
+    </div>
+  <div class="shot" data-shape="phone">
+    <img class="" src="assets/kite.webp" width="780" height="1560" alt="KITE auf dem Handy: Eine gezeichnete Figur begrüßt dich, darüber stehen drei Antworten zur Auswahl." draggable="false" loading="lazy">
+    <button class="button" type="button" data-demo="kite" hidden>App starten</button>
+  </div>
+  <div class="shot" data-shape="phone">
+    <img class="" src="assets/kite-bibliothek.webp" width="780" height="1560" alt="Die Bibliothek: sechseckige Kacheln mit Geschichten wie „Kredit beantragen“ und „Investor überzeugen“." draggable="false" loading="lazy">
+  </div>
+  <div class="shot" data-shape="phone">
+    <img class="" src="assets/kite-wissen.webp" width="780" height="1560" alt="Der Bereich Wissen erklärt Biases im Gründungsprozess, mit Suche und aufklappbaren Themen." draggable="false" loading="lazy">
+  </div>
+  </article>
+  <article class="project" id="blackout" aria-labelledby="blackout-titel">
+    <div class="project-text">
+      <h3 id="blackout-titel">Blackout</h3>
+      <p class="lead">Ein Rätselspiel, in dem du nach einem Sonnensturm das Internet neu startest.</p>
+      <p>Du lernst Binärzahlen, Logikgatter, Verschlüsselung und Routing, indem du sie benutzt. Eine Runde dauert 30 bis 45 Minuten, ab etwa 12 Jahren und ohne Vorwissen.</p>
+      <dl><div><dt>Rolle</dt><dd>Zu zweit mit Kevin Ganske, Kurs „MINT-Spiele entwickeln“, Wintersemester 2026/27</dd></div><div><dt>Technik</dt><dd>JavaScript, SVG und Canvas, Klang über Web Audio</dd></div><div><dt>Algorithmik</dt><dd>Dijkstra prüft, ob dein Weg durchs Netz der schnellste ist</dd></div></dl>
+      <p class="links"><a href="demos/blackout/material/anleitung.html" target="_blank" rel="noopener">Anleitung</a><a href="demos/blackout/material/blackout-zwischenpraesentation.pdf" target="_blank" rel="noopener">Präsentation (PDF)</a><a href="demos/blackout/index.html" target="_blank" rel="noopener">Im eigenen Tab</a></p>
+    </div>
+  <div class="shot" data-shape="wide">
+    <img class="" src="assets/blackout.webp" width="1920" height="1200" alt="Startbildschirm von Blackout: der Titel in Leuchtschrift vor einer dunklen Stadt." draggable="false" loading="lazy">
+    <button class="button" type="button" data-demo="blackout" hidden>Spiel starten</button>
+  </div>
+  <div class="shot" data-shape="wide">
+    <img class="" src="assets/blackout-karte.webp" width="1920" height="1200" alt="Die Netzkarte im Spiel mit sechs Sektoren, rechts erklärt die Systemroutine ARIA den nächsten Schritt." draggable="false" loading="lazy">
+  </div>
+  </article>
+  <article class="project" id="website" aria-labelledby="website-titel">
+    <div class="project-text">
+      <h3 id="website-titel">Diese Website</h3>
+      <p class="lead">Aus Daten gebaut: Ein neues Projekt ist ein neuer Eintrag in einer Datei.</p>
+      <p>Suche, Übersicht und Projektseite entstehen aus denselben Daten. Kein Framework und keine Pakete, nur HTML, CSS, JavaScript und ein kurzes Bauskript.</p>
+      <dl><div><dt>Rolle</dt><dd>Eigenes Projekt, gebaut mit KI-Agenten</dd></div><div><dt>Technik</dt><dd>JavaScript-Module, WebGL, View Transitions, Node.js</dd></div><div><dt>Prüfung</dt><dd>Ein Test baut die Seite und prüft Verweise, Bilder und Suche</dd></div></dl>
+      <p class="links"><a href="https://github.com/Suptimio/Suptimio.github.io">Quellcode</a></p>
+    </div>
+    <pre class="shot source" tabindex="0" aria-label="Quelltext: So sieht ein Projekteintrag aus"><code>{
+  id: &quot;blackout&quot;,
+  title: &quot;Blackout&quot;,
+  lead: &quot;Ein Rätselspiel, in dem du nach einem Sonnensturm das Internet neu startest.&quot;,
+  text: &quot;Du lernst Binärzahlen, Logikgatter, Verschlüsselung und Routing, indem du sie benutzt. Eine Runde dauert 30 bis 45 Minuten, ab etwa 12 Jahren und ohne Vorwissen.&quot;,
+  from: &quot;2026-10&quot;,
+  facts: [
+    [&quot;Rolle&quot;, &quot;Zu zweit mit Kevin Ganske, Kurs „MINT-Spiele entwickeln“, Wintersemester 2026/27&quot;],
+    [&quot;Technik&quot;, &quot;JavaScript, SVG und Canvas, Klang über Web Audio&quot;],
+    [&quot;Algorithmik&quot;, &quot;Dijkstra prüft, ob dein Weg durchs Netz der schnellste ist&quot;],
+  ],
+  demo: { label: &quot;Spiel starten&quot;, src: &quot;demos/blackout/index.html&quot;, sandbox: &quot;allow-scripts&quot; },
+  shots: [
+    { src: &quot;blackout.webp&quot;, width: 1920, height: 1200, alt: &quot;Startbildschirm von Blackout: der Titel in Leuchtschrift vor einer dunklen Stadt.&quot; },
+    { src: &quot;blackout-karte.webp&quot;, width: 1920, height: 1200, alt: &quot;Die Netzkarte im Spiel mit sechs Sektoren, rechts erklärt die Systemroutine ARIA den nächsten Schritt.&quot; },
+  ],
+  links: [
+    { label: &quot;Anleitung&quot;, href: &quot;demos/blackout/material/anleitung.html&quot; },
+    { label: &quot;Präsentation (PDF)&quot;, href: &quot;demos/blackout/material/blackout-zwischenpraesentation.pdf&quot; },
+    { label: &quot;Im eigenen Tab&quot;, href: &quot;demos/blackout/index.html&quot; },
+  ],
+  keywords: &quot;Spiel Game Browser Rätsel MINT&quot;,
+},</code></pre>
+  </article></div>
+  </section>
+  <section class="automation" id="automatisierung" aria-labelledby="automatisierung-titel">
+    <h2 id="automatisierung-titel">Was schon von allein läuft</h2>
+    <p class="lead">Ich bin noch im Studium und habe noch kein riesiges System gebaut. Aber was sich wiederholt, lasse ich ein Programm machen, und genau das will ich auch beruflich tun.</p>
+    <ul class="jobs">
+      <li>
+        <h3>Alle drei Stunden</h3>
+        <p>Eine GitHub Action holt meine neuesten Commits, baut diese Website und veröffentlicht sie.</p>
+        <p class="where">Diese Website<a href="https://github.com/Suptimio/Suptimio.github.io/blob/main/.github/workflows/pages.yml">Workflow ansehen</a></p>
+      </li>
+      <li>
+        <h3>Bei jedem Push</h3>
+        <p>GitLab CI lässt die Tests laufen und veröffentlicht den Hauptzweig.</p>
+        <p class="where">KITE</p>
+      </li>
+      <li>
+        <h3>Auf einen Befehl</h3>
+        <p>Editor und Erweiterung werden gebaut, Typen und Stil geprüft. Die Tests laufen in einer echten VS-Code-Instanz.</p>
+        <p class="where">ViewLive</p>
+      </li>
+      <li>
+        <h3>Auf einen Befehl</h3>
+        <p>Ein Skript öffnet die Projekte in einem unsichtbaren Browser und fotografiert die Bilder für diese Seite.</p>
+        <p class="where">Diese Website</p>
+      </li>
+    </ul>
+    <div class="about">
+      <h2>Wie ich arbeite</h2>
+      <p>Am liebsten begleite ich ein Projekt von der ersten Idee bis zum laufenden Betrieb. Danach bleibe ich dran, denn ob Code gut ist, merkt man erst, wenn man ihn ein Jahr später ändern muss.</p><p>Mit Scrum, Sprints und User Stories habe ich in einem internationalen Team komplett auf Englisch gearbeitet. Den Kopf frei bekomme ich mit Musik, Meditation und Strategiespielen mit Freunden.</p>
+    </div>
+  </section>
+  <section class="contact" id="kontakt" aria-labelledby="kontakt-titel">
+    <h2 id="kontakt-titel">Schreib mir</h2>
+    <a class="mail" href="mailto:lukas.alischer04@gmail.com">lukas.alischer04<wbr>@gmail.com</a>
+    <div class="actions">
+      <button class="button" type="button" data-copy="lukas.alischer04@gmail.com" hidden>Adresse kopieren</button>
+      <button class="button" type="button" data-print hidden>Lebenslauf drucken</button>
+      <a class="button" href="https://github.com/Suptimio">GitHub</a><a class="button" href="https://www.linkedin.com/in/Lukas-Alischer">LinkedIn</a>
+    </div>
+  </section>
   </main>
-
   <footer class="foot">
     <p>© 2026 Lukas Alischer</p>
     <nav aria-label="Rechtliches">
@@ -258,5 +238,10 @@
       <a href="datenschutz.html#lizenzen">Lizenzen und Quellen</a>
     </nav>
   </footer>
+  <dialog class="search" id="suche" aria-label="Suche">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="treffer" aria-label="Alles durchsuchen" placeholder="Java, Team, Praktikum, drucken" autocomplete="off" spellcheck="false">
+    <div class="hits" id="treffer" role="listbox" aria-label="Treffer"></div>
+    <p class="search-status" role="status"></p>
+  </dialog>
 </body>
 </html>

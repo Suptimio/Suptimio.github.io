@@ -11,17 +11,25 @@ const BASE = process.env.BASE_URL || "http://127.0.0.1:8080/";
 const PORT = 9400 + Math.floor(Math.random() * 400);
 
 const wide = { width: 1280, height: 800, deviceScaleFactor: 1.5 };
+const phone = { width: 390, height: 780, deviceScaleFactor: 2 };
+const kite = (id, hash, wait = 4000) => ({
+  id, path: "demos/kite/index.html", size: phone, wait,
+  before: `localStorage.setItem('tosAccepted','true'); sessionStorage.setItem('introPlayed','true'); location.hash = '${hash}';`,
+});
+const scrollTo = (heading) => `[...document.querySelectorAll("span")].find((e) => !e.children.length && e.textContent.startsWith("${heading}")).scrollIntoView()`;
+const click = (selector) => `document.querySelector("${selector}").click()`;
+const skipDialog = `(async () => { for (let i = 0; i < 80 && !document.querySelector("#screen-hub.active"); i++) { document.querySelector("#dialogue").click(); await new Promise((r) => setTimeout(r, 40)); } })()`;
+// after: Befehle, die nacheinander in der geladenen Seite laufen, mit je 1,5 Sekunden Pause.
 const SHOTS = [
   { id: "viewlive-light.webp", path: "demos/viewlive/index.html#theme=light", size: wide, wait: 4000 },
   { id: "viewlive-dark.webp", path: "demos/viewlive/index.html#theme=dark", size: wide, wait: 4000 },
   { id: "blackout.webp", path: "demos/blackout/index.html", size: wide, wait: 2500 },
-  {
-    id: "kite.webp",
-    path: "demos/kite/index.html",
-    size: { width: 390, height: 780, deviceScaleFactor: 2 },
-    before: "localStorage.setItem('tosAccepted','true'); location.hash = '#/play/13';",
-    wait: 5000,
-  },
+  { id: "viewlive-tabelle.webp", path: "demos/viewlive/index.html#theme=light", size: wide, wait: 3000, after: [scrollTo("Tabellen")] },
+  { id: "viewlive-mathe.webp", path: "demos/viewlive/index.html#theme=dark", size: wide, wait: 3000, after: [scrollTo("Mathe")] },
+  { id: "blackout-karte.webp", path: "demos/blackout/index.html", size: wide, wait: 2500, after: [click("#screen-title button"), click("#intro-skip"), skipDialog, "0", "0"] },
+  kite("kite.webp", "#/play/13", 5000),
+  kite("kite-bibliothek.webp", "#/library"),
+  kite("kite-wissen.webp", "#/knowledge"),
   { id: "share.png", path: "index.html", size: { width: 1200, height: 630, deviceScaleFactor: 1 }, wait: 5000 },
 ];
 const ONLY = process.argv.slice(2);
@@ -90,6 +98,10 @@ async function main() {
         await send("Page.reload");
       }
       await sleep(shot.wait);
+      for (const expression of shot.after ?? []) {
+        await send("Runtime.evaluate", { expression });
+        await sleep(1500);
+      }
       const result = await send("Page.captureScreenshot", shot.id.endsWith(".png") ? { format: "png" } : { format: "webp", quality: 82 });
       if (!result.result?.data) throw new Error(`Screenshot fehlgeschlagen: ${shot.id}`);
       const file = join(OUT, shot.id);

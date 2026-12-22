@@ -1,0 +1,93 @@
+// Ein Projekt je Eintrag. Neues Projekt: Eintrag ergänzen, Bilder nach assets/ legen, "npm run build".
+// repo: Name bei GitHub, dann stehen die letzten Commits dabei. shots: Bilder in assets/. demo: läuft auf der Seite im abgeschotteten iframe.
+const POPUPS = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
+
+export const projects = [
+  {
+    id: "viewlive",
+    title: "ViewLive",
+    lead: "Ein Markdown-Editor für VS Code, in dem du direkt im fertigen Dokument schreibst.",
+    text: "Tabellen, Formeln und Code bearbeitest du dort, wo du sie liest. In der Datei bleibt normales Markdown stehen, deshalb funktionieren Speichern, Rückgängig und Git wie immer.",
+    from: "2026-11",
+    repo: "ViewLive",
+    facts: [
+      ["Rolle", "Allein entwickelt"],
+      ["Technik", "TypeScript, Tree-sitter als WebAssembly, KaTeX, Vite, esbuild"],
+      ["Prüfung", "Typen, Lint und Tests in einer echten VS-Code-Instanz"],
+    ],
+    demo: { label: "Editor starten", src: "demos/viewlive/index.html", sandbox: `${POPUPS} allow-downloads`, allow: "clipboard-write", theme: true },
+    shots: [
+      { src: "viewlive-light.webp", dark: "viewlive-dark.webp", width: 1920, height: 1200, alt: "ViewLive mit einem geöffneten Dokument: Überschriften, ein Zitat und eine Tabelle, fertig formatiert." },
+      { src: "viewlive-tabelle.webp", width: 1920, height: 1200, alt: "Weiter unten im Dokument: eine Tabelle, eine gesetzte Summenformel und ein Codeblock." },
+      { src: "viewlive-mathe.webp", width: 1920, height: 1200, alt: "Dasselbe Dokument im dunklen Design mit Formel, farbigem Code und Aufgabenliste." },
+    ],
+    links: [
+      { label: "Quellcode", href: "https://github.com/Suptimio/ViewLive" },
+      { label: "Im eigenen Tab", href: "demos/viewlive/index.html" },
+    ],
+    keywords: "Markdown Editor Extension Erweiterung PDF",
+  },
+  {
+    id: "kite",
+    title: "KITE",
+    lead: "Interaktive Geschichten, mit denen Gründerinnen schwierige Gespräche üben.",
+    text: "Bei der Bank, mit der Presse, mit den Eltern: Du wählst Antworten, erkennst diskriminierende Muster und bekommst am Ende eine Auswertung. Die ursprüngliche Unity-App haben wir im Software-Engineering-Labor komplett für das Web neu gebaut.",
+    from: "2026-03",
+    to: "2026-08",
+    facts: [
+      ["Rolle", "Teil eines internationalen, englischsprachigen Scrum-Teams, Sommersemester 2026"],
+      ["Technik", "Web Components ohne Framework, eigener Router, Engine für Szenen aus JSON"],
+      ["Prüfung", "GitLab CI testet jeden Push und veröffentlicht den Hauptzweig"],
+    ],
+    demo: { label: "App starten", src: "demos/kite/index.html", sandbox: POPUPS },
+    shots: [
+      { src: "kite.webp", width: 780, height: 1560, alt: "KITE auf dem Handy: Eine gezeichnete Figur begrüßt dich, darüber stehen drei Antworten zur Auswahl." },
+      { src: "kite-bibliothek.webp", width: 780, height: 1560, alt: "Die Bibliothek: sechseckige Kacheln mit Geschichten wie „Kredit beantragen“ und „Investor überzeugen“." },
+      { src: "kite-wissen.webp", width: 780, height: 1560, alt: "Der Bereich Wissen erklärt Biases im Gründungsprozess, mit Suche und aufklappbaren Themen." },
+    ],
+    links: [
+      { label: "Offizielle App", href: "https://kite-app.de" },
+      { label: "Forschungsprojekt", href: "https://www.hs-heilbronn.de/de/kite-II" },
+      { label: "Im eigenen Tab", href: "demos/kite/index.html" },
+    ],
+    note: { text: "KITE ist ein Forschungsprojekt der Hochschule Heilbronn, hier läuft unser Stand aus dem Labor. Inhalte: Hochschule Heilbronn, Lab for Social Informatics,", link: { label: "CC BY-SA 4.0", href: "demos/kite/NOTICE.txt" } },
+    keywords: "Visual Novel Gründerinnen Hochschule Labor Team HHN",
+  },
+  {
+    id: "blackout",
+    title: "Blackout",
+    lead: "Ein Rätselspiel, in dem du nach einem Sonnensturm das Internet neu startest.",
+    text: "Du lernst Binärzahlen, Logikgatter, Verschlüsselung und Routing, indem du sie benutzt. Eine Runde dauert 30 bis 45 Minuten, ab etwa 12 Jahren und ohne Vorwissen.",
+    from: "2026-10",
+    facts: [
+      ["Rolle", "Zu zweit mit Kevin Ganske, Kurs „MINT-Spiele entwickeln“, Wintersemester 2026/27"],
+      ["Technik", "JavaScript, SVG und Canvas, Klang über Web Audio"],
+      ["Algorithmik", "Dijkstra prüft, ob dein Weg durchs Netz der schnellste ist"],
+    ],
+    demo: { label: "Spiel starten", src: "demos/blackout/index.html", sandbox: "allow-scripts" },
+    shots: [
+      { src: "blackout.webp", width: 1920, height: 1200, alt: "Startbildschirm von Blackout: der Titel in Leuchtschrift vor einer dunklen Stadt." },
+      { src: "blackout-karte.webp", width: 1920, height: 1200, alt: "Die Netzkarte im Spiel mit sechs Sektoren, rechts erklärt die Systemroutine ARIA den nächsten Schritt." },
+    ],
+    links: [
+      { label: "Anleitung", href: "demos/blackout/material/anleitung.html" },
+      { label: "Präsentation (PDF)", href: "demos/blackout/material/blackout-zwischenpraesentation.pdf" },
+      { label: "Im eigenen Tab", href: "demos/blackout/index.html" },
+    ],
+    keywords: "Spiel Game Browser Rätsel MINT",
+  },
+  {
+    id: "website",
+    title: "Diese Website",
+    lead: "Aus Daten gebaut: Ein neues Projekt ist ein neuer Eintrag in einer Datei.",
+    text: "Suche, Übersicht und Projektseite entstehen aus denselben Daten. Kein Framework und keine Pakete, nur HTML, CSS, JavaScript und ein kurzes Bauskript.",
+    from: "2026-12",
+    facts: [
+      ["Rolle", "Eigenes Projekt, gebaut mit KI-Agenten"],
+      ["Technik", "JavaScript-Module, WebGL, View Transitions, Node.js"],
+      ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Bilder und Suche"],
+    ],
+    links: [{ label: "Quellcode", href: "https://github.com/Suptimio/Suptimio.github.io" }],
+    keywords: "Portfolio Homepage Statisch",
+  },
+];

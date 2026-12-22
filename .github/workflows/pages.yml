@@ -37,10 +37,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CI: "true"
 
+      - name: Seite bauen und prüfen
+        run: npm run build && npm test
+
       - name: Seite zusammenstellen (nur öffentliche Dateien)
         run: |
           mkdir _site
-          cp -r index.html datenschutz.html 404.html assets css js data demos _site/
+          cp -r index.html datenschutz.html 404.html assets content css js demos _site/
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
 

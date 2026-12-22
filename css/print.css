@@ -1,0 +1,28 @@
+/* Gedruckt wird der erste Bildschirm als einseitiger Lebenslauf */
+@media print {
+  @page { size: A4; margin: 14mm 15mm; }
+  :root, :root[data-theme="dark"] { color-scheme: light; --ground: #fff; --ink: #000; --edge: 0px; }
+  body { font-size: 10pt; }
+  .bar, .projects, .automation, .actions button, .foot, .search, .skip, .name canvas, .contact h2, .index-skills header p { display: none !important; }
+  .overview { padding: 0; }
+  .name, .name h1 { margin: 0; padding: 0; color: #000; }
+  .name h1 { font-size: 30pt; }
+  .intro { grid-template-columns: 1fr; gap: 1mm; padding: 2mm 0 5mm; }
+  .intro p, .index { font-size: 10pt; }
+  .intro p + p { color: inherit; }
+  .index { display: flex; flex-direction: column; gap: 5mm; }
+  .index h2 { font-size: 13pt; padding-bottom: 1.5mm; }
+  .index-stations { order: -1; }
+  .index-stations li { grid-template-columns: 42mm 1fr auto; padding: 1.2mm 0; }
+  .index-stations span { grid-area: 1 / 3; }
+  .index-projects a { padding: 1.5mm 0; }
+  .index-projects b { font-size: 11pt; }
+  .index-skills dl > div { display: grid; grid-template-columns: 42mm 1fr; padding: 1.2mm 0; }
+  .index :is([data-id], [data-in], dd span) { opacity: 1 !important; filter: none !important; }
+  .index-skills button { font-weight: 400; text-decoration: none; }
+  .contact { padding: 5mm 0 0; }
+  .mail { margin: 0; font-size: 12pt; letter-spacing: 0; text-decoration: none; }
+  .actions { gap: 1mm 6mm; margin-top: 1.5mm; }
+  .actions a { min-height: 0; padding: 0; border: 0; font-size: 0; }
+  .actions a::after { content: attr(href); font-size: 10pt; font-weight: 400; }
+}

@@ -1,0 +1,70 @@
+/* Projekte als langer Streifen, der seitwärts läuft */
+.projects { --tall: clamp(420px, calc(100svh - var(--bar) - 150px), 760px); padding: 40px 0 48px; }
+.projects-head { display: flex; align-items: center; gap: 12px 36px; flex-wrap: wrap; padding: 0 var(--edge) 20px; }
+.projects-head h2 { font-size: clamp(32px, 3.4vw, 52px); margin-right: auto; }
+.projects-head nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.projects-head nav a { padding: 10px 0; color: var(--soft); text-decoration-color: transparent; }
+.projects-head nav a[aria-current] { color: var(--ink); text-decoration: underline 2px currentColor; }
+.projects-arrows { display: flex; gap: 8px; }
+.projects-arrows button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 4px; transition: border-color 160ms ease, opacity 160ms ease, transform 160ms var(--out); }
+.projects-arrows button:active { transform: scale(0.95); }
+.projects-arrows button:disabled { opacity: 0.35; cursor: default; }
+.projects-arrows svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.strip {
+  display: flex; align-items: flex-start; gap: 88px;
+  padding: 4px var(--edge) 20px; scroll-padding-left: var(--edge);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--ink) var(--mark);
+  cursor: grab;
+}
+.strip.dragging { cursor: grabbing; user-select: none; }
+.strip:focus-visible { outline-offset: -3px; }
+
+.project { display: flex; align-items: flex-start; gap: 20px; flex: none; scroll-margin-top: calc(var(--bar) + 96px); }
+.project-text { width: 424px; height: var(--tall); padding-right: 24px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; cursor: auto; }
+.project h3 { font-size: 40px; }
+.project .lead { margin: 10px 0 14px; font-size: 20px; line-height: 1.35; font-weight: 560; text-wrap: balance; }
+.project dl { margin: 18px 0 14px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
+.project dl div { display: grid; grid-template-columns: 6.2em 1fr; padding: 8px 0; border-top: 1px solid var(--line); }
+.project dt { color: var(--soft); }
+.links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.links a { padding: 8px 0; font-weight: 560; }
+.project .note { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--soft); }
+.project h4 { margin-top: 14px; font-size: 15px; font-weight: 600; }
+.commits { font-size: 14px; line-height: 1.4; }
+.commits li { display: grid; grid-template-columns: 6.4em 1fr; margin-top: 6px; }
+.commits time { color: var(--soft); }
+.commits a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.shot { position: relative; flex: none; height: var(--tall); border-radius: 6px; overflow: hidden; background: var(--mark); }
+.shot[data-shape="wide"] { aspect-ratio: 8 / 5; max-width: calc(100vw - var(--edge) * 2); }
+.shot[data-shape="phone"] { aspect-ratio: 1 / 2; }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; user-select: none; }
+.shot .button { position: absolute; left: 20px; bottom: 20px; background: #0d1017; border-color: #eceef2; color: #eceef2; }
+.shot iframe { display: block; width: 100%; height: 100%; border: 0; }
+.shot.running { cursor: auto; }
+.source { width: min(760px, 100vw - var(--edge) * 2); margin: 0; padding: 24px 28px; overflow: auto; background: var(--ink); color: var(--ground); font: 14px/1.65 ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace; cursor: auto; }
+.source code { display: block; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.filters { position: absolute; width: 0; height: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .projects-arrows button:not(:disabled):hover { border-color: var(--ink); }
+  .projects-head nav a:hover { color: var(--ink); }
+  .shot .button:hover { background: #eceef2; color: #0d1017; }
+}
+@media screen and (max-width: 700px) {
+  .projects { --tall: auto; }
+  .projects-arrows { display: none; }
+  .projects-head h2 { width: 100%; }
+  .strip { gap: 20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .project { width: calc(100vw - var(--edge) * 2 - 20px); flex-wrap: wrap; scroll-snap-align: start; }
+  .project-text { width: 100%; padding: 0; overflow: visible; order: 2; }
+  .shot:not(:nth-child(2)) { display: none; }
+  .shot { width: 100%; height: auto; order: 1; }
+  .shot[data-shape="phone"] { aspect-ratio: 4 / 5; }
+  .shot.running { aspect-ratio: auto; height: 78svh; }
+  .shot .button { left: 12px; bottom: 12px; }
+  .commits li { margin-top: 0; }
+  .commits :is(a, time) { padding: 8px 0; }
+}

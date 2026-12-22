@@ -1,0 +1,86 @@
+@font-face {
+  font-family: "Mona Sans";
+  src: url("../assets/fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+/* Zwei Farben, die beim Umschalten die Rollen tauschen. Alles andere ist daraus gemischt. */
+:root {
+  color-scheme: light;
+  --ground: #eceef2;
+  --ink: #0d1017;
+  --soft: color-mix(in srgb, var(--ink) 68%, var(--ground));
+  --line: color-mix(in srgb, var(--ink) 16%, var(--ground));
+  --mark: color-mix(in srgb, var(--ink) 10%, var(--ground));
+  --edge: clamp(20px, 2.8vw, 48px);
+  --bar: 60px;
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0d1017;
+  --ink: #eceef2;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/1.5 "Mona Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, pre { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 640; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--ink); color: var(--ground); }
+
+.skip { position: absolute; left: var(--edge); top: -60px; z-index: 20; padding: 10px 16px; background: var(--ink); color: var(--ground); }
+.skip:focus { top: 8px; }
+
+.button {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--ink); border-radius: 4px;
+  font-weight: 560; text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--out);
+}
+.button:active { transform: scale(0.97); }
+
+:root[data-theme="light"] .on-dark, :root[data-theme="dark"] .on-light { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover { text-decoration-color: currentColor; }
+  .button:hover { background: var(--ink); color: var(--ground); }
+}
+
+/* Themenwechsel: die neue Seite liegt oben und wird als Tintenfleck freigelegt (js/modules/theme.js) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* Nebenseiten */
+.page { max-width: 720px; margin: 0 auto; padding: 56px var(--edge) 96px; }
+.page h1 { font-size: clamp(32px, 5vw, 48px); overflow-wrap: anywhere; hyphens: auto; }
+.page h1:not(:first-child) { margin-top: 80px; }
+.page h2 { margin-top: 40px; font-size: 20px; }
+.page :is(p, ul) { margin-top: 12px; }
+.page ul { padding-left: 20px; list-style: disc; }
+.page li + li { margin-top: 6px; }
+.lost { min-height: calc(100svh - var(--bar)); display: grid; align-content: center; justify-items: start; gap: 24px; padding: 40px var(--edge); }
+.lost h1 { font-size: clamp(40px, 9vw, 128px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition-duration: 1ms !important; }
+}
