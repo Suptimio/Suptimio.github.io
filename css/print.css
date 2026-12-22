@@ -3,21 +3,19 @@
   @page { size: A4; margin: 14mm 15mm; }
   :root, :root[data-theme="dark"] { color-scheme: light; --ground: #fff; --ink: #000; --accent: #000; --edge: 0px; }
   body { font-size: 10pt; }
-  .bar, .tools, .projects, .automation, .actions button, .foot, .search, .skip, .filters, .contact h2, .viewport canvas, .commits-lane, .playhead { display: none !important; }
+  .bar, .tools, .projects, .hero canvas, .hero-tools, .rule, .overview-head, .sorts, .typo, .facts, .automation, .actions button, .foot, .search, .skip, .contact h2, .viewport canvas, .commits-lane, .playhead { display: none !important; }
   .overview { padding: 0; }
-  .intro { grid-template-columns: 1fr; gap: 1mm; padding: 0 0 4mm; }
-  .intro h1 { margin: 0 0 1mm; font-size: 28pt; }
-  .intro p { font-size: 10pt; }
-  .intro p:last-child { color: inherit; }
+  .hero h1 { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; padding: 0 !important; font-size: 24pt !important; }
+  .hero-text { display: block; padding: 2mm 0 4mm; }
+  .who { gap: 1mm; max-width: none; font-size: 10pt; }
   .timeline { margin: 0; }
-  .lanes { filter: none !important; }
   .lane { padding-bottom: 3mm; }
-  .lane h2, .skills dt { font-size: 12pt; font-weight: 640; }
-  .lane h2 { padding-bottom: 0.8mm; }
+  .lane h3, .skills dt { font-size: 12pt; font-weight: 600; }
+  .lane h3 { padding-bottom: 0.8mm; }
   .lane li { padding: 0.9mm 0; border-top: 0.2mm solid var(--line); }
   .span, .span a { width: auto !important; transform: none !important; }
   .span a { grid-template-columns: 42mm auto minmax(0, 1fr); }
-  .overview :is([data-id], [data-in], dd span) { opacity: 1 !important; filter: none !important; }
+  .overview :is([data-id], [data-in], dd span) { opacity: 1 !important; }
   .skills { padding-top: 1mm; font-size: 10pt; }
   .skills dl { grid-template-columns: minmax(0, 1fr); gap: 1.4mm; }
   .skills dl > div { display: grid; grid-template-columns: 42mm 1fr; column-gap: 16px; }
@@ -25,7 +23,7 @@
   .skills dd ul { gap: 0 3mm; }
   .skills :is(button, span) { padding: 0; }
   .skills button { font-weight: 400; }
-  .contact { padding: 5mm 0 0; }
+  .contact { padding: 5mm 0 0; border: 0; }
   .mail { margin: 0; font-size: 12pt; letter-spacing: 0; text-decoration: none; }
   .actions { gap: 1mm 6mm; margin-top: 1.5mm; }
   .actions a { min-height: 0; padding: 0; border: 0; font-size: 0; }

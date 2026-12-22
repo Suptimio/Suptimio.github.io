@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import * as content from "../content/index.js";
 import { period } from "../js/lib/period.js";
+import { distance, path, table } from "../js/lib/distance.js";
+import { next } from "../js/lib/life.js";
 import { createSearch, entriesFrom } from "../js/lib/search.js";
+import { LISTS, record, SORTS } from "../js/lib/sorts.js";
 import { output, read } from "./build.mjs";
 
 const page = await read("index.html");
@@ -33,4 +36,21 @@ assert.equal(first("rumaenisch"), "Rumänisch (B1)");
 assert.equal(first("mayer"), "Praktikum Softwareentwicklung");
 assert.ok(find("team").some((hit) => hit.title === "KITE"));
 assert.deepEqual(find("xyzzy"), []);
-console.log(`✓ ${ids.length} ids, ${known.size} Einträge, Suche in Ordnung`);
+
+// Algorithmen: jedes Verfahren sortiert jede Liste, und keine Zahl geht unterwegs verloren.
+for (const { id } of content.algorithms) {
+  for (const list of Object.values(LISTS).map((make) => make(32))) {
+    const states = record(SORTS[id], list);
+    const sorted = list.toSorted((a, b) => a - b);
+    assert.deepEqual(states.at(-1), sorted, id);
+    for (const state of states) assert.deepEqual(state.toSorted((a, b) => a - b), sorted, id);
+  }
+}
+for (const [a, b, steps] of [["javascirpt", "javascript", 1], ["", "git", 3], ["kitten", "sitting", 3], ["git", "git", 0]]) {
+  assert.equal(distance(a, b), steps);
+  assert.equal(path(a, b, table(a, b)).edits.length, steps);
+}
+// Ein Blinker kippt von waagerecht nach senkrecht.
+const blinker = Uint8Array.from({ length: 25 }, (_, i) => (i > 10 && i < 14 ? 1 : 0));
+assert.deepEqual([...blinker.map((_, i) => next(blinker, 5, i))].flatMap((on, i) => (on ? i : [])), [7, 12, 17]);
+console.log(`✓ ${ids.length} ids, ${known.size} Einträge, Suche und Algorithmen in Ordnung`);

@@ -1,17 +1,23 @@
 import { copy, printCv } from "./modules/actions.js";
+import clock from "./modules/clock.js";
 import demo from "./modules/demo.js";
+import life from "./modules/life.js";
 import search from "./modules/search.js";
-import strip from "./modules/strip.js";
+import sorts from "./modules/sorts.js";
 import theme from "./modules/theme.js";
 import timeline from "./modules/timeline.js";
 import trace from "./modules/trace.js";
+import typo from "./modules/typo.js";
 
 // Welches Modul zu welchem Element gehört. Neues Verhalten: Datei in modules/ anlegen und hier eintragen.
 const MODULES = {
   "[data-theme-toggle]": theme,
   "[data-timeline]": timeline,
   "[data-trace]": trace,
-  "[data-strip]": strip,
+  "[data-life]": life,
+  "[data-sorts]": sorts,
+  "[data-typo]": typo,
+  "[data-clock]": clock,
   "[data-demo]": demo,
   "[data-copy]": copy,
   "[data-print]": printCv,

@@ -5,7 +5,7 @@
   box-shadow: 0 24px 64px -16px rgb(11 20 17 / 0.45);
 }
 .search[open] { display: flex; flex-direction: column; }
-.search::backdrop { background: rgb(11 20 17 / 0.35); backdrop-filter: blur(6px); }
+.search::backdrop { background: rgb(11 20 17 / 0.35); }
 .search input { flex: none; width: 100%; padding: 18px 20px; border: 0; border-bottom: 1px solid var(--line); outline: 0; background: none; color: inherit; font: inherit; font-size: 20px; }
 .search input::placeholder { color: var(--soft); opacity: 1; }
 .search input::-webkit-search-cancel-button { display: none; }

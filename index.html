@@ -9,21 +9,24 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f3f6f4">
   <title>Lukas Alischer, Softwareentwickler aus Heilbronn</title>
-  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Eine Zeitachse zum Ziehen und Zoomen, dazu Projekte zum Ausprobieren.">
+  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Algorithmen zum Zuschauen und ein Name, der lebt.">
   <link rel="canonical" href="https://suptimio.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://suptimio.github.io/">
   <meta property="og:title" content="Lukas Alischer, Softwareentwickler aus Heilbronn">
-  <meta property="og:description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Eine Zeitachse zum Ziehen und Zoomen, dazu Projekte zum Ausprobieren.">
+  <meta property="og:description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Algorithmen zum Zuschauen und ein Name, der lebt.">
   <meta property="og:image" content="https://suptimio.github.io/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/hubot-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/timeline.css">
   <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/algorithms.css">
+  <link rel="stylesheet" href="css/facts.css">
   <link rel="stylesheet" href="css/automation.css">
   <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/search.css">
@@ -37,6 +40,8 @@
     <a class="bar-home" href="#oben">Lukas Alischer</a>
     <nav aria-label="Hauptnavigation">
       <a href="#projekte">Projekte</a>
+      <a href="#algorithmen">Algorithmen</a>
+      <a href="#fun-facts">Fun Facts</a>
       <a href="#automatisierung">Automatisierung</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
@@ -49,11 +54,27 @@
     </button>
   </header>
   <main id="inhalt">
-  <section class="overview" id="oben" data-trace>
-    <div class="intro">
-      <h1>Lukas Alischer</h1>
-      <p>Ich studiere Software Engineering in Heilbronn und will in die Automatisierung und Digitalisierung.</p>
-      <p>Gerade bin ich im Praxissemester bei Mayer &amp; Ott. Offen bin ich für eine Werkstudentenstelle und für eine Abschlussarbeit im Unternehmen.</p>
+  <section class="hero" id="oben" data-life>
+    <h1>Lukas Alischer</h1>
+    <canvas aria-hidden="true"></canvas>
+    <div class="hero-tools">
+      <p data-status></p>
+      <div class="set" role="group" aria-label="Game of Life">
+        <button type="button">Start</button><button type="button">Schritt</button><button type="button">Zurück</button>
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="who">
+        <p>Ich studiere Software Engineering in Heilbronn und will in die Automatisierung und Digitalisierung.</p>
+        <p>Gerade bin ich im Praxissemester bei Mayer &amp; Ott. Offen bin ich für eine Werkstudentenstelle und für eine Abschlussarbeit im Unternehmen.</p>
+      </div>
+      <p class="rule">Mein Name oben ist ein Startmuster für Conways Game of Life. Eine Zelle überlebt mit zwei oder drei Nachbarn, bei genau drei entsteht eine neue. Mehr Regeln gibt es nicht. Fahr darüber, dann fängt er an zu leben.</p>
+    </div>
+  </section>
+  <section class="overview" id="werdegang" aria-labelledby="werdegang-titel" data-trace>
+    <div class="overview-head">
+      <h2 id="werdegang-titel">Was ich wann gemacht habe</h2>
+      <p>Welche Station in welche Zeile kommt, entscheidet ein Greedy-Algorithmus: nach Beginn sortieren, dann immer die erste freie Zeile nehmen. So brauchen Studium, Arbeit und Lehre so wenige Zeilen wie möglich.</p>
     </div>
     <div class="timeline" id="zeitachse" data-timeline>
       <div class="tools" hidden>
@@ -73,7 +94,7 @@
         <canvas aria-hidden="true"></canvas>
         <div class="lanes">
       <section class="lane" data-lane="studium" data-rows="1">
-        <h2>Studium</h2>
+        <h3>Studium</h3>
         <ul>
         <li class="span" data-id="abitur" data-from="2015" data-to="2023" data-row="0">
           <a href="#zeitachse"><b>Abitur</b> <span>Justinus-Kerner-Gymnasium</span> <time>2015 bis 2023</time></a>
@@ -86,7 +107,7 @@
         </li></ul>
       </section>
       <section class="lane" data-lane="arbeit" data-rows="2">
-        <h2>Arbeit</h2>
+        <h3>Arbeit</h3>
         <ul>
         <li class="span" data-id="patiententransport" data-from="2024-04" data-to="2024-08" data-row="0">
           <a href="#zeitachse"><b>Patiententransport</b> <span>SLK-Kliniken Heilbronn</span> <time>04/2024 bis 08/2024</time></a>
@@ -99,7 +120,7 @@
         </li></ul>
       </section>
       <section class="lane" data-lane="lehre" data-rows="2">
-        <h2>Lehre</h2>
+        <h3>Lehre</h3>
         <ul>
         <li class="span" data-id="mentoring" data-from="2025-03" data-to="2025-08" data-row="0">
           <a href="#zeitachse"><b>Mentoring für Studierende</b> <span>Hochschule Heilbronn</span> <time>03/2025 bis 08/2025</time></a>
@@ -109,7 +130,7 @@
         </li></ul>
       </section>
       <section class="lane" data-lane="projekte" data-rows="4">
-        <h2>Projekte</h2>
+        <h3>Projekte</h3>
         <ul>
         <li class="span" data-id="kite" data-from="2026-03" data-to="2026-08" data-row="0">
           <a href="#kite"><b>KITE</b> <span>Interaktive Geschichten, mit denen Gründerinnen schwierige Gespräche üben.</span> <time>03/2026 bis 08/2026</time></a>
@@ -125,7 +146,7 @@
         </li></ul>
       </section>
           <section class="lane commits-lane" data-lane="commits" data-rows="1">
-            <h2>Öffentliche Commits</h2>
+            <h3>Öffentliche Commits</h3>
             <ul><li class="day" data-day="2026-11-29" data-count="2"></li><li class="day" data-day="2026-11-28" data-count="1"></li><li class="day" data-day="2026-11-27" data-count="2"></li><li class="day" data-day="2026-11-22" data-count="3"></li><li class="day" data-day="2026-11-21" data-count="1"></li><li class="day" data-day="2026-11-20" data-count="3"></li><li class="day" data-day="2026-11-19" data-count="1"></li><li class="day" data-day="2026-11-15" data-count="2"></li><li class="day" data-day="2026-11-14" data-count="1"></li><li class="day" data-day="2026-11-12" data-count="3"></li><li class="day" data-day="2026-11-11" data-count="2"></li></ul>
           </section>
         </div>
@@ -144,15 +165,7 @@
     </section>
   </section>
   <section class="projects" id="projekte" aria-labelledby="projekte-titel">
-    <div class="projects-head">
-      <h2 id="projekte-titel">Projekte</h2>
-      <nav aria-label="Projekt auswählen"><a href="#viewlive" data-jump="viewlive">ViewLive</a><a href="#kite" data-jump="kite">KITE</a><a href="#blackout" data-jump="blackout">Blackout</a><a href="#website" data-jump="website">Diese Website</a></nav>
-      <div class="projects-arrows" hidden data-arrows>
-        <button type="button" data-step="-1" aria-label="Zurück"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button>
-        <button type="button" data-step="1" aria-label="Weiter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.5 13.5 10 8 15.5"/></svg></button>
-      </div>
-    </div>
-    <div class="strip" data-strip tabindex="0" role="region" aria-label="Projekte, seitwärts scrollen">
+    <h2 id="projekte-titel">Was ich gebaut habe</h2>
   <article class="project" id="viewlive" aria-labelledby="viewlive-titel">
     <div class="project-text">
       <h3 id="viewlive-titel">ViewLive</h3>
@@ -163,6 +176,7 @@
       <h4>Letzte Commits</h4>
       <ol class="commits"><li><time datetime="2026-11-29T06:40:18Z">29.11.2026</time><a href="https://github.com/Suptimio/ViewLive/commit/7c36f2b345236ecf7880ae1d4bf68b4b94c4d358" lang="en">katex math with price-safe $ parsing, code block syntax colors with box, language label and cop…</a></li><li><time datetime="2026-11-29T02:39:48Z">29.11.2026</time><a href="https://github.com/Suptimio/ViewLive/commit/a51bcead9afcf5763f6cfbc7b55e02730609ab05" lang="en">link autocomplete, table align/sort bars, table fitting, list continuation and central delays</a></li><li><time datetime="2026-11-28T07:32:23Z">28.11.2026</time><a href="https://github.com/Suptimio/ViewLive/commit/7622386942f365d6c831e2fa6d75075e057a3e88" lang="en">setext, nested lists, quotes, images, task lists, links and footnotes</a></li></ol>
     </div>
+    <div class="shots">
   <div class="shot" data-shape="wide">
     <img class="on-light" src="assets/viewlive-light.webp" width="1920" height="1200" alt="ViewLive mit einem geöffneten Dokument: Überschriften, ein Zitat und eine Tabelle, fertig formatiert." draggable="false" loading="lazy"><img class="on-dark" src="assets/viewlive-dark.webp" width="1920" height="1200" alt="ViewLive mit einem geöffneten Dokument: Überschriften, ein Zitat und eine Tabelle, fertig formatiert." draggable="false" loading="lazy">
     <button class="button" type="button" data-demo="viewlive" hidden>Editor starten</button>
@@ -173,6 +187,7 @@
   <div class="shot" data-shape="wide">
     <img class="" src="assets/viewlive-mathe.webp" width="1920" height="1200" alt="Dasselbe Dokument im dunklen Design mit Formel, farbigem Code und Aufgabenliste." draggable="false" loading="lazy">
   </div>
+    </div>
   </article>
   <article class="project" id="kite" aria-labelledby="kite-titel">
     <div class="project-text">
@@ -183,6 +198,7 @@
       <p class="links"><a href="https://kite-app.de">Offizielle App</a><a href="https://www.hs-heilbronn.de/de/kite-II">Forschungsprojekt</a><a href="demos/kite/index.html" target="_blank" rel="noopener">Im eigenen Tab</a></p>
       <p class="note">KITE ist ein Forschungsprojekt der Hochschule Heilbronn, hier läuft unser Stand aus dem Labor. Inhalte: Hochschule Heilbronn, Lab for Social Informatics, <a href="demos/kite/NOTICE.txt">CC BY-SA 4.0</a>.</p>
     </div>
+    <div class="shots">
   <div class="shot" data-shape="phone">
     <img class="" src="assets/kite.webp" width="780" height="1560" alt="KITE auf dem Handy: Eine gezeichnete Figur begrüßt dich, darüber stehen drei Antworten zur Auswahl." draggable="false" loading="lazy">
     <button class="button" type="button" data-demo="kite" hidden>App starten</button>
@@ -193,6 +209,7 @@
   <div class="shot" data-shape="phone">
     <img class="" src="assets/kite-wissen.webp" width="780" height="1560" alt="Der Bereich Wissen erklärt Biases im Gründungsprozess, mit Suche und aufklappbaren Themen." draggable="false" loading="lazy">
   </div>
+    </div>
   </article>
   <article class="project" id="blackout" aria-labelledby="blackout-titel">
     <div class="project-text">
@@ -202,6 +219,7 @@
       <dl><div><dt>Rolle</dt><dd>Zu zweit mit Kevin Ganske, Kurs „MINT-Spiele entwickeln“, Wintersemester 2026/27</dd></div><div><dt>Technik</dt><dd>JavaScript, SVG und Canvas, Klang über Web Audio</dd></div><div><dt>Algorithmik</dt><dd>Dijkstra prüft, ob dein Weg durchs Netz der schnellste ist</dd></div></dl>
       <p class="links"><a href="demos/blackout/material/anleitung.html" target="_blank" rel="noopener">Anleitung</a><a href="demos/blackout/material/blackout-zwischenpraesentation.pdf" target="_blank" rel="noopener">Präsentation (PDF)</a><a href="demos/blackout/index.html" target="_blank" rel="noopener">Im eigenen Tab</a></p>
     </div>
+    <div class="shots">
   <div class="shot" data-shape="wide">
     <img class="" src="assets/blackout.webp" width="1920" height="1200" alt="Startbildschirm von Blackout: der Titel in Leuchtschrift vor einer dunklen Stadt." draggable="false" loading="lazy">
     <button class="button" type="button" data-demo="blackout" hidden>Spiel starten</button>
@@ -209,6 +227,7 @@
   <div class="shot" data-shape="wide">
     <img class="" src="assets/blackout-karte.webp" width="1920" height="1200" alt="Die Netzkarte im Spiel mit sechs Sektoren, rechts erklärt die Systemroutine ARIA den nächsten Schritt." draggable="false" loading="lazy">
   </div>
+    </div>
   </article>
   <article class="project" id="website" aria-labelledby="website-titel">
     <div class="project-text">
@@ -218,7 +237,8 @@
       <dl><div><dt>Rolle</dt><dd>Eigenes Projekt, gebaut mit KI-Agenten</dd></div><div><dt>Technik</dt><dd>JavaScript-Module, Canvas, View Transitions, Node.js</dd></div><div><dt>Prüfung</dt><dd>Ein Test baut die Seite und prüft Verweise, Bilder und Suche</dd></div></dl>
       <p class="links"><a href="https://github.com/Suptimio/Suptimio.github.io">Quellcode</a></p>
     </div>
-    <pre class="shot source" tabindex="0" aria-label="Quelltext: So sieht ein Projekteintrag aus"><code>{
+    <div class="shots">
+      <pre class="source" tabindex="0" aria-label="Quelltext: So sieht ein Projekteintrag aus"><code>{
   id: &quot;blackout&quot;,
   title: &quot;Blackout&quot;,
   lead: &quot;Ein Rätselspiel, in dem du nach einem Sonnensturm das Internet neu startest.&quot;,
@@ -241,7 +261,102 @@
   ],
   keywords: &quot;Spiel Game Browser Rätsel MINT&quot;,
 },</code></pre>
-  </article></div>
+    </div>
+  </article>
+  </section>
+  <section class="sorts" id="algorithmen" aria-labelledby="algorithmen-titel" data-sorts>
+    <div class="sorts-panel">
+      <div class="sorts-head">
+        <h2 id="algorithmen-titel">Vier Wege, dieselben 32 Zahlen zu sortieren</h2>
+        <p>Jede Linie ist eine Zahl, jeder Schritt nach rechts ein Vergleich. Scroll weiter, dann laufen alle vier gleichzeitig.</p>
+        <div class="set" role="group" aria-label="Reihenfolge am Anfang">
+          <button type="button" data-list="zufall">Zufällig</button><button type="button" data-list="fast">Fast sortiert</button><button type="button" data-list="umgekehrt">Rückwärts</button>
+        </div>
+      </div>
+      <div class="plots">
+        <figure data-sort="insertion">
+          <figcaption><h3>Insertion Sort</h3> <span title="Aufwand im schlechtesten Fall">O(n²)</span> <output></output></figcaption>
+          <canvas aria-hidden="true"></canvas>
+          <p>Schiebt jede Zahl so weit nach vorn, bis sie passt.</p>
+        </figure>
+        <figure data-sort="merge">
+          <figcaption><h3>Merge Sort</h3> <span title="Aufwand im schlechtesten Fall">O(n log n)</span> <output></output></figcaption>
+          <canvas aria-hidden="true"></canvas>
+          <p>Teilt die Liste, sortiert die Hälften und fügt sie zusammen.</p>
+        </figure>
+        <figure data-sort="quick">
+          <figcaption><h3>Quicksort</h3> <span title="Aufwand im schlechtesten Fall">O(n²)</span> <output></output></figcaption>
+          <canvas aria-hidden="true"></canvas>
+          <p>Teilt an der letzten Zahl in kleinere und größere.</p>
+        </figure>
+        <figure data-sort="heap">
+          <figcaption><h3>Heapsort</h3> <span title="Aufwand im schlechtesten Fall">O(n log n)</span> <output></output></figcaption>
+          <canvas aria-hidden="true"></canvas>
+          <p>Baut einen Baum im Array und nimmt immer den größten Wert.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="typo" id="tippfehler" aria-labelledby="tippfehler-titel" data-typo>
+    <div>
+      <h2 id="tippfehler-titel">Wie die Suche Tippfehler versteht</h2>
+      <p>Sie zählt, wie viele Änderungen zwischen zwei Wörtern liegen. Jede Zelle ist das Minimum ihrer Nachbarn plus eins, wenn etwas geändert werden muss. Unten rechts steht das Ergebnis, grün ist der Weg dorthin.</p>
+      <p>Bis zu einem Fehler zeigt die Suche oben den Treffer trotzdem.</p>
+      <label for="wort">Vertipp dich</label>
+      <input id="wort" type="text" value="javascirpt" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="typo-result" role="status"></p>
+    </div>
+    <div class="matrix" tabindex="0" role="region" aria-label="Tabelle der Editierdistanz"><table></table></div>
+  </section>
+  <section class="facts" id="fun-facts" aria-labelledby="facts-titel">
+    <div class="facts-head">
+      <h2 id="facts-titel">Was kommt hier raus?</h2>
+      <p>Echtes JavaScript. Erst raten, dann aufklappen. Die Antworten hat das Bauskript dieser Seite ausgerechnet.</p>
+      <h3>Diese Seite in Zahlen</h3>
+      <dl class="numbers"><div><dt>Zeilen JavaScript im Browser</dt><dd>1088</dd></div><div><dt>Zeilen CSS</dt><dd>448</dd></div><div><dt>Zeilen Inhalt, Vorlagen und Werkzeuge</dt><dd>1713</dd></div><div><dt>Installierte Pakete</dt><dd>0</dd></div></dl>
+    </div>
+    <div class="quiz">
+      <details>
+        <summary><code lang="en">0.1 + 0.2</code></summary>
+        <p><samp>0.30000000000000004</samp></p>
+        <p>Binär sind 0,1 und 0,2 unendlich lange Brüche, wie 1/3 im Dezimalsystem. Der Rechner muss runden, und das sieht man.</p>
+      </details>
+      <details>
+        <summary><code lang="en">[10, 9, 1].sort()</code></summary>
+        <p><samp>[ 1, 10, 9 ]</samp></p>
+        <p>Ohne Vergleichsfunktion sortiert sort() nach Text, und „10“ steht im Alphabet vor „9“.</p>
+      </details>
+      <details>
+        <summary><code lang="en">&quot;b&quot; + &quot;a&quot; + +&quot;a&quot; + &quot;a&quot;</code></summary>
+        <p><samp>'baNaNa'</samp></p>
+        <p>+&quot;a&quot; will aus dem Buchstaben eine Zahl machen. Das klappt nicht, also kommt NaN heraus.</p>
+      </details>
+      <details>
+        <summary><code lang="en">typeof NaN</code></summary>
+        <p><samp>'number'</samp></p>
+        <p>NaN heißt „keine Zahl“, ist im Standard IEEE 754 aber ein Wert vom Typ Gleitkommazahl.</p>
+      </details>
+      <details>
+        <summary><code lang="en">Math.max() &lt; Math.min()</code></summary>
+        <p><samp>true</samp></p>
+        <p>Ohne Argumente startet max bei minus unendlich und min bei plus unendlich. So stimmt der erste Vergleich immer.</p>
+      </details>
+      <details>
+        <summary><code lang="en">2 ** 53 === 2 ** 53 + 1</code></summary>
+        <p><samp>true</samp></p>
+        <p>Eine Gleitkommazahl hat 53 Bit für die Ziffern. Danach werden die Lücken zwischen ganzen Zahlen größer als 1.</p>
+      </details>
+      <details>
+        <summary><code lang="en">&quot;👩‍💻&quot;.length</code></summary>
+        <p><samp>5</samp></p>
+        <p>Das Emoji besteht aus Frau, unsichtbarem Verbinder und Laptop. Gezählt werden 16-Bit-Einheiten, nicht Zeichen.</p>
+      </details>
+      <details>
+        <summary><code lang="en">new Date(2 ** 31 * 1000).toISOString()</code></summary>
+        <p><samp>'2038-01-19T03:14:08.000Z'</samp></p>
+        <p>Ab dieser Sekunde passt die Unixzeit nicht mehr in 32 Bit mit Vorzeichen. Alte Systeme landen dann im Jahr 1901.</p>
+      </details>
+    </div>
   </section>
   <section class="automation" id="automatisierung" aria-labelledby="automatisierung-titel">
     <h2 id="automatisierung-titel">Was schon von allein läuft</h2>
@@ -249,21 +364,25 @@
     <ul class="jobs">
       <li>
         <h3>Alle drei Stunden</h3>
+        <code lang="en">17 */3 * * *</code>
         <p>Eine GitHub Action holt meine neuesten Commits, baut diese Website und veröffentlicht sie.</p>
         <p class="where">Diese Website<a href="https://github.com/Suptimio/Suptimio.github.io/blob/main/.github/workflows/pages.yml">Workflow ansehen</a></p>
       </li>
       <li>
         <h3>Bei jedem Push</h3>
+        <code lang="en">git push</code>
         <p>GitLab CI lässt die Tests laufen und veröffentlicht den Hauptzweig.</p>
         <p class="where">KITE</p>
       </li>
       <li>
         <h3>Auf einen Befehl</h3>
+        <span></span>
         <p>Editor und Erweiterung werden gebaut, Typen und Stil geprüft. Die Tests laufen in einer echten VS-Code-Instanz.</p>
         <p class="where">ViewLive</p>
       </li>
       <li>
         <h3>Auf einen Befehl</h3>
+        <code lang="en">npm run previews</code>
         <p>Ein Skript öffnet die Projekte in einem unsichtbaren Browser und fotografiert die Bilder für diese Seite.</p>
         <p class="where">Diese Website</p>
       </li>
@@ -285,6 +404,7 @@
   </main>
   <footer class="foot">
     <p>© 2026 Lukas Alischer</p>
+    <p hidden>Unixzeit <span data-clock></span></p>
     <nav aria-label="Rechtliches">
       <a href="https://github.com/Suptimio/Suptimio.github.io">Code dieser Seite</a>
       <a href="datenschutz.html">Datenschutz</a>

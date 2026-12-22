@@ -5,6 +5,8 @@ export const header = () => html`
     <a class="bar-home" href="#oben">Lukas Alischer</a>
     <nav aria-label="Hauptnavigation">
       <a href="#projekte">Projekte</a>
+      <a href="#algorithmen">Algorithmen</a>
+      <a href="#fun-facts">Fun Facts</a>
       <a href="#automatisierung">Automatisierung</a>
       <a href="#kontakt">Kontakt</a>
     </nav>

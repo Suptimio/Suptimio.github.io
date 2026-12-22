@@ -1,4 +1,4 @@
-// Zeigt, was zusammengehört: Kenntnis -> Projekte und Stationen, und umgekehrt. Alles andere verwischt.
+// Zeigt, was zusammengehört: Kenntnis -> Projekte und Stationen, und umgekehrt. Alles andere tritt zurück.
 export default function trace(area) {
   const users = [...area.querySelectorAll("[data-in]")];
   const items = [...area.querySelectorAll("[data-id]")];

@@ -17,6 +17,7 @@ export const contact = ({ profile }) => {
 export const footer = ({ profile }) => html`
   <footer class="foot">
     <p>© 2026 ${profile.name}</p>
+    <p hidden>Unixzeit <span data-clock></span></p>
     <nav aria-label="Rechtliches">
       <a href="${profile.source}">Code dieser Seite</a>
       <a href="datenschutz.html">Datenschutz</a>

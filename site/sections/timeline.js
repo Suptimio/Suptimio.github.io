@@ -10,7 +10,7 @@ const span = ({ entry, row }) => html`
         </li>`;
 const lane = (title, list, kind) => html`
       <section class="lane" data-lane="${kind}" data-rows="${Math.max(...list.map((x) => x.row)) + 1}">
-        <h2>${title}</h2>
+        <h3>${title}</h3>
         <ul>${list.map(span)}</ul>
       </section>`;
 
@@ -18,12 +18,11 @@ const skill = ({ name, in: used }) => html`<li>${used
   ? html`<button type="button" data-in="${used.join(" ")}" aria-pressed="false">${name}</button>`
   : html`<span>${name}</span>`}</li>`;
 
-export const timeline = ({ profile, projects, stations, skills, days }) => html`
-  <section class="overview" id="oben" data-trace>
-    <div class="intro">
-      <h1>${profile.name}</h1>
-      <p>${profile.headline}</p>
-      <p>${profile.now}</p>
+export const timeline = ({ projects, stations, skills, days }) => html`
+  <section class="overview" id="werdegang" aria-labelledby="werdegang-titel" data-trace>
+    <div class="overview-head">
+      <h2 id="werdegang-titel">Was ich wann gemacht habe</h2>
+      <p>Welche Station in welche Zeile kommt, entscheidet ein Greedy-Algorithmus: nach Beginn sortieren, dann immer die erste freie Zeile nehmen. So brauchen Studium, Arbeit und Lehre so wenige Zeilen wie möglich.</p>
     </div>
     <div class="timeline" id="zeitachse" data-timeline>
       <div class="tools" hidden>
@@ -44,7 +43,7 @@ export const timeline = ({ profile, projects, stations, skills, days }) => html`
         <div class="lanes">${LANES.map(([title, kind]) => lane(title, rows(stations.filter((s) => s.kind === kind)), kind))}
           ${lane("Projekte", rows(projects, true), "projekte")}
           <section class="lane commits-lane" data-lane="commits" data-rows="1">
-            <h2>Öffentliche Commits</h2>
+            <h3>Öffentliche Commits</h3>
             <ul>${days.map(([date, count]) => html`<li class="day" data-day="${date}" data-count="${count}"></li>`)}</ul>
           </section>
         </div>

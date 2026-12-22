@@ -1,6 +1,5 @@
 import { still } from "../lib/motion.js";
 import { day, end, start } from "../lib/time.js";
-import { createWisch } from "../lib/wisch.js";
 
 const NAMES = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const LONG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
@@ -18,7 +17,6 @@ export default function timeline(area) {
   const playhead = area.querySelector(".playhead");
   const readout = area.querySelector(".readout");
   const buttons = [...area.querySelectorAll("[data-range]")];
-  const wisch = createWisch("wisch-zeit", [lanes], 0.35);
 
   const spans = [...area.querySelectorAll(".span")].map((el) => {
     el.style.setProperty("--row", el.dataset.row);
@@ -168,19 +166,15 @@ export default function timeline(area) {
   function loop(now) {
     const dt = Math.min(0.05, (now - time) / 1000);
     time = now;
-    const before = x(TODAY);
-    const zoom = view.to - view.from;
     const k = 1 - Math.exp(-dt * pace);
     view.from += (target.from - view.from) * k;
     view.to += (target.to - view.to) * k;
     const size = view.to - view.from;
     const near = (Math.abs(target.from - view.from) + Math.abs(target.to - view.to)) / size < 0.0004;
     if (near) Object.assign(view, target);
-    // Verwischt wird beim Schieben, nicht beim Zoomen.
-    const smeared = wisch(Math.abs(size / zoom - 1) < 0.002 ? x(TODAY) - before : 0);
     drawGrid();
     place();
-    if (near && !smeared) {
+    if (near) {
       frame = 0;
       pace = 9;
     } else frame = requestAnimationFrame(loop);

@@ -6,6 +6,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 /* Grund und Schrift tauschen beim Umschalten die Rollen. Grün gehört den Projekten und Commits. */
 :root {
   color-scheme: light;
@@ -19,6 +26,7 @@
   --mark: color-mix(in srgb, var(--ink) 10%, var(--ground));
   --edge: clamp(20px, 2.8vw, 48px);
   --bar: 60px;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
   --out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 :root[data-theme="dark"] {
@@ -46,7 +54,10 @@ body {
 }
 h1, h2, h3, h4, p, ul, ol, dl, dd, pre { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { font-weight: 680; font-stretch: 112%; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--mono); font-weight: 560; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: clamp(24px, 2.3vw, 34px); }
+code, samp, kbd, output { font-family: var(--mono); font-size: 0.94em; }
+section > h2, section > div > h2 { max-width: 34ch; }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -58,10 +69,18 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 .skip { position: absolute; left: var(--edge); top: -60px; z-index: 20; padding: 10px 16px; background: var(--ink); color: var(--ground); }
 .skip:focus { top: 8px; }
 
+/* Knopfgruppe */
+.set { display: flex; }
+.set button { white-space: nowrap; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule); margin-left: -1px; font: 500 14px/1 var(--mono); transition: background-color 160ms ease, color 160ms ease; }
+.set button:first-child { margin-left: 0; border-radius: 3px 0 0 3px; }
+.set button:last-child { border-radius: 0 3px 3px 0; }
+.set button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.set button:focus-visible { position: relative; z-index: 1; }
+
 .button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
-  border: 1px solid var(--ink); border-radius: 4px;
-  font-weight: 560; text-decoration: none;
+  border: 1px solid var(--ink); border-radius: 3px;
+  font: 500 15px/1 var(--mono); text-decoration: none;
   transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--out);
 }
 .button:active { transform: scale(0.97); }
@@ -70,6 +89,7 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 
 @media (hover: hover) and (pointer: fine) {
   a:hover { text-decoration-color: currentColor; }
+  .set button:not([aria-pressed="true"]):hover { background: var(--mark); }
   .button:hover { background: var(--ink); color: var(--ground); }
 }
 

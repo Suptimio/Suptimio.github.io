@@ -1,0 +1,22 @@
+.facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 40px 64px; align-items: start; padding: 96px var(--edge); border-top: 1px solid var(--rule); }
+.facts-head > p { max-width: 48ch; margin-top: 14px; }
+.facts-head h3 { margin-top: 44px; font-size: 17px; }
+.numbers { margin-top: 10px; }
+.numbers div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
+.numbers dd { font: 500 16px/1.5 var(--mono); }
+.quiz details { border-top: 1px solid var(--rule); }
+.quiz details:last-child { border-bottom: 1px solid var(--rule); }
+.quiz summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; cursor: pointer; font-size: clamp(16px, 1.35vw, 20px); list-style: none; }
+.quiz summary::-webkit-details-marker { display: none; }
+.quiz summary::after { content: "?"; flex: none; width: 1.8em; color: var(--accent); font: 560 1em/1 var(--mono); text-align: right; }
+.quiz [open] summary::after { content: "–"; }
+.quiz code { overflow-wrap: anywhere; }
+.quiz details p { max-width: 60ch; padding-bottom: 18px; }
+.quiz details p:has(samp) { padding-bottom: 8px; }
+.quiz samp { color: var(--accent); font-size: clamp(17px, 1.6vw, 24px); font-weight: 560; overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) {
+  .quiz summary:hover { color: var(--accent); }
+}
+@media screen and (max-width: 900px) {
+  .facts { grid-template-columns: minmax(0, 1fr); padding: 64px var(--edge); }
+}

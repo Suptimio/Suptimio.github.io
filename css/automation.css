@@ -1,23 +1,16 @@
-.automation { padding: 72px var(--edge) 88px; background: var(--ink); color: var(--ground); }
-.automation h2 { font-size: clamp(32px, 3.4vw, 52px); }
-.automation > .lead { max-width: 62ch; margin-top: 16px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; }
-.jobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 44px; }
-.jobs li { display: flex; flex-direction: column; padding-top: 14px; border-top: 2px solid currentColor; }
-.jobs h3 { margin-bottom: 10px; font-size: 24px; }
-.where { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: auto; padding-top: 16px; font-weight: 600; }
-.where a { font-weight: 400; }
+.automation { padding: 96px var(--edge); border-top: 1px solid var(--rule); }
+.automation > .lead { max-width: 62ch; margin-top: 14px; }
+.jobs { margin-top: 36px; }
+.jobs li { display: grid; grid-template-columns: 1.1fr 1.1fr 2.4fr 1.4fr; gap: 6px 32px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); }
+.jobs h3 { font-size: 16px; letter-spacing: 0; }
+.jobs code { color: var(--accent); }
+.where { display: flex; flex-wrap: wrap; gap: 0 16px; color: var(--soft); }
 .about { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; margin-top: 88px; }
 .about h2 { grid-column: span 2; }
-.automation ::selection { background: var(--ground); color: var(--ink); }
-.automation :focus-visible { outline-color: var(--ground); }
-
-@media screen and (max-width: 1100px) {
-  .jobs, .about { grid-template-columns: 1fr 1fr; }
-}
-@media screen and (max-width: 700px) {
-  .automation { padding: 56px var(--edge) 64px; }
-  .jobs, .about { grid-template-columns: 1fr; }
-  .about { margin-top: 64px; }
+@media screen and (max-width: 900px) {
+  .automation { padding: 64px var(--edge); }
+  .jobs li { grid-template-columns: minmax(0, 1fr); }
+  .about { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
   .about h2 { grid-column: 1; }
   .where a { padding: 10px 0; margin: -10px 0; }
 }
