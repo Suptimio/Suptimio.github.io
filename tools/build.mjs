@@ -33,7 +33,8 @@ const numbers = [
 ];
 
 const modules = (await list("js", "content")).filter((path) => path !== "js/theme.js");
+const icon = `data:image/svg+xml,${encodeURIComponent((await read("assets/favicon.svg")).trim())}`;
 
-export const output = page({ ...content, modules, facts, numbers, recent, days: Object.entries(snapshot.days) }).toString().replace(/[ \t]+$/gm, "").replace(/\n{2,}/g, "\n");
+export const output = page({ ...content, modules, icon, facts, numbers, recent, days: Object.entries(snapshot.days) }).toString().replace(/[ \t]+$/gm, "").replace(/\n{2,}/g, "\n");
 
 if (process.argv[1]?.endsWith("build.mjs")) await writeFile(file("index.html"), output);

@@ -15,7 +15,7 @@ assert.equal(page, output, 'index.html ist nicht aktuell. Bitte "npm run build" 
 const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 assert.equal(new Set(ids).size, ids.length, "Eine id kommt doppelt vor");
 for (const [, target] of page.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
-  if (/^(https:|mailto:)/.test(target)) continue;
+  if (/^(https:|mailto:|data:)/.test(target)) continue;
   const [path, hash] = target.split("#");
   if (path) assert.ok(existsSync(path), `Datei fehlt: ${path}`);
   else assert.ok(ids.includes(hash), `Ziel fehlt: #${hash}`);
