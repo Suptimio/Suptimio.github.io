@@ -87,6 +87,10 @@ export const projects = [
       ["Technik", "JavaScript-Module, Canvas, View Transitions, Node.js"],
       ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Bilder und Suche"],
     ],
+    demo: { label: "Website in der Website öffnen", src: "index.html", sandbox: `${POPUPS} allow-modals`, allow: "clipboard-write", nested: true },
+    shots: [
+      { src: "website-light.webp", dark: "website-dark.webp", width: 1920, height: 1200, alt: "Diese Website, wie du sie gerade vor dir hast, noch einmal in klein." },
+    ],
     links: [{ label: "Quellcode", href: "https://github.com/Suptimio/Suptimio.github.io" }],
     keywords: "Portfolio Homepage Statisch",
   },

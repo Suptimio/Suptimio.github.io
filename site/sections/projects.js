@@ -16,7 +16,7 @@ const commits = (list) => html`
       <h4>Letzte Commits</h4>
       <ol class="commits">${list.map(({ message, date, url }) => html`<li><time datetime="${date}">${date.slice(0, 10).split("-").reverse().join(".")}</time><a href="${url}" lang="en">${message}</a></li>`)}</ol>`;
 
-const project = ({ recent, source }) => (p) => html`
+const project = ({ recent }) => (p) => html`
   <article class="project" id="${p.id}" aria-labelledby="${p.id}-titel">
     <div class="project-text">
       <h3 id="${p.id}-titel">${p.title}</h3>
@@ -29,12 +29,11 @@ const project = ({ recent, source }) => (p) => html`
     </div>
     <div class="shots">
       ${(p.shots ?? []).map(shot(p))}
-      ${p.id === "website" ? html`<pre class="source" tabindex="0" aria-label="Quelltext: So sieht ein Projekteintrag aus"><code>${source}</code></pre>` : ""}
     </div>
   </article>`;
 
-export const projectList = ({ projects, recent, source }) => html`
+export const projectList = ({ projects, recent }) => html`
   <section class="projects" id="projekte" aria-labelledby="projekte-titel">
     <h2 id="projekte-titel">Was ich gebaut habe</h2>
-    ${projects.map(project({ recent, source }))}
+    ${projects.map(project({ recent }))}
   </section>`;
