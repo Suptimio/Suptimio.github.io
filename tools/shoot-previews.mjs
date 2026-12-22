@@ -10,7 +10,11 @@ const OUT = join(site, "assets");
 const BASE = process.env.BASE_URL || "http://127.0.0.1:8080/";
 const PORT = 9400 + Math.floor(Math.random() * 400);
 
+const wide = { width: 1280, height: 800, deviceScaleFactor: 1.5 };
 const SHOTS = [
+  { id: "viewlive-light.webp", path: "demos/viewlive/index.html#theme=light", size: wide, wait: 4000 },
+  { id: "viewlive-dark.webp", path: "demos/viewlive/index.html#theme=dark", size: wide, wait: 4000 },
+  { id: "blackout.webp", path: "demos/blackout/index.html", size: wide, wait: 2500 },
   {
     id: "kite.webp",
     path: "demos/kite/index.html",
@@ -18,7 +22,7 @@ const SHOTS = [
     before: "localStorage.setItem('tosAccepted','true'); location.hash = '#/play/13';",
     wait: 5000,
   },
-  { id: "share.png", path: "index.html", size: { width: 1200, height: 630, deviceScaleFactor: 1 }, wait: 11000 },
+  { id: "share.png", path: "index.html", size: { width: 1200, height: 630, deviceScaleFactor: 1 }, wait: 5000 },
 ];
 const ONLY = process.argv.slice(2);
 
@@ -78,6 +82,7 @@ async function main() {
     for (const shot of SHOTS.filter((s) => !ONLY.length || ONLY.includes(s.id))) {
       await send("Emulation.setDeviceMetricsOverride", { ...shot.size, mobile: false });
       const url = new URL(shot.path, BASE).href;
+      await send("Page.navigate", { url: "about:blank" });
       await send("Page.navigate", { url });
       await sleep(1500);
       if (shot.before) {

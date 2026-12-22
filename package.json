@@ -5,7 +5,7 @@
   "description": "Persönliche Portfolio-Website – statisch, ohne Abhängigkeiten.",
   "scripts": {
     "dev": "node tools/serve.mjs 8080",
-    "test": "node tools/check-grains.mjs",
+    "test": "node tools/check-lanes.mjs",
     "github": "node tools/fetch-github.mjs",
     "sync:viewlive": "node tools/sync-viewlive.mjs",
     "sync:demos": "node tools/sync-demos.mjs",

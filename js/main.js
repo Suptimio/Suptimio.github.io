@@ -1,32 +1,26 @@
-import { MODES, frequency } from "./grains.js";
-import { createPlate, reducedMotion } from "./plate.js";
+import { LANES, lengthAt, ribbon } from "./lanes.js";
+import { drawWords, reducedMotion, svgEl } from "./strands.js";
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-const plates = [];
+const main = $("inhalt");
 
 /* Design */
 const themeButton = $("theme");
 const paintTheme = () => {
   themeButton.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--stage").trim();
-  for (const plate of plates) plate.recolor();
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--ground").trim();
 };
-themeButton.addEventListener("click", async () => {
+themeButton.addEventListener("click", () => {
   const swap = () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch { /* gilt dann nur für diesen Besuch */ }
     paintTheme();
   };
-  if (!document.startViewTransition || reducedMotion()) return swap();
-  const { left, top, width, height } = themeButton.getBoundingClientRect();
-  const [x, y] = [left + width / 2, top + height / 2];
-  await document.startViewTransition(swap).ready;
-  root.animate(
-    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${Math.hypot(innerWidth, innerHeight)}px at ${x}px ${y}px)`] },
-    { duration: 650, easing: "cubic-bezier(.77, 0, .175, 1)", pseudoElement: "::view-transition-new(root)" },
-  );
+  if (!document.startViewTransition || reducedMotion()) swap();
+  else document.startViewTransition(swap);
 });
+paintTheme();
 
 /* Navigation */
 const menuButton = $("menu-button");
@@ -41,256 +35,216 @@ addEventListener("keydown", (event) => {
   setMenu(false);
   menuButton.focus();
 });
-// Die Projekte bestehen aus mehreren Abschnitten, deshalb zählt der letzte Anker über der Bildschirmmitte.
-const navLinks = [...document.querySelectorAll(".bar-links a")];
-const markSection = () => {
-  const current = navLinks.findLast((a) => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight / 2);
-  for (const a of navLinks) a.toggleAttribute("aria-current", a === current);
-};
-addEventListener("scroll", markSection, { passive: true });
-markSection();
 
-// Solange der große Name zu sehen ist, braucht die Kopfzeile ihn nicht.
-new IntersectionObserver(([entry]) => {
-  document.body.classList.toggle("at-top", entry.isIntersecting);
-  document.querySelector(".bar-name").inert = entry.isIntersecting;
-}, { rootMargin: "-60px 0px 0px" }).observe($("name"));
+/* Stränge: beginnen im Namen, laufen links durch die Seite und legen sich um ihr Projekt */
+const graph = $("graph");
+let strands = [];
+let nodes = [];
+let frontier = 0;
+let ticking = false;
+let start;
+let drawnWidth;
 
-/* Der Name schwingt mit der Platte: jeder Buchstabe wird breiter oder schmaler. */
-const name = $("name");
-const letters = [];
-name.setAttribute("aria-label", name.textContent);
-name.replaceChildren(...name.textContent.split(" ").map((word) => {
-  const w = document.createElement("span");
-  w.ariaHidden = "true";
-  w.append(...[...word].map((char) => {
-    const s = document.createElement("span");
-    s.textContent = char;
-    letters.push(s);
-    return s;
-  }));
-  return w;
-}));
-let mode = Number($("tone").value);
-const waveName = (drive, time) => {
-  const nodes = MODES[mode][1];
-  letters.forEach((s, i) => {
-    const wave = Math.cos((i / (letters.length - 1)) * nodes * Math.PI) * Math.sin(time * 7);
-    s.style.fontStretch = `${(100 + wave * drive * 25).toFixed(1)}%`;
-  });
+const boxOf = (el, origin) => {
+  const r = el.getBoundingClientRect();
+  return { left: r.left - origin.left, right: r.right - origin.left, top: r.top - origin.top, bottom: r.bottom - origin.top };
 };
 
-/* Platten */
-const tone = $("tone");
-let audio;
-const hum = () => {
-  if ($("sound").getAttribute("aria-pressed") !== "true") return;
-  audio ??= new AudioContext();
-  audio.resume();
-  const osc = audio.createOscillator();
-  const gain = audio.createGain();
-  const t = audio.currentTime;
-  osc.frequency.value = frequency(MODES[mode]);
-  gain.gain.setValueAtTime(0, t);
-  gain.gain.linearRampToValueAtTime(0.07, t + 0.05);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
-  osc.connect(gain).connect(audio.destination);
-  hum.last?.stop(t + 0.03);
-  hum.last = osc;
-  osc.start(t);
-  osc.stop(t + 2.7);
-};
-const showTone = () => {
-  const text = `${frequency(MODES[mode])} Hz`;
-  $("tone-value").textContent = text;
-  tone.setAttribute("aria-valuetext", text);
-  tone.style.setProperty("--fill", `${(mode / (MODES.length - 1)) * 100}%`);
-};
-showTone();
-
-const small = matchMedia("(max-width: 700px)").matches;
-try {
-  const hero = createPlate($("hero-sand"), $("hero-slot"), { grains: small ? 14000 : 30000, onFrame: waveName });
-  plates.push(hero);
-  hero.setMode(mode, 5);
-  const play = (next) => {
-    mode = next;
-    showTone();
-    hero.setMode(mode);
-    hum();
-  };
-  tone.addEventListener("input", () => play(Number(tone.value)));
-  $("sound").addEventListener("click", (event) => {
-    const on = event.currentTarget.getAttribute("aria-pressed") !== "true";
-    event.currentTarget.setAttribute("aria-pressed", String(on));
-    if (on) play(mode);
-    else hum.last?.stop();
-  });
-  $("hero-slot").addEventListener("plate-tap", () => {
-    tone.value = (mode + 1) % MODES.length;
-    play(Number(tone.value));
-  });
-
-  const contact = createPlate($("contact-sand"), $("contact-slot"), {
-    half: [2.5, 1], yaw: 0.2, pitch: 1.02, grains: small ? 14000 : 30000,
-  });
-  plates.push(contact);
-  await document.fonts.load("800 100px Archivo");
-  contact.setText("HALLO");
-  const input = $("sand-name");
-  let wait;
-  input.addEventListener("input", () => {
-    clearTimeout(wait);
-    wait = setTimeout(() => {
-      const value = input.value.trim();
-      contact.setText(value || "HALLO");
-      const subject = value ? `?subject=${encodeURIComponent(`Nachricht von ${value}`)}` : "";
-      $("mail").href = `mailto:lukas.alischer04@gmail.com${subject}`;
-    }, 350);
-  });
-} catch (error) {
-  console.warn("Platte nicht verfügbar:", error);
-  root.classList.add("no-plate");
-}
-paintTheme();
-
-/* Einmal auslösen, sobald ein Element gut sichtbar ist */
-const once = (element, run) => {
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    observer.disconnect();
-    run();
-  }, { threshold: 0.35 }).observe(element);
-};
-
-/* ViewLive: Quelltext gegen Dokument schieben */
-const compare = $("compare");
-const range = $("compare-range");
-const setCompare = () => compare.style.setProperty("--p", `${range.value}%`);
-range.addEventListener("input", () => { compare.classList.remove("gliding"); setCompare(); });
-if (!reducedMotion()) {
-  compare.style.setProperty("--p", "100%");
-  once(compare, () => { compare.classList.add("gliding"); setCompare(); });
-}
-
-/* Blackout: acht Häuser mit 128 bis 1 Fenstern, jede Summe ist eine Binärzahl */
-const skyline = $("skyline");
-const COLUMNS = [8, 8, 4, 4, 2, 2, 1, 1];
-let target = 202;
-const houses = COLUMNS.map((columns, i) => {
-  const value = 2 ** (7 - i);
-  const house = document.createElement("button");
-  house.type = "button";
-  house.className = `house cols-${columns}`;
-  house.setAttribute("aria-pressed", "false");
-  house.setAttribute("aria-label", `Haus mit ${value} ${value === 1 ? "Fenster" : "Fenstern"}`);
-  const windows = document.createElement("span");
-  windows.className = "windows";
-  windows.append(...Array.from({ length: value }, () => document.createElement("i")));
-  const label = document.createElement("span");
-  label.className = "switch";
-  label.textContent = value;
-  house.append(windows, label);
-  house.addEventListener("click", () => {
-    house.setAttribute("aria-pressed", String(house.getAttribute("aria-pressed") !== "true"));
-    checkGrid();
-  });
-  return house;
-});
-skyline.append(...houses);
-const strong = (text) => Object.assign(document.createElement("strong"), { textContent: text });
-function checkGrid() {
-  const bits = houses.map((h) => (h.getAttribute("aria-pressed") === "true" ? 1 : 0));
-  const lit = parseInt(bits.join(""), 2);
-  const solved = lit === target;
-  $("grid-game").classList.toggle("solved", solved);
-  if (!solved) {
-    $("order").replaceChildren("Bring genau ", strong(target), " Fenster zum Leuchten. Gerade sind es ", strong(lit), ".");
-    return;
+function build() {
+  // Nur bei neuer Breite neu setzen, sonst begänne die Zeichnung des Namens von vorn.
+  if (drawnWidth !== main.clientWidth) {
+    if (drawnWidth) $("name-lines").classList.add("still");
+    drawnWidth = main.clientWidth;
+    start = drawWords($("name-lines"), ["LUKAS", "ALISCHER"]);
   }
-  const again = Object.assign(document.createElement("button"), { type: "button", className: "link", textContent: "Neue Zahl" });
-  again.addEventListener("click", () => {
-    let next;
-    do next = 3 + Math.floor(Math.random() * 252); while (next === target);
-    target = next;
-    for (const h of houses) h.setAttribute("aria-pressed", "false");
-    checkGrid();
-    houses[0].focus();
+  const pitch = Math.max(start.unit, 4);
+  root.style.setProperty("--pitch", `${pitch}px`);
+  const thick = Math.max(Math.round(start.unit * 0.52), 2);
+  root.style.setProperty("--strand", `${thick}px`);
+  const fan = Math.min(Math.max(pitch * 3, 11), 28);
+  root.style.setProperty("--fan", `${fan}px`);
+
+  const origin = main.getBoundingClientRect();
+  const name = boxOf($("name-lines"), origin);
+  // Kanten auf ganzen Bildschirmpixeln bleiben scharf.
+  const snap = (x) => Math.round(x + origin.left - thick / 2) + thick / 2 - origin.left;
+  const column = (i) => snap(name.left + start.x + (i - 2) * pitch);
+  const radius = Math.max(pitch * 2.2, 14);
+  const gap = Math.max(pitch * 1.1, 8);
+  const around = (el, x) => {
+    const box = boxOf(el, origin);
+    const [top, right, bottom] = [box.top - gap, box.right + gap, box.bottom + gap];
+    return [[x, top], [right, top], [right, bottom], [x, bottom]];
+  };
+  const nodeY = (el) => {
+    const mark = boxOf(el.querySelector("[data-at]") ?? el, origin);
+    return (mark.top + mark.bottom) / 2;
+  };
+
+  nodes = [];
+  const place = (el, x) => {
+    const y = nodeY(el);
+    nodes.push({ y, el: svgEl("circle", { class: "node", "data-lane": el.dataset.node, cx: x, cy: y, r: Math.max(pitch * 0.72, 5) }) });
+    return y;
+  };
+
+  const fanTop = boxOf(document.querySelector(".log"), origin).top - fan * 3;
+  const paths = LANES.map((lane, i) => {
+    const x = column(i);
+    const points = [[pitch === start.unit ? x : name.left + start.x + (i - 2) * start.unit, name.top + start.y - 1]];
+    if (pitch !== start.unit) points.push([points[0][0], points[0][1] + 10], [x, points[0][1] + 26]);
+    for (const frame of main.querySelectorAll(`[data-frame="${lane}"]`)) points.push(...around(frame, x));
+    for (const el of main.querySelectorAll(`.commits [data-node="${lane}"]`)) place(el, x);
+    // Im Werdegang fächert sich das Bündel zum Git-Graphen auf.
+    const wide = snap(column(0) + i * fan);
+    if (i > 0) {
+      // tan(22,5°) hält die Linien auch in der Schräge parallel.
+      const top = fanTop - i * pitch * 0.414;
+      points.push([x, top], [wide, top + wide - x]);
+    }
+    const first = [...main.querySelectorAll(`.log [data-node="${lane}"]`)].map((el) => place(el, wide)).at(-1);
+    // Ein Strang endet bei seinem ersten Eintrag und zweigt dort vom Studium ab.
+    if (i > 0) points.push([wide, first + 40], [column(0), first + 40]);
+    else points.push([x, first]);
+    return { lane, points };
   });
-  $("order").replaceChildren("Das Netz steht. ", strong(lit), " ist binär ", strong(bits.join("")), ". ", again);
+
+  const x = column(0);
+  const offer = $("offer");
+  paths.push({ lane: "offen", points: [[x, place($("offer-start"), x)], ...around(offer, x)] });
+
+  const height = main.scrollHeight;
+  graph.setAttribute("viewBox", `0 0 ${origin.width} ${height}`);
+  graph.style.height = `${height}px`;
+  const known = new Map(strands.map((s) => [s.lane, s.shown > 0]));
+  strands = paths.map(({ lane, points }) => {
+    const d = ribbon(points, radius);
+    const line = svgEl("path", { class: "strand", "data-lane": lane, d });
+    const gapLine = svgEl("path", { class: "gap", d });
+    return { lane, line, gapLine, first: points[0][1] };
+  });
+  // Weiter links liegende Stränge kreuzen über den anderen. Das Studium liegt ohne Lücke obenauf, damit Abzweige es berühren.
+  const [trunk, ...others] = strands;
+  graph.replaceChildren(...others.toReversed().flatMap((s) => [s.gapLine, s.line]), trunk.line, ...nodes.map((n) => n.el));
+  for (const s of strands) {
+    s.total = s.line.getTotalLength();
+    const count = Math.ceil(s.total / 10);
+    s.samples = Array.from({ length: count + 1 }, (_, i) => {
+      const length = (s.total * i) / count;
+      return { length, y: s.line.getPointAtLength(length).y };
+    });
+    s.shown = known.get(s.lane) ? lengthAt(s.samples, frontier) : 0;
+    paint(s);
+  }
+  follow();
 }
 
-/* Werdegang: Balken bis zum heutigen Monat */
-const today = new Date();
-$("gantt").style.setProperty("--span", (today.getFullYear() - 2023) * 12 + today.getMonth() + 1 - 6);
-if (!reducedMotion()) {
-  $("gantt").classList.add("waiting");
-  once($("gantt"), () => $("gantt").classList.remove("waiting"));
+function paint(s) {
+  for (const path of [s.gapLine, s.line]) path.style.strokeDasharray = `${s.shown} ${s.total + 10}`;
 }
 
-/* Kenntnisse nach Projekt */
-const filters = [...document.querySelectorAll("[data-filter]")];
-const showTools = (id) => {
-  for (const b of filters) b.setAttribute("aria-pressed", String(b.dataset.filter === id));
-  for (const li of $("tools").querySelectorAll("li")) li.classList.toggle("used", (li.dataset.in ?? "").split(" ").includes(id));
-};
-for (const b of filters) b.addEventListener("click", () => showTools(b.dataset.filter));
-showTools("viewlive");
+function follow() {
+  const bottom = scrollY + innerHeight >= root.scrollHeight - 4;
+  const seen = bottom || reducedMotion() ? Infinity : Math.max(scrollY + innerHeight * 0.8, innerHeight) - main.offsetTop;
+  frontier = Math.max(frontier, seen);
+  for (const s of strands) s.target = lengthAt(s.samples, frontier);
+  for (const n of nodes) n.el.classList.toggle("on", n.y <= frontier);
+  if (reducedMotion()) {
+    for (const s of strands) { s.shown = s.target; paint(s); }
+  } else if (!ticking) {
+    ticking = true;
+    requestAnimationFrame(tick);
+  }
+}
+
+function tick() {
+  let moving = false;
+  for (const s of strands) {
+    const rest = s.target - s.shown;
+    if (rest <= 0) continue;
+    s.shown = rest < 1 ? s.target : s.shown + rest * 0.09;
+    paint(s);
+    moving ||= s.shown < s.target;
+  }
+  ticking = moving;
+  if (moving) requestAnimationFrame(tick);
+}
 
 /* Commits aus dem Schnappschuss der GitHub Action */
-fetch("data/github.json").then((r) => r.json()).then(({ recent, generatedAt }) => {
-  if (!recent?.length) return;
-  const format = (iso, options) => new Date(iso).toLocaleDateString("de-DE", options);
-  $("commit-list").append(...recent.slice(0, 5).map(({ repo, message, date, url }) => {
+fetch("data/github.json").then((r) => r.json()).then(({ recent }) => {
+  const commits = recent.filter((c) => c.repo.startsWith("ViewLive") && new URL(c.url).hostname === "github.com").slice(0, 4);
+  if (!commits.length) return;
+  $("commit-list").append(...commits.map(({ message, date, url }) => {
     const li = document.createElement("li");
-    const a = document.createElement("a");
-    if (new URL(url).hostname === "github.com") a.href = url;
-    a.lang = "en";
-    a.textContent = message;
-    const meta = document.createElement("span");
-    meta.textContent = `${repo}, ${format(date, { day: "numeric", month: "long" })}`;
-    li.append(a, meta);
+    li.dataset.node = "viewlive";
+    const hash = Object.assign(document.createElement("code"), { textContent: url.split("/").at(-1).slice(0, 7) });
+    hash.dataset.at = "";
+    const link = Object.assign(document.createElement("a"), { href: url, textContent: message, lang: "en" });
+    const day = Object.assign(document.createElement("time"), {
+      dateTime: date, textContent: new Date(date).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }),
+    });
+    li.append(hash, link, day);
     return li;
   }));
-  $("commit-date").textContent = `Stand ${format(generatedAt, { day: "numeric", month: "long", year: "numeric" })}`;
   $("commits").hidden = false;
 }).catch(() => { /* ohne Schnappschuss bleibt die Liste ausgeblendet */ });
 
-/* Demos: laufen im iframe ohne Zugriff auf diese Seite */
+build();
+setTimeout(() => $("name-lines").classList.add("still"), 3000);
+let waiting;
+new ResizeObserver(() => {
+  cancelAnimationFrame(waiting);
+  waiting = requestAnimationFrame(build);
+}).observe(main);
+addEventListener("scroll", follow, { passive: true });
+
+/* Kenntnisse: Streifen zeigen, in welchem Projekt ein Werkzeug steckt */
+for (const li of document.querySelectorAll("[data-in]")) {
+  const lanes = LANES.filter((lane) => li.dataset.in.split(" ").includes(lane));
+  const stripes = Object.assign(document.createElement("span"), { className: "stripes", ariaHidden: "true" });
+  stripes.append(...lanes.map((lane) => {
+    const i = document.createElement("i");
+    i.dataset.lane = lane;
+    return i;
+  }));
+  li.prepend(stripes);
+}
+
+/* Einen Strang hervorheben: gilt für die ganze Seite */
+const picks = [...document.querySelectorAll("[data-pick]")];
+const pick = (lane) => {
+  if (lane) root.dataset.strand = lane;
+  else delete root.dataset.strand;
+  for (const b of picks) b.setAttribute("aria-pressed", String(b.dataset.pick === lane));
+};
+for (const b of picks) {
+  b.addEventListener("click", () => pick(root.dataset.strand === b.dataset.pick ? null : b.dataset.pick));
+}
+
+/* Demos: die echten Anwendungen, im iframe ohne Zugriff auf diese Seite */
 const POPUPS = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
 const DEMOS = {
   viewlive: { title: "ViewLive", src: "demos/viewlive/index.html", sandbox: `${POPUPS} allow-downloads`, allow: "clipboard-write" },
   blackout: { title: "Blackout", src: "demos/blackout/index.html", sandbox: "allow-scripts" },
-  minigames: { title: "Blackout, einzelne Rätsel", src: "demos/blackout-minigames/index.html", sandbox: "allow-scripts" },
   kite: { title: "KITE", src: "demos/kite/index.html", sandbox: POPUPS },
 };
-const demoFrame = ({ title, sandbox, allow }, src) => {
-  const frame = document.createElement("iframe");
-  frame.title = title;
-  frame.setAttribute("sandbox", sandbox);
-  if (allow) frame.allow = allow;
-  frame.src = src;
-  frame.addEventListener("load", () => {
-    frame.focus();
-    frame.contentWindow.postMessage({ type: "portfolio-demo-visible" }, "*");
-  });
-  return frame;
-};
-const dialog = $("demo");
 for (const button of document.querySelectorAll("[data-demo]")) {
   button.addEventListener("click", () => {
-    const demo = DEMOS[button.dataset.demo];
-    const hash = button.dataset.demo === "viewlive" ? `#theme=${root.dataset.theme}` : "";
-    $("demo-title").textContent = demo.title;
-    $("demo-tab").href = demo.src;
-    $("demo-stage").replaceChildren(demoFrame(demo, demo.src + hash));
-    dialog.showModal();
+    const { title, src, sandbox, allow } = DEMOS[button.dataset.demo];
+    const frame = document.createElement("iframe");
+    frame.title = title;
+    frame.setAttribute("sandbox", sandbox);
+    if (allow) frame.allow = allow;
+    frame.src = button.dataset.demo === "viewlive" ? `${src}#theme=${root.dataset.theme}&autoplay=1` : src;
+    frame.addEventListener("load", () => {
+      frame.focus({ preventScroll: true });
+      frame.contentWindow.postMessage({ type: "portfolio-demo-visible" }, "*");
+    });
+    const stage = button.closest(".stage");
+    stage.classList.add("running");
+    stage.replaceChildren(frame);
   });
 }
-$("demo-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
-dialog.addEventListener("close", () => $("demo-stage").replaceChildren());
-$("kite-start").addEventListener("click", () => $("phone").replaceChildren(demoFrame(DEMOS.kite, DEMOS.kite.src)));
 
 /* Kontakt */
 $("copy").addEventListener("click", async (event) => {
