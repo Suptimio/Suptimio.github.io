@@ -6,19 +6,20 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f2f4f6">
+  <meta name="theme-color" content="#1231d6">
   <title>Lukas Alischer, Softwareentwickler aus Heilbronn</title>
-  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Drei Projekte zum Ausprobieren im Browser, Werdegang und Kontakt.">
+  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Ein Programm macht aus Zetteln einen Lebenslauf, dazu drei Projekte zum Ausprobieren.">
   <link rel="canonical" href="https://suptimio.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://suptimio.github.io/">
   <meta property="og:title" content="Lukas Alischer, Softwareentwickler aus Heilbronn">
-  <meta property="og:description" content="Drei Projekte zum Ausprobieren im Browser, Werdegang und Kontakt.">
+  <meta property="og:description" content="Ein Programm macht aus Zetteln einen Lebenslauf, dazu drei Projekte zum Ausprobieren.">
   <meta property="og:image" content="https://suptimio.github.io/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/reenie-beanie.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <script src="js/theme.js"></script>
   <script type="module" src="js/main.js"></script>
@@ -29,9 +30,9 @@
   <header class="bar">
     <a class="bar-name" href="#oben">suptimio</a>
     <nav class="bar-links" id="menu" aria-label="Hauptnavigation">
+      <a href="#werdegang">Werdegang</a>
       <a href="#projekte">Projekte</a>
       <a href="#kenntnisse">Kenntnisse</a>
-      <a href="#werdegang">Werdegang</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
     <button class="icon-button" type="button" id="theme" aria-label="Dunkles Design" aria-pressed="false">
@@ -43,41 +44,76 @@
   </header>
 
   <main id="inhalt">
-    <svg class="graph" id="graph" aria-hidden="true"></svg>
-
-    <section class="hero" id="oben">
-      <h1 class="name"><span>Lukas Alischer</span><svg id="name-lines" aria-hidden="true"></svg></h1>
-      <div class="hero-text inset">
+    <section class="hero blue" id="oben">
+      <div class="wrap intro">
+        <h1 class="name"><span class="typed">Lukas Alischer</span><span class="hand" aria-hidden="true">Lukas Alischer</span></h1>
         <div>
-          <p class="lead">Ich studiere Software Engineering in Heilbronn und entwickle Software, die du <span class="web">auf dieser Seite </span>direkt benutzen kannst.</p>
+          <p class="lead">Ich studiere Software Engineering in Heilbronn und will in die Automatisierung und Digitalisierung.</p>
           <p>Gerade bin ich im Praxissemester bei Mayer &amp; Ott und offen für eine Stelle als Werkstudent.</p>
           <div class="actions">
-            <a class="button" href="#projekte">Projekte ansehen</a>
+            <a class="button" href="#projekte">Projekte ausprobieren</a>
             <a class="button button-quiet" href="mailto:lukas.alischer04@gmail.com">E-Mail schreiben</a>
           </div>
         </div>
-        <div class="legend">
-          <p id="legend-label">Fünf Stränge, eine Seite. Wähl einen aus und folge ihm.</p>
-          <ul aria-labelledby="legend-label">
-            <li><button type="button" data-pick="studium" aria-pressed="false"><i data-lane="studium"></i><b>Studium</b><span>Hochschule Heilbronn</span></button></li>
-            <li><button type="button" data-pick="arbeit" aria-pressed="false"><i data-lane="arbeit"></i><b>Arbeit</b><span>Praktikum, Hilfskraft, Mentoring</span></button></li>
-            <li><button type="button" data-pick="blackout" aria-pressed="false"><i data-lane="blackout"></i><b>Blackout</b><span>Rätselspiel</span></button></li>
-            <li><button type="button" data-pick="kite" aria-pressed="false"><i data-lane="kite"></i><b>KITE</b><span>Interaktive Geschichten</span></button></li>
-            <li><button type="button" data-pick="viewlive" aria-pressed="false"><i data-lane="viewlive"></i><b>ViewLive</b><span>Markdown-Editor</span></button></li>
-          </ul>
+      </div>
+
+      <div class="wrap machine" id="werdegang">
+        <div class="input" id="machine-input" hidden>
+          <ol class="notes" id="notes" aria-hidden="true"></ol>
+          <div class="program">
+            <pre id="source" aria-label="Quelltext des Programms"></pre>
+            <div class="controls">
+              <button class="button button-quiet" type="button" id="run">Anhalten</button>
+              <button class="button button-quiet" type="button" id="step">Einzelschritt</button>
+            </div>
+          </div>
         </div>
+        <table class="sheet" id="cv" role="table">
+          <caption>Werdegang</caption>
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><mark data-kind="zeit">Zeit</mark></th><th role="columnheader" scope="col"><mark data-kind="was">Was</mark></th><th role="columnheader" scope="col"><mark data-kind="wo">Wo</mark></th></tr></thead>
+          <tbody id="rows">
+            <tr role="row"><td role="cell">seit 08/2026</td><td role="cell">Praktikum Softwareentwicklung</td><td role="cell">Mayer &amp; Ott</td></tr>
+            <tr role="row"><td role="cell">seit 08/2025</td><td role="cell">Wissenschaftliche Hilfskraft</td><td role="cell">Hochschule Heilbronn</td></tr>
+            <tr role="row"><td role="cell">05/2025 bis 06/2025</td><td role="cell">Nachhilfe in Scratch und Java</td><td role="cell">Sputnik e. V.</td></tr>
+            <tr role="row"><td role="cell">03/2025 bis 08/2025</td><td role="cell">Mentoring für Studierende</td><td role="cell">Hochschule Heilbronn</td></tr>
+            <tr role="row"><td role="cell">seit 09/2024</td><td role="cell">Software Engineering, B. Sc.</td><td role="cell">Hochschule Heilbronn</td></tr>
+            <tr role="row"><td role="cell">04/2024 bis 08/2024</td><td role="cell">Patiententransport</td><td role="cell">SLK-Kliniken Heilbronn</td></tr>
+            <tr role="row"><td role="cell">10/2023 bis 04/2024</td><td role="cell">Physik, B. Sc.</td><td role="cell">KIT Karlsruhe</td></tr>
+            <tr role="row"><td role="cell">2015 bis 2023</td><td role="cell">Abitur</td><td role="cell">Justinus-Kerner-Gymnasium</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">Ein kleines Programm macht hier aus acht Zetteln meinen Lebenslauf. Der Quelltext daneben ist genau die Funktion, die gerade läuft.</p>
       </div>
     </section>
 
-    <section class="inset" id="projekte">
-      <h2>Projekte</h2>
+    <section class="wrap" id="automatisierung">
+      <div class="section-head">
+        <h2>Was schon von allein läuft</h2>
+        <p>Ich bin noch im Studium und habe noch kein riesiges System gebaut. Aber was sich wiederholt, lasse ich ein Programm machen, und genau das will ich auch beruflich tun.</p>
+      </div>
+      <table class="jobs" role="table">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><mark data-kind="zeit">Wann</mark></th><th role="columnheader" scope="col"><mark data-kind="was">Was</mark></th><th role="columnheader" scope="col"><mark data-kind="wo">Wo</mark></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Alle drei Stunden<small id="next-run"></small></td><td role="cell">Eine GitHub Action holt meine neuesten Commits, prüft die Daten und veröffentlicht diese Website neu.</td><td role="cell">Diese Website<a class="link" href="https://github.com/Suptimio/Suptimio.github.io/blob/main/.github/workflows/pages.yml">Workflow ansehen</a></td></tr>
+          <tr role="row"><td role="cell">Bei jedem Push</td><td role="cell">GitLab CI lässt die Tests laufen und veröffentlicht den Hauptzweig.</td><td role="cell">KITE<small>im Team</small></td></tr>
+          <tr role="row"><td role="cell">Auf einen Befehl</td><td role="cell">Editor und Erweiterung werden gebaut, Typen und Stil geprüft. Die Tests laufen in einer echten VS-Code-Instanz.</td><td role="cell">ViewLive</td></tr>
+          <tr role="row"><td role="cell">Auf einen Befehl</td><td role="cell">Ein Skript öffnet die Projekte in einem unsichtbaren Browser und fotografiert die Vorschaubilder für diese Seite.</td><td role="cell">Diese Website</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="wrap" id="projekte">
+      <div class="section-head">
+        <h2>Projekte</h2>
+        <p>Hier laufen die echten Programme. Starte sie direkt auf der Seite.</p>
+      </div>
 
       <article class="project" id="viewlive">
         <div class="project-head">
           <h3>ViewLive</h3>
           <p class="lead">Ein Markdown-Editor für VS&nbsp;Code, in dem du direkt im fertigen Dokument schreibst.</p>
         </div>
-        <div class="stage wide" data-frame="viewlive">
+        <div class="stage wide">
           <img class="on-light" src="assets/viewlive-light.webp" width="1920" height="1200" alt="ViewLive mit einem geöffneten Dokument: Überschriften, Zitat und eine Tabelle, fertig formatiert.">
           <img class="on-dark" src="assets/viewlive-dark.webp" width="1920" height="1200" loading="lazy" alt="ViewLive mit einem geöffneten Dokument im dunklen Design.">
           <button class="button" type="button" data-demo="viewlive">Editor starten</button>
@@ -101,7 +137,7 @@
       </article>
 
       <article class="project project-phone" id="kite">
-        <div class="stage phone" data-frame="kite">
+        <div class="stage phone">
           <img src="assets/kite.webp" width="780" height="1560" loading="lazy" alt="KITE auf dem Handy: Eine gezeichnete Figur begrüßt dich, darüber stehen drei Antworten zur Auswahl.">
           <button class="button" type="button" data-demo="kite">App starten</button>
         </div>
@@ -132,7 +168,7 @@
           <h3>Blackout</h3>
           <p class="lead">Ein Rätselspiel, in dem du nach einem Sonnensturm das Internet neu startest.</p>
         </div>
-        <div class="stage wide" data-frame="blackout">
+        <div class="stage wide">
           <img src="assets/blackout.webp" width="1920" height="1200" loading="lazy" alt="Startbildschirm von Blackout: der Titel in Leuchtschrift vor einer dunklen Stadt.">
           <button class="button" type="button" data-demo="blackout">Spiel starten</button>
         </div>
@@ -152,14 +188,14 @@
       </article>
     </section>
 
-    <section class="inset skills" id="kenntnisse">
+    <section class="wrap skills" id="kenntnisse">
       <div class="section-head">
         <h2>Kenntnisse</h2>
-        <p>Die Streifen zeigen, in welchem der drei Projekte ein Werkzeug steckt.</p>
-        <div class="filter" role="group" aria-label="Projekt hervorheben">
-          <button type="button" data-pick="blackout" aria-pressed="false"><i data-lane="blackout"></i>Blackout</button>
-          <button type="button" data-pick="kite" aria-pressed="false"><i data-lane="kite"></i>KITE</button>
-          <button type="button" data-pick="viewlive" aria-pressed="false"><i data-lane="viewlive"></i>ViewLive</button>
+        <p>Wähl ein Projekt, dann wird angestrichen, was darin steckt.</p>
+        <div class="filter" role="group" aria-label="Projekt auswählen">
+          <button type="button" data-pick="blackout" aria-pressed="false">Blackout</button>
+          <button type="button" data-pick="kite" aria-pressed="false">KITE</button>
+          <button type="button" data-pick="viewlive" aria-pressed="false">ViewLive</button>
         </div>
       </div>
       <dl class="tools">
@@ -181,36 +217,34 @@
       </dl>
     </section>
 
-    <section class="inset" id="werdegang">
-      <div class="section-head">
-        <h2>Werdegang</h2>
-        <p>Das Neueste steht oben, wie im Git-Log. Jeder Strang endet dort, wo er angefangen hat.</p>
-      </div>
-      <ol class="log">
-        <li data-node="viewlive"><time data-at>11/2026</time><div><strong>ViewLive</strong><span>Erster Commit</span></div></li>
-        <li data-node="blackout"><time data-at>WS 2026/27</time><div><strong>Blackout</strong><span>Kurs „MINT-Spiele entwickeln“, Hochschule Heilbronn</span></div></li>
-        <li data-node="arbeit"><time data-at>seit 08/2026</time><div><strong>Praktikum in der Softwareentwicklung</strong><span>Mayer &amp; Ott, Praxissemester</span></div></li>
-        <li data-node="kite"><time data-at>SS 2026</time><div><strong>KITE</strong><span>Software-Engineering-Labor, Hochschule Heilbronn</span></div></li>
-        <li data-node="arbeit"><time data-at>seit 08/2025</time><div><strong>Wissenschaftliche Hilfskraft</strong><span>Hochschule Heilbronn</span></div></li>
-        <li data-node="arbeit"><time data-at>05/2025 bis 06/2025</time><div><strong>Nachhilfe in Scratch und Java</strong><span>Sputnik e. V., für Kinder und Jugendliche</span></div></li>
-        <li data-node="arbeit"><time data-at>03/2025 bis 08/2025</time><div><strong>Mentoring für Studierende</strong><span>Hochschule Heilbronn</span></div></li>
-        <li data-node="studium"><time data-at>seit 09/2024</time><div><strong>Software Engineering, B. Sc.</strong><span>Hochschule Heilbronn</span></div></li>
-        <li data-node="arbeit"><time data-at>04/2024 bis 08/2024</time><div><strong>Patiententransport</strong><span>SLK-Kliniken Heilbronn</span></div></li>
-        <li data-node="studium"><time data-at>10/2023 bis 04/2024</time><div><strong>Physik, B. Sc.</strong><span>Karlsruher Institut für Technologie</span></div></li>
-        <li data-node="studium"><time data-at>2015 bis 2023</time><div><strong>Abitur</strong><span>Justinus-Kerner-Gymnasium Heilbronn</span></div></li>
-      </ol>
-    </section>
-
-    <section class="inset contact" id="kontakt">
-      <h2 id="offer-start" data-node="offen"><span data-at>Ein Strang ist noch frei</span></h2>
-      <div class="offer" id="offer" data-frame="offen">
-        <p class="lead">Du hast eine Stelle, ein Projekt oder eine Frage? Schreib mir, dann fangen wir ihn zusammen an.</p>
-        <a class="address" href="mailto:lukas.alischer04@gmail.com">lukas.alischer04<wbr>@gmail.com</a>
-        <div class="actions">
-          <button class="button" type="button" id="copy">Adresse kopieren</button>
-          <button class="button button-quiet" type="button" id="print">Lebenslauf drucken</button>
-          <a class="link" href="https://github.com/Suptimio">GitHub</a>
-          <a class="link" href="https://www.linkedin.com/in/Lukas-Alischer">LinkedIn</a>
+    <section class="contact blue" id="kontakt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Schreib einfach drauflos</h2>
+          <p>Das Programm sucht heraus, worum es geht, und bereitet daraus eine <span class="nobr">E-Mail</span> vor. Es läuft nur in deinem Browser. Abgeschickt wird erst etwas, wenn du es in deinem Mailprogramm tust.</p>
+        </div>
+        <div class="reader" id="reader" hidden>
+          <div class="paper">
+            <label for="message">Deine Nachricht</label>
+            <div class="paper-text">
+              <div class="mirror" id="mirror" aria-hidden="true"></div>
+              <textarea id="message" rows="7" maxlength="1500" placeholder="Hi Lukas, wir suchen ab März …"></textarea>
+            </div>
+            <button class="link" type="button" id="example">Beispiel einsetzen</button>
+          </div>
+          <div class="result">
+            <dl id="fields"></dl>
+            <a class="button" id="send" href="mailto:lukas.alischer04@gmail.com">Als E-Mail öffnen</a>
+          </div>
+        </div>
+        <div class="direct">
+          <a class="address" href="mailto:lukas.alischer04@gmail.com">lukas.alischer04<wbr>@gmail.com</a>
+          <div class="actions">
+            <button class="button button-quiet" type="button" id="copy">Adresse kopieren</button>
+            <button class="button button-quiet" type="button" id="print">Lebenslauf drucken</button>
+            <a class="link" href="https://github.com/Suptimio">GitHub</a>
+            <a class="link" href="https://www.linkedin.com/in/Lukas-Alischer">LinkedIn</a>
+          </div>
         </div>
       </div>
     </section>

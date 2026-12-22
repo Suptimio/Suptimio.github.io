@@ -5,7 +5,7 @@ Meine Website: https://suptimio.github.io
 ## Technik
 
 - HTML, CSS und JavaScript-Module, ohne Framework und ohne Build-Schritt
-- Fünf Stränge zeichnen den Namen und laufen als Git-Graph durch die Seite: `js/lanes.js` rechnet die Linien, `js/strands.js` und `js/main.js` zeichnen sie als SVG
+- Ein kleines Programm liest acht Zettel und sortiert sie zum Lebenslauf: `js/read.js` erkennt Zeit, Tätigkeit und Ort, `js/main.js` zeigt jeden Schritt an. Dieselben Regeln lesen im Kontaktbereich die Nachricht mit
 - Projekt-Demos in Sandbox-iframes, Content-Security-Policy
 - GitHub Actions veröffentlicht die Seite und holt die neuesten Commits
 
@@ -15,9 +15,9 @@ Nötig ist nur Node.js ab Version 22.
 
 ```bash
 npm run dev   # http://localhost:8080
-npm test      # prüft die Geometrie der Linien
+npm test      # prüft, ob alle Zettel und Nachrichten richtig gelesen werden
 ```
 
 ## Lizenzen
 
-Schrift: Recursive, SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). Hinweise zu den Demos stehen in `demos/*/NOTICE.txt` und unter `datenschutz.html#lizenzen`.
+Schriften: Martian Mono, Hanken Grotesk und Reenie Beanie, alle SIL Open Font License 1.1 (`assets/fonts/*-OFL.txt`). Hinweise zu den Demos stehen in `demos/*/NOTICE.txt` und unter `datenschutz.html#lizenzen`.
