@@ -15,9 +15,6 @@ for (const commit of snapshot.recent) {
   if (list.length < 3 && commit.url.startsWith("https://github.com/")) list.push(commit);
 }
 
-// Ein echter Eintrag aus projects.js, wird beim Projekt "Diese Website" gezeigt.
-const source = (await read("content/projects.js")).match(/^  \{\n    id: "blackout",[\s\S]*?^  \},/m)[0].replace(/^  /gm, "");
-
-export const output = page({ ...content, recent, source, days: Object.entries(snapshot.days) }).toString().replace(/[ \t]+$/gm, "").replace(/\n{2,}/g, "\n");
+export const output = page({ ...content, recent, days: Object.entries(snapshot.days) }).toString().replace(/[ \t]+$/gm, "").replace(/\n{2,}/g, "\n");
 
 if (process.argv[1]?.endsWith("build.mjs")) await writeFile(file("index.html"), output);

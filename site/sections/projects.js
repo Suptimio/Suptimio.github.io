@@ -16,7 +16,7 @@ const commits = (list) => html`
       <h4>Letzte Commits</h4>
       <ol class="commits">${list.map(({ message, date, url }) => html`<li><time datetime="${date}">${date.slice(0, 10).split("-").reverse().join(".")}</time><a href="${url}" lang="en">${message}</a></li>`)}</ol>`;
 
-const project = ({ recent, source }) => (p) =>  html`
+const project = ({ recent }) => (p) =>  html`
   <article class="project" id="${p.id}" aria-labelledby="${p.id}-titel">
     <div class="project-text">
       <h3 id="${p.id}-titel">${p.title}</h3>
@@ -28,10 +28,9 @@ const project = ({ recent, source }) => (p) =>  html`
       ${p.note ? html`<p class="note">${p.note.text} <a href="${p.note.link.href}">${p.note.link.label}</a>.</p>` : ""}
     </div>
     ${(p.shots ?? []).map(shot(p))}
-    ${p.id === "website" ? html`<pre class="shot source" tabindex="0" aria-label="Quelltext: So sieht ein Projekteintrag aus"><code>${source}</code></pre>` : ""}
   </article>`;
 
-export const projectStrip = ({ projects, recent, source }) => html`
+export const projectStrip = ({ projects, recent }) => html`
   <section class="projects" id="projekte" aria-labelledby="projekte-titel">
     <div class="projects-head">
       <h2 id="projekte-titel">Projekte</h2>
@@ -41,5 +40,5 @@ export const projectStrip = ({ projects, recent, source }) => html`
         <button type="button" data-step="1" aria-label="Weiter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.5 13.5 10 8 15.5"/></svg></button>
       </div>
     </div>
-    <div class="strip" data-strip tabindex="0" role="region" aria-label="Projekte, seitwärts scrollen">${projects.map(project({ recent, source }))}</div>
+    <div class="strip" data-strip tabindex="0" role="region" aria-label="Projekte, seitwärts scrollen">${projects.map(project({ recent }))}</div>
   </section>`;

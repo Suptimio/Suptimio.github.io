@@ -16,6 +16,7 @@ const kite = (id, hash, wait = 4000) => ({
   id, path: "demos/kite/index.html", size: phone, wait,
   before: `localStorage.setItem('tosAccepted','true'); sessionStorage.setItem('introPlayed','true'); location.hash = '${hash}';`,
 });
+const website = (theme) => ({ id: `website-${theme}.webp`, path: "index.html", size: wide, wait: 3500, before: `localStorage.setItem("theme", "${theme}")` });
 const scrollTo = (heading) => `[...document.querySelectorAll("span")].find((e) => !e.children.length && e.textContent.startsWith("${heading}")).scrollIntoView()`;
 const click = (selector) => `document.querySelector("${selector}").click()`;
 const skipDialog = `(async () => { for (let i = 0; i < 80 && !document.querySelector("#screen-hub.active"); i++) { document.querySelector("#dialogue").click(); await new Promise((r) => setTimeout(r, 40)); } })()`;
@@ -30,6 +31,8 @@ const SHOTS = [
   kite("kite.webp", "#/play/13", 5000),
   kite("kite-bibliothek.webp", "#/library"),
   kite("kite-wissen.webp", "#/knowledge"),
+  website("dark"),
+  website("light"),
   { id: "share.png", path: "index.html", size: { width: 1200, height: 630, deviceScaleFactor: 1 }, wait: 5000 },
 ];
 const ONLY = process.argv.slice(2);
