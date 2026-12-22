@@ -6,20 +6,19 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(site, "assets", "previews");
+const OUT = join(site, "assets");
 const BASE = process.env.BASE_URL || "http://127.0.0.1:8080/";
 const PORT = 9400 + Math.floor(Math.random() * 400);
 
 const SHOTS = [
-  { id: "viewlive", path: "demos/viewlive/index.html#theme=dark", wait: 5000 },
-  { id: "blackout", path: "demos/blackout/index.html", wait: 2500 },
   {
-    id: "kite",
+    id: "kite.webp",
     path: "demos/kite/index.html",
-    before: "localStorage.setItem('tosAccepted','true'); localStorage.setItem('introPlayed','true'); location.hash = '#/library';",
-    wait: 4000,
+    size: { width: 390, height: 780, deviceScaleFactor: 2 },
+    before: "localStorage.setItem('tosAccepted','true'); location.hash = '#/play/13';",
+    wait: 5000,
   },
-  { id: "portfolio", path: "index.html", wait: 3500 },
+  { id: "share.png", path: "index.html", size: { width: 1200, height: 630, deviceScaleFactor: 1 }, wait: 11000 },
 ];
 const ONLY = process.argv.slice(2);
 
@@ -77,6 +76,7 @@ async function main() {
     await mkdir(OUT, { recursive: true });
 
     for (const shot of SHOTS.filter((s) => !ONLY.length || ONLY.includes(s.id))) {
+      await send("Emulation.setDeviceMetricsOverride", { ...shot.size, mobile: false });
       const url = new URL(shot.path, BASE).href;
       await send("Page.navigate", { url });
       await sleep(1500);
@@ -85,11 +85,11 @@ async function main() {
         await send("Page.reload");
       }
       await sleep(shot.wait);
-      const result = await send("Page.captureScreenshot", { format: "webp", quality: 82 });
+      const result = await send("Page.captureScreenshot", shot.id.endsWith(".png") ? { format: "png" } : { format: "webp", quality: 82 });
       if (!result.result?.data) throw new Error(`Screenshot fehlgeschlagen: ${shot.id}`);
-      const file = join(OUT, `${shot.id}.webp`);
+      const file = join(OUT, shot.id);
       await writeFile(file, Buffer.from(result.result.data, "base64"));
-      console.log(`✓ ${shot.id} → assets/previews/${shot.id}.webp`);
+      console.log(`✓ ${shot.id} → assets/${shot.id}`);
     }
     ws.close();
   } finally {
