@@ -45,7 +45,7 @@ export const skills = [
     { name: "UML & C4" },
     { name: "REST & GraphQL", keywords: "API" },
     { name: "Testing", in: ["viewlive", "kite", "website"], keywords: "Tests Qualität" },
-    { name: "Algorithmen", in: ["blackout"], keywords: "Dijkstra Graphen" },
+    { name: "Algorithmen", in: ["blackout", "website"], keywords: "Dijkstra Graphen" },
     { name: "Open-Source-Lizenzen", in: ["viewlive", "website"] },
   ] },
   { group: "Gesprochen", items: [

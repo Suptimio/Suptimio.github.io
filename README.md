@@ -12,7 +12,7 @@ HTML, CSS und JavaScript-Module, ohne Framework und ohne Pakete. `tools/build.mj
 | `site/` | Vorlagen, eine Datei je Abschnitt. Die Reihenfolge steht in `site/page.js` |
 | `css/` | Eine Datei je Abschnitt, Farben und Schrift in `base.css` |
 | `js/modules/` | Ein Modul je Verhalten. `js/main.js` ordnet sie den Elementen zu |
-| `js/lib/` | Suche, Editierdistanz, Sortierverfahren, Game of Life, Zeitrechnung, Tinten-Übergang |
+| `js/lib/` | Suche, Editierdistanz, Kabel entwirren, Game of Life, Zeitrechnung, Tinten-Übergang |
 | `demos/` | Die echten Projekte, laufen in Sandbox-iframes |
 
 ## Erweitern

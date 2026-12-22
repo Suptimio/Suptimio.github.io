@@ -1,7 +1,6 @@
-// Die Verfahren im Vergleich. id: Name in js/lib/sorts.js
+// Algorithmen, die auf dieser Seite arbeiten. Stehen hier für die Suche.
 export const algorithms = [
-  { id: "insertion", title: "Insertion Sort", cost: "O(n²)", text: "Schiebt jede Zahl so weit nach vorn, bis sie passt." },
-  { id: "merge", title: "Merge Sort", cost: "O(n log n)", text: "Teilt die Liste, sortiert die Hälften und fügt sie zusammen." },
-  { id: "quick", title: "Quicksort", cost: "O(n²)", text: "Teilt an der letzten Zahl in kleinere und größere." },
-  { id: "heap", title: "Heapsort", cost: "O(n log n)", text: "Baut einen Baum im Array und nimmt immer den größten Wert." },
+  { title: "Baryzenter-Verfahren", text: "Entwirrt die Kabel zwischen Kenntnissen und Projekten.", keywords: "Graph Kreuzungen Sortieren", target: "algorithmen" },
+  { title: "Editierdistanz", text: "Verzeiht Tippfehler in der Suche.", keywords: "Levenshtein Damerau dynamische Programmierung", target: "tippfehler" },
+  { title: "Greedy-Verfahren", text: "Packt die Zeitachse in möglichst wenige Zeilen.", keywords: "Intervalle Scheduling", target: "werdegang" },
 ];

@@ -1,9 +1,9 @@
 import { copy, printCv } from "./modules/actions.js";
+import cables from "./modules/cables.js";
 import clock from "./modules/clock.js";
 import demo from "./modules/demo.js";
 import life from "./modules/life.js";
 import search from "./modules/search.js";
-import sorts from "./modules/sorts.js";
 import theme from "./modules/theme.js";
 import timeline from "./modules/timeline.js";
 import trace from "./modules/trace.js";
@@ -15,7 +15,7 @@ const MODULES = {
   "[data-timeline]": timeline,
   "[data-trace]": trace,
   "[data-life]": life,
-  "[data-sorts]": sorts,
+  "[data-cables]": cables,
   "[data-typo]": typo,
   "[data-clock]": clock,
   "[data-demo]": demo,

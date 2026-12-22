@@ -6,7 +6,7 @@ import { period } from "../js/lib/period.js";
 import { distance, path, table } from "../js/lib/distance.js";
 import { next } from "../js/lib/life.js";
 import { createSearch, entriesFrom } from "../js/lib/search.js";
-import { LISTS, record, SORTS } from "../js/lib/sorts.js";
+import { crossings, places, untangle } from "../js/lib/untangle.js";
 import { output, read } from "./build.mjs";
 
 const page = await read("index.html");
@@ -37,15 +37,21 @@ assert.equal(first("mayer"), "Praktikum Softwareentwicklung");
 assert.ok(find("team").some((hit) => hit.title === "KITE"));
 assert.deepEqual(find("xyzzy"), []);
 
-// Algorithmen: jedes Verfahren sortiert jede Liste, und keine Zahl geht unterwegs verloren.
-for (const { id } of content.algorithms) {
-  for (const list of Object.values(LISTS).map((make) => make(32))) {
-    const states = record(SORTS[id], list);
-    const sorted = list.toSorted((a, b) => a - b);
-    assert.deepEqual(states.at(-1), sorted, id);
-    for (const state of states) assert.deepEqual(state.toSorted((a, b) => a - b), sorted, id);
+// Kabel: Aus jedem Durcheinander wird es Schritt für Schritt besser, und nichts geht verloren.
+const ids4 = content.projects.map((p) => p.id);
+const used = content.skills.flatMap((s) => s.items).map((s) => (s.in ?? []).filter((id) => ids4.includes(id))).filter((s) => s.length);
+const links = used.flatMap((s, i) => s.map((id) => [i, ids4.indexOf(id)]));
+const count = ([left, right]) => crossings(links, places(left), places(right));
+const mixed = (n) => Array.from({ length: n }, (_, i) => [Math.random(), i]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+for (let run = 0; run < 200; run += 1) {
+  let last = [mixed(used.length), mixed(ids4.length)];
+  for (const step of untangle(links, ...last)) {
+    assert.ok(count(step) < count(last));
+    step.forEach((side, i) => assert.deepEqual(side.toSorted((x, y) => x - y), last[i].toSorted((x, y) => x - y)));
+    last = step;
   }
 }
+assert.deepEqual([...untangle([[0, 1], [1, 0]], [0, 1], [0, 1])].at(-1), [[1, 0], [0, 1]]);
 for (const [a, b, steps] of [["javascirpt", "javascript", 1], ["", "git", 3], ["kitten", "sitting", 3], ["git", "git", 0]]) {
   assert.equal(distance(a, b), steps);
   assert.equal(path(a, b, table(a, b)).edits.length, steps);

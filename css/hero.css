@@ -12,6 +12,6 @@
 @media screen and (max-width: 900px) {
   .hero-text { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
   .hero-tools { flex-wrap: wrap; }
-  .hero-tools .set, .sorts .set { width: 100%; }
+  .hero-tools .set, .cables .set { width: 100%; }
   .set button { flex: 1 1 auto; min-height: 44px; padding: 0 4px; }
 }

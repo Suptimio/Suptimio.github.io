@@ -9,13 +9,13 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f3f6f4">
   <title>Lukas Alischer, Softwareentwickler aus Heilbronn</title>
-  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Algorithmen zum Zuschauen und ein Name, der lebt.">
+  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Algorithmen mit einer Aufgabe und ein Name, der lebt.">
   <link rel="canonical" href="https://suptimio.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://suptimio.github.io/">
   <meta property="og:title" content="Lukas Alischer, Softwareentwickler aus Heilbronn">
-  <meta property="og:description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Algorithmen zum Zuschauen und ein Name, der lebt.">
+  <meta property="og:description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Algorithmen mit einer Aufgabe und ein Name, der lebt.">
   <meta property="og:image" content="https://suptimio.github.io/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -159,7 +159,7 @@
         <div><dt>Sprachen</dt><dd><ul><li><button type="button" data-in="nachhilfe" aria-pressed="false">Java</button></li><li><button type="button" data-in="kite blackout website" aria-pressed="false">JavaScript</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">TypeScript</button></li><li><button type="button" data-in="viewlive kite blackout website" aria-pressed="false">HTML &amp; CSS</button></li><li><span>Python</span></li><li><span>SQL</span></li><li><span>MATLAB</span></li></ul></dd></div>
         <div><dt>Frameworks und Web</dt><dd><ul><li><span>React</span></li><li><span>React Native</span></li><li><span>Expo</span></li><li><span>StyleX</span></li><li><button type="button" data-in="kite" aria-pressed="false">Tailwind CSS</button></li><li><button type="button" data-in="kite" aria-pressed="false">Web Components</button></li><li><span>JavaFX</span></li><li><span>JUnit</span></li><li><button type="button" data-in="viewlive" aria-pressed="false">VS Code API</button></li><li><button type="button" data-in="blackout website" aria-pressed="false">Canvas</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Web Audio</button></li><li><span>WebGL</span></li><li><button type="button" data-in="viewlive" aria-pressed="false">WebAssembly</button></li></ul></dd></div>
         <div><dt>Werkzeuge</dt><dd><ul><li><button type="button" data-in="viewlive kite blackout website" aria-pressed="false">Git</button></li><li><button type="button" data-in="kite" aria-pressed="false">GitLab CI</button></li><li><button type="button" data-in="website" aria-pressed="false">GitHub Actions</button></li><li><span>Gradle</span></li><li><button type="button" data-in="viewlive" aria-pressed="false">Vite</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">esbuild</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">pnpm</button></li><li><span>PostgreSQL</span></li><li><button type="button" data-in="kite website" aria-pressed="false">KI-Agenten</button></li></ul></dd></div>
-        <div><dt>Arbeitsweise</dt><dd><ul><li><button type="button" data-in="kite" aria-pressed="false">Scrum</button></li><li><span>TDD</span></li><li><span>OOP</span></li><li><span>MVVM</span></li><li><span>Softwarearchitektur</span></li><li><span>Clean Code</span></li><li><span>UML &amp; C4</span></li><li><span>REST &amp; GraphQL</span></li><li><button type="button" data-in="viewlive kite website" aria-pressed="false">Testing</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Algorithmen</button></li><li><button type="button" data-in="viewlive website" aria-pressed="false">Open-Source-Lizenzen</button></li></ul></dd></div>
+        <div><dt>Arbeitsweise</dt><dd><ul><li><button type="button" data-in="kite" aria-pressed="false">Scrum</button></li><li><span>TDD</span></li><li><span>OOP</span></li><li><span>MVVM</span></li><li><span>Softwarearchitektur</span></li><li><span>Clean Code</span></li><li><span>UML &amp; C4</span></li><li><span>REST &amp; GraphQL</span></li><li><button type="button" data-in="viewlive kite website" aria-pressed="false">Testing</button></li><li><button type="button" data-in="blackout website" aria-pressed="false">Algorithmen</button></li><li><button type="button" data-in="viewlive website" aria-pressed="false">Open-Source-Lizenzen</button></li></ul></dd></div>
         <div><dt>Gesprochen</dt><dd><ul><li><span>Deutsch</span></li><li><button type="button" data-in="kite" aria-pressed="false">Englisch (C1)</button></li><li><span>Rumänisch (B1)</span></li><li><span>Latinum</span></li></ul></dd></div>
       </dl>
     </section>
@@ -245,56 +245,51 @@
     </div>
   </article>
   </section>
-  <section class="sorts" id="algorithmen" aria-labelledby="algorithmen-titel" data-sorts>
-    <div class="sorts-panel">
-      <div class="sorts-head">
-        <h2 id="algorithmen-titel">Vier Wege, dieselben 32 Zahlen zu sortieren</h2>
-        <p>Jede Linie ist eine Zahl, jeder Schritt nach rechts ein Vergleich. Scroll weiter, dann laufen alle vier gleichzeitig.</p>
-        <div class="set" role="group" aria-label="Reihenfolge am Anfang">
-          <button type="button" data-list="zufall">Zufällig</button><button type="button" data-list="fast">Fast sortiert</button><button type="button" data-list="umgekehrt">Rückwärts</button>
+  <section class="algorithms" id="algorithmen" aria-labelledby="algorithmen-titel">
+    <h2 id="algorithmen-titel">Algorithmen, die hier etwas zu tun haben</h2>
+    <p class="lead">Ich zeige nur, was diese Seite selbst benutzt. Einer entwirrt gleich die Kabel, einer verzeiht dir Tippfehler in der Suche, und ein dritter hat oben die Zeitachse gepackt.</p>
+    <div class="cables" data-cables>
+      <div class="cables-head">
+        <div>
+          <h3>Was steckt in welchem Projekt?</h3>
+          <p>Jedes Kabel ist eine Antwort, ungeordnet ist es aber Kabelsalat. Deshalb rückt jede Kenntnis auf die mittlere Höhe ihrer Projekte. Dann tauschen zwei Projekte die Plätze, und der Tausch bleibt nur, wenn sich danach weniger Kabel kreuzen.</p>
+        </div>
+        <p class="count"><b></b> Kreuzungen</p>
+        <div class="set" role="group" aria-label="Kabel">
+          <button type="button">Verheddern</button><button type="button">Schritt</button><button type="button">Entwirren</button>
         </div>
       </div>
-      <div class="plots">
-        <figure data-sort="insertion">
-          <figcaption><h3>Insertion Sort</h3> <span title="Aufwand im schlechtesten Fall">O(n²)</span> <output></output></figcaption>
-          <canvas aria-hidden="true"></canvas>
-          <p>Schiebt jede Zahl so weit nach vorn, bis sie passt.</p>
-        </figure>
-        <figure data-sort="merge">
-          <figcaption><h3>Merge Sort</h3> <span title="Aufwand im schlechtesten Fall">O(n log n)</span> <output></output></figcaption>
-          <canvas aria-hidden="true"></canvas>
-          <p>Teilt die Liste, sortiert die Hälften und fügt sie zusammen.</p>
-        </figure>
-        <figure data-sort="quick">
-          <figcaption><h3>Quicksort</h3> <span title="Aufwand im schlechtesten Fall">O(n²)</span> <output></output></figcaption>
-          <canvas aria-hidden="true"></canvas>
-          <p>Teilt an der letzten Zahl in kleinere und größere.</p>
-        </figure>
-        <figure data-sort="heap">
-          <figcaption><h3>Heapsort</h3> <span title="Aufwand im schlechtesten Fall">O(n log n)</span> <output></output></figcaption>
-          <canvas aria-hidden="true"></canvas>
-          <p>Baut einen Baum im Array und nimmt immer den größten Wert.</p>
-        </figure>
+      <div class="loom">
+        <ul><li><button type="button" data-in="kite blackout website" aria-pressed="false">JavaScript</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">TypeScript</button></li><li><button type="button" data-in="viewlive kite blackout website" aria-pressed="false">HTML &amp; CSS</button></li><li><button type="button" data-in="kite" aria-pressed="false">Tailwind CSS</button></li><li><button type="button" data-in="kite" aria-pressed="false">Web Components</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">VS Code API</button></li><li><button type="button" data-in="blackout website" aria-pressed="false">Canvas</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Web Audio</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">WebAssembly</button></li><li><button type="button" data-in="viewlive kite blackout website" aria-pressed="false">Git</button></li><li><button type="button" data-in="kite" aria-pressed="false">GitLab CI</button></li><li><button type="button" data-in="website" aria-pressed="false">GitHub Actions</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">Vite</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">esbuild</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">pnpm</button></li><li><button type="button" data-in="kite website" aria-pressed="false">KI-Agenten</button></li><li><button type="button" data-in="kite" aria-pressed="false">Scrum</button></li><li><button type="button" data-in="viewlive kite website" aria-pressed="false">Testing</button></li><li><button type="button" data-in="blackout website" aria-pressed="false">Algorithmen</button></li><li><button type="button" data-in="viewlive website" aria-pressed="false">Open-Source-Lizenzen</button></li><li><button type="button" data-in="kite" aria-pressed="false">Englisch (C1)</button></li></ul>
+        <svg aria-hidden="true"></svg>
+        <ul><li><a href="#viewlive" data-id="viewlive">ViewLive</a></li><li><a href="#kite" data-id="kite">KITE</a></li><li><a href="#blackout" data-id="blackout">Blackout</a></li><li><a href="#website" data-id="website">Diese Website</a></li></ul>
+      </div>
+      <p class="cables-note" role="status"></p>
+    </div>
+    <div class="typo" id="tippfehler" data-typo>
+      <div>
+        <h3>Wie viele Fehler liegen zwischen zwei Wörtern?</h3>
+        <p>Das muss die Suche wissen, damit sie dich trotz Vertippen versteht. Sie sucht den kürzesten Weg vom einen Wort zum anderen. Bei einem Fehler zeigt sie den Treffer trotzdem.</p>
+        <label for="wort">Vertipp dich</label>
+        <input id="wort" type="text" value="javascirpt" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="typo-result" role="status"></p>
+      </div>
+      <div>
+        <svg class="letters" aria-hidden="true"></svg>
+        <details>
+          <summary>So rechnet sie das aus</summary>
+          <p>Jede Zelle ist die kleinste Zahl Fehler bis zu dieser Stelle. Sie ergibt sich aus den Zellen links, darüber und schräg davor. Unten rechts steht das Ergebnis, grün ist der Weg dorthin.</p>
+          <div class="matrix" tabindex="0" role="region" aria-label="Tabelle der Editierdistanz"><table></table></div>
+        </details>
       </div>
     </div>
-  </section>
-  <section class="typo" id="tippfehler" aria-labelledby="tippfehler-titel" data-typo>
-    <div>
-      <h2 id="tippfehler-titel">Wie die Suche Tippfehler versteht</h2>
-      <p>Sie zählt, wie viele Änderungen zwischen zwei Wörtern liegen. Jede Zelle ist das Minimum ihrer Nachbarn plus eins, wenn etwas geändert werden muss. Unten rechts steht das Ergebnis, grün ist der Weg dorthin.</p>
-      <p>Bis zu einem Fehler zeigt die Suche oben den Treffer trotzdem.</p>
-      <label for="wort">Vertipp dich</label>
-      <input id="wort" type="text" value="javascirpt" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <p class="typo-result" role="status"></p>
-    </div>
-    <div class="matrix" tabindex="0" role="region" aria-label="Tabelle der Editierdistanz"><table></table></div>
   </section>
   <section class="facts" id="fun-facts" aria-labelledby="facts-titel">
     <div class="facts-head">
       <h2 id="facts-titel">Was kommt hier raus?</h2>
       <p>Echtes JavaScript. Erst raten, dann aufklappen. Die Antworten hat das Bauskript dieser Seite ausgerechnet.</p>
       <h3>Diese Seite in Zahlen</h3>
-      <dl class="numbers"><div><dt>Zeilen JavaScript im Browser</dt><dd>1095</dd></div><div><dt>Zeilen CSS</dt><dd>446</dd></div><div><dt>Zeilen Inhalt, Vorlagen und Werkzeuge</dt><dd>1716</dd></div><div><dt>Installierte Pakete</dt><dd>0</dd></div></dl>
+      <dl class="numbers"><div><dt>Zeilen JavaScript im Browser</dt><dd>1180</dd></div><div><dt>Zeilen CSS</dt><dd>469</dd></div><div><dt>Zeilen Inhalt, Vorlagen und Werkzeuge</dt><dd>1737</dd></div><div><dt>Installierte Pakete</dt><dd>0</dd></div></dl>
     </div>
     <div class="quiz">
       <details>

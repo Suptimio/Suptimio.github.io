@@ -1,5 +1,5 @@
 import { html } from "./html.js";
-import { algorithms, typo } from "./sections/algorithms.js";
+import { algorithms } from "./sections/algorithms.js";
 import { automation } from "./sections/automation.js";
 import { contact, footer } from "./sections/contact.js";
 import { facts } from "./sections/facts.js";
@@ -10,11 +10,11 @@ import { search } from "./sections/search.js";
 import { timeline } from "./sections/timeline.js";
 
 // Reihenfolge der Abschnitte. Neuer Abschnitt: Datei in sections/ anlegen, hier eintragen, CSS-Datei in STYLES ergänzen.
-const SECTIONS = [hero, timeline, projectList, algorithms, typo, facts, automation, contact];
+const SECTIONS = [hero, timeline, projectList, algorithms, facts, automation, contact];
 export const STYLES = ["base", "header", "hero", "timeline", "projects", "algorithms", "facts", "automation", "contact", "search", "print"];
 
 const TITLE = "Lukas Alischer, Softwareentwickler aus Heilbronn";
-const DESCRIPTION = "Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Algorithmen zum Zuschauen und ein Name, der lebt.";
+const DESCRIPTION = "Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Algorithmen mit einer Aufgabe und ein Name, der lebt.";
 const URL = "https://suptimio.github.io/";
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
 

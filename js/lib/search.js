@@ -44,6 +44,6 @@ export function entriesFrom({ projects, stations, skills, automations, algorithm
       group: "Kenntnis", title: item.name, detail: item.in ? item.in.map((id) => names[id]).join(", ") : group, keywords: `${group} ${item.keywords ?? ""}`, skill: item.name,
     }))),
     ...automations.map((a) => ({ group: "Automatisierung", title: a.when, detail: a.what, keywords: names[a.project], target: "automatisierung" })),
-    ...algorithms.map((a) => ({ group: "Algorithmus", title: a.title, detail: a.text, keywords: `Sortieren ${a.cost}`, target: "algorithmen" })),
+    ...algorithms.map((a) => ({ group: "Algorithmus", title: a.title, detail: a.text, keywords: a.keywords, target: a.target })),
   ];
 }
