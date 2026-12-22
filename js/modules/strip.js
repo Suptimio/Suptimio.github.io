@@ -1,4 +1,5 @@
 import { still } from "../lib/motion.js";
+import { createWisch } from "../lib/wisch.js";
 
 // Projekte seitwärts: Ziehen mit der Maus, Pfeile, Trackpad und Tastatur. Bilder verwischen mit dem Tempo.
 export default function strip(el) {
@@ -28,35 +29,17 @@ export default function strip(el) {
   });
 
   /* Verwischen */
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("class", "filters");
-  svg.setAttribute("aria-hidden", "true");
-  const filter = document.createElementNS(svg.namespaceURI, "filter");
-  filter.id = "wisch";
-  const blur = document.createElementNS(svg.namespaceURI, "feGaussianBlur");
-  filter.append(blur);
-  svg.append(filter);
-  document.body.append(svg);
-  const images = [...el.querySelectorAll(".shot img, .source code")];
+  const wisch = createWisch("wisch-projekte", el.querySelectorAll(".shot img, .source code"));
   let last = el.scrollLeft;
-  let speed = 0;
   let frame = 0;
   function smear() {
-    speed += (Math.abs(el.scrollLeft - last) - speed) * 0.35;
+    const moving = wisch(el.scrollLeft - last);
     last = el.scrollLeft;
-    const amount = Math.min(26, Math.max(0, speed - 3) * 0.55);
-    if (amount < 0.4 && speed < 1) {
-      for (const image of images) image.style.filter = "";
-      frame = 0;
-      return;
-    }
-    blur.setAttribute("stdDeviation", `${amount.toFixed(1)} 0`);
-    for (const image of images) image.style.filter = amount < 0.4 ? "" : "url(#wisch)";
-    frame = requestAnimationFrame(smear);
+    frame = moving ? requestAnimationFrame(smear) : 0;
   }
   el.addEventListener("scroll", () => {
     mark();
-    if (!frame && !still.matches) frame = requestAnimationFrame(smear);
+    if (!frame) frame = requestAnimationFrame(smear);
   }, { passive: true });
 
   /* Ziehen mit Schwung */

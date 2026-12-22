@@ -52,7 +52,7 @@ export default function search(dialog) {
     dispatchEvent(new CustomEvent("trace", { detail: hit.skill }));
     const target = document.getElementById(hit.skill ? "uebersicht" : hit.target) ?? document.querySelector(`[data-id="${hit.target}"]`);
     target.scrollIntoView({ block: hit.skill || !target.id ? "center" : "start", inline: "start" });
-    if (target.dataset.id) target.animate([{ backgroundColor: "var(--mark)" }, { backgroundColor: "transparent" }], { duration: 1800 });
+    if (target.dataset.id) target.querySelector("a").click(); // Die Zeitachse zoomt zur Station.
   }
 
   function show() {

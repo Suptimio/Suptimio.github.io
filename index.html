@@ -7,22 +7,22 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#eceef2">
+  <meta name="theme-color" content="#f3f6f4">
   <title>Lukas Alischer, Softwareentwickler aus Heilbronn</title>
-  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Werdegang und Kenntnisse auf einen Blick.">
+  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Eine Zeitachse zum Ziehen und Zoomen, dazu Projekte zum Ausprobieren.">
   <link rel="canonical" href="https://suptimio.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://suptimio.github.io/">
   <meta property="og:title" content="Lukas Alischer, Softwareentwickler aus Heilbronn">
-  <meta property="og:description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, Werdegang und Kenntnisse auf einen Blick.">
+  <meta property="og:description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Eine Zeitachse zum Ziehen und Zoomen, dazu Projekte zum Ausprobieren.">
   <meta property="og:image" content="https://suptimio.github.io/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hubot-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/header.css">
-  <link rel="stylesheet" href="css/overview.css">
+  <link rel="stylesheet" href="css/timeline.css">
   <link rel="stylesheet" href="css/projects.css">
   <link rel="stylesheet" href="css/automation.css">
   <link rel="stylesheet" href="css/contact.css">
@@ -49,46 +49,99 @@
     </button>
   </header>
   <main id="inhalt">
-  <section class="overview" id="oben">
-    <div class="name" data-smear><h1>Lukas Alischer</h1></div>
+  <section class="overview" id="oben" data-trace>
     <div class="intro">
+      <h1>Lukas Alischer</h1>
       <p>Ich studiere Software Engineering in Heilbronn und will in die Automatisierung und Digitalisierung.</p>
       <p>Gerade bin ich im Praxissemester bei Mayer &amp; Ott. Offen bin ich für eine Werkstudentenstelle und für eine Abschlussarbeit im Unternehmen.</p>
     </div>
-    <div class="index" id="uebersicht" data-trace>
-      <section class="index-projects" aria-labelledby="i-projekte">
-        <h2 id="i-projekte">Projekte</h2>
+    <div class="timeline" id="zeitachse" data-timeline>
+      <div class="tools" hidden>
+        <p class="readout" aria-hidden="true"></p>
+        <div class="ranges" role="group" aria-label="Zeitraum">
+          <button type="button" data-range="alles">Alles</button>
+          <button type="button" data-range="studium">Seit dem Abitur</button>
+          <button type="button" data-range="jahr">2026</button>
+          <button type="button" data-range="wochen">Letzte Wochen</button>
+        </div>
+        <div class="zoom">
+          <button type="button" data-zoom="1.6" aria-label="Verkleinern"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11"/></svg></button>
+          <button type="button" data-zoom="0.625" aria-label="Vergrößern"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></button>
+        </div>
+      </div>
+      <div class="viewport" tabindex="0" role="region" aria-label="Zeitachse. Pfeiltasten verschieben, Plus und Minus zoomen">
+        <canvas aria-hidden="true"></canvas>
+        <div class="lanes">
+      <section class="lane" data-lane="studium" data-rows="1">
+        <h2>Studium</h2>
         <ul>
-          <li data-id="viewlive"><a href="#viewlive"><b>ViewLive</b><span>Ein Markdown-Editor für VS Code, in dem du direkt im fertigen Dokument schreibst.</span></a></li>
-          <li data-id="kite"><a href="#kite"><b>KITE</b><span>Interaktive Geschichten, mit denen Gründerinnen schwierige Gespräche üben.</span></a></li>
-          <li data-id="blackout"><a href="#blackout"><b>Blackout</b><span>Ein Rätselspiel, in dem du nach einem Sonnensturm das Internet neu startest.</span></a></li>
-          <li data-id="website"><a href="#website"><b>Diese Website</b><span>Aus Daten gebaut: Ein neues Projekt ist ein neuer Eintrag in einer Datei.</span></a></li>
-        </ul>
+        <li class="span" data-id="abitur" data-from="2015" data-to="2023" data-row="0">
+          <a href="#zeitachse"><b>Abitur</b> <span>Justinus-Kerner-Gymnasium</span> <time>2015 bis 2023</time></a>
+        </li>
+        <li class="span" data-id="physik" data-from="2023-10" data-to="2024-04" data-row="0">
+          <a href="#zeitachse"><b>Physik, B. Sc.</b> <span>KIT Karlsruhe</span> <time>10/2023 bis 04/2024</time></a>
+        </li>
+        <li class="span" data-id="studium" data-from="2024-09" data-to="" data-row="0">
+          <a href="#zeitachse"><b>Software Engineering, B. Sc.</b> <span>Hochschule Heilbronn</span> <time>seit 09/2024</time></a>
+        </li></ul>
       </section>
-      <section class="index-stations" aria-labelledby="i-stationen">
-        <h2 id="i-stationen">Werdegang</h2>
+      <section class="lane" data-lane="arbeit" data-rows="2">
+        <h2>Arbeit</h2>
         <ul>
-          <li data-id="praxissemester"><time>seit 08/2026</time><b>Praktikum Softwareentwicklung</b><span>Mayer &amp; Ott</span></li>
-          <li data-id="hiwi"><time>seit 08/2025</time><b>Wissenschaftliche Hilfskraft</b><span>Hochschule Heilbronn</span></li>
-          <li data-id="nachhilfe"><time>05/2025 bis 06/2025</time><b>Nachhilfe in Scratch und Java</b><span>Sputnik e. V.</span></li>
-          <li data-id="mentoring"><time>03/2025 bis 08/2025</time><b>Mentoring für Studierende</b><span>Hochschule Heilbronn</span></li>
-          <li data-id="studium"><time>seit 09/2024</time><b>Software Engineering, B. Sc.</b><span>Hochschule Heilbronn</span></li>
-          <li data-id="patiententransport"><time>04/2024 bis 08/2024</time><b>Patiententransport</b><span>SLK-Kliniken Heilbronn</span></li>
-          <li data-id="physik"><time>10/2023 bis 04/2024</time><b>Physik, B. Sc.</b><span>KIT Karlsruhe</span></li>
-          <li data-id="abitur"><time>2015 bis 2023</time><b>Abitur</b><span>Justinus-Kerner-Gymnasium</span></li>
-        </ul>
+        <li class="span" data-id="patiententransport" data-from="2024-04" data-to="2024-08" data-row="0">
+          <a href="#zeitachse"><b>Patiententransport</b> <span>SLK-Kliniken Heilbronn</span> <time>04/2024 bis 08/2024</time></a>
+        </li>
+        <li class="span" data-id="hiwi" data-from="2025-08" data-to="" data-row="0">
+          <a href="#zeitachse"><b>Wissenschaftliche Hilfskraft</b> <span>Hochschule Heilbronn</span> <time>seit 08/2025</time></a>
+        </li>
+        <li class="span" data-id="praxissemester" data-from="2026-08" data-to="" data-row="1">
+          <a href="#zeitachse"><b>Praktikum Softwareentwicklung</b> <span>Mayer &amp; Ott</span> <time>seit 08/2026</time></a>
+        </li></ul>
       </section>
-      <section class="index-skills" aria-labelledby="i-kenntnisse">
-        <header><h2 id="i-kenntnisse">Kenntnisse</h2><p>Fett: hier zu sehen</p></header>
-        <dl>
-          <div><dt>Sprachen</dt><dd><ul><li><button type="button" data-in="nachhilfe" aria-pressed="false">Java</button></li><li><button type="button" data-in="kite blackout website" aria-pressed="false">JavaScript</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">TypeScript</button></li><li><button type="button" data-in="viewlive kite blackout website" aria-pressed="false">HTML &amp; CSS</button></li><li><span>Python</span></li><li><span>SQL</span></li><li><span>MATLAB</span></li></ul></dd></div>
-          <div><dt>Frameworks und Web</dt><dd><ul><li><span>React</span></li><li><span>React Native</span></li><li><span>Expo</span></li><li><span>StyleX</span></li><li><button type="button" data-in="kite" aria-pressed="false">Tailwind CSS</button></li><li><button type="button" data-in="kite" aria-pressed="false">Web Components</button></li><li><span>JavaFX</span></li><li><span>JUnit</span></li><li><button type="button" data-in="viewlive" aria-pressed="false">VS Code API</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Canvas</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Web Audio</button></li><li><button type="button" data-in="website" aria-pressed="false">WebGL</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">WebAssembly</button></li></ul></dd></div>
-          <div><dt>Werkzeuge</dt><dd><ul><li><button type="button" data-in="viewlive kite blackout website" aria-pressed="false">Git</button></li><li><button type="button" data-in="kite" aria-pressed="false">GitLab CI</button></li><li><button type="button" data-in="website" aria-pressed="false">GitHub Actions</button></li><li><span>Gradle</span></li><li><button type="button" data-in="viewlive" aria-pressed="false">Vite</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">esbuild</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">pnpm</button></li><li><span>PostgreSQL</span></li><li><button type="button" data-in="kite website" aria-pressed="false">KI-Agenten</button></li></ul></dd></div>
-          <div><dt>Arbeitsweise</dt><dd><ul><li><button type="button" data-in="kite" aria-pressed="false">Scrum</button></li><li><span>TDD</span></li><li><span>OOP</span></li><li><span>MVVM</span></li><li><span>Softwarearchitektur</span></li><li><span>Clean Code</span></li><li><span>UML &amp; C4</span></li><li><span>REST &amp; GraphQL</span></li><li><button type="button" data-in="viewlive kite website" aria-pressed="false">Testing</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Algorithmen</button></li><li><button type="button" data-in="viewlive website" aria-pressed="false">Open-Source-Lizenzen</button></li></ul></dd></div>
-          <div><dt>Gesprochen</dt><dd><ul><li><span>Deutsch</span></li><li><button type="button" data-in="kite" aria-pressed="false">Englisch (C1)</button></li><li><span>Rumänisch (B1)</span></li><li><span>Latinum</span></li></ul></dd></div>
-        </dl>
+      <section class="lane" data-lane="lehre" data-rows="2">
+        <h2>Lehre</h2>
+        <ul>
+        <li class="span" data-id="mentoring" data-from="2025-03" data-to="2025-08" data-row="0">
+          <a href="#zeitachse"><b>Mentoring für Studierende</b> <span>Hochschule Heilbronn</span> <time>03/2025 bis 08/2025</time></a>
+        </li>
+        <li class="span" data-id="nachhilfe" data-from="2025-05" data-to="2025-06" data-row="1">
+          <a href="#zeitachse"><b>Nachhilfe in Scratch und Java</b> <span>Sputnik e. V.</span> <time>05/2025 bis 06/2025</time></a>
+        </li></ul>
       </section>
+      <section class="lane" data-lane="projekte" data-rows="4">
+        <h2>Projekte</h2>
+        <ul>
+        <li class="span" data-id="kite" data-from="2026-03" data-to="2026-08" data-row="0">
+          <a href="#kite"><b>KITE</b> <span>Interaktive Geschichten, mit denen Gründerinnen schwierige Gespräche üben.</span> <time>03/2026 bis 08/2026</time></a>
+        </li>
+        <li class="span" data-id="blackout" data-from="2026-10" data-to="" data-row="1">
+          <a href="#blackout"><b>Blackout</b> <span>Ein Rätselspiel, in dem du nach einem Sonnensturm das Internet neu startest.</span> <time>seit 10/2026</time></a>
+        </li>
+        <li class="span" data-id="viewlive" data-from="2026-11" data-to="" data-row="2">
+          <a href="#viewlive"><b>ViewLive</b> <span>Ein Markdown-Editor für VS Code, in dem du direkt im fertigen Dokument schreibst.</span> <time>seit 11/2026</time></a>
+        </li>
+        <li class="span" data-id="website" data-from="2026-12" data-to="" data-row="3">
+          <a href="#website"><b>Diese Website</b> <span>Aus Daten gebaut: Ein neues Projekt ist ein neuer Eintrag in einer Datei.</span> <time>seit 12/2026</time></a>
+        </li></ul>
+      </section>
+          <section class="lane commits-lane" data-lane="commits" data-rows="1">
+            <h2>Öffentliche Commits</h2>
+            <ul><li class="day" data-day="2026-11-29" data-count="2"></li><li class="day" data-day="2026-11-28" data-count="1"></li><li class="day" data-day="2026-11-27" data-count="2"></li><li class="day" data-day="2026-11-22" data-count="3"></li><li class="day" data-day="2026-11-21" data-count="1"></li><li class="day" data-day="2026-11-20" data-count="3"></li><li class="day" data-day="2026-11-19" data-count="1"></li><li class="day" data-day="2026-11-15" data-count="2"></li><li class="day" data-day="2026-11-14" data-count="1"></li><li class="day" data-day="2026-11-12" data-count="3"></li><li class="day" data-day="2026-11-11" data-count="2"></li></ul>
+          </section>
+        </div>
+        <div class="playhead" aria-hidden="true"><span></span></div>
+      </div>
     </div>
+    <section class="skills" id="uebersicht" aria-labelledby="kenntnisse-titel">
+      <h2 id="kenntnisse-titel">Kenntnisse</h2>
+      <dl>
+        <div><dt>Sprachen</dt><dd><ul><li><button type="button" data-in="nachhilfe" aria-pressed="false">Java</button></li><li><button type="button" data-in="kite blackout website" aria-pressed="false">JavaScript</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">TypeScript</button></li><li><button type="button" data-in="viewlive kite blackout website" aria-pressed="false">HTML &amp; CSS</button></li><li><span>Python</span></li><li><span>SQL</span></li><li><span>MATLAB</span></li></ul></dd></div>
+        <div><dt>Frameworks und Web</dt><dd><ul><li><span>React</span></li><li><span>React Native</span></li><li><span>Expo</span></li><li><span>StyleX</span></li><li><button type="button" data-in="kite" aria-pressed="false">Tailwind CSS</button></li><li><button type="button" data-in="kite" aria-pressed="false">Web Components</button></li><li><span>JavaFX</span></li><li><span>JUnit</span></li><li><button type="button" data-in="viewlive" aria-pressed="false">VS Code API</button></li><li><button type="button" data-in="blackout website" aria-pressed="false">Canvas</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Web Audio</button></li><li><span>WebGL</span></li><li><button type="button" data-in="viewlive" aria-pressed="false">WebAssembly</button></li></ul></dd></div>
+        <div><dt>Werkzeuge</dt><dd><ul><li><button type="button" data-in="viewlive kite blackout website" aria-pressed="false">Git</button></li><li><button type="button" data-in="kite" aria-pressed="false">GitLab CI</button></li><li><button type="button" data-in="website" aria-pressed="false">GitHub Actions</button></li><li><span>Gradle</span></li><li><button type="button" data-in="viewlive" aria-pressed="false">Vite</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">esbuild</button></li><li><button type="button" data-in="viewlive" aria-pressed="false">pnpm</button></li><li><span>PostgreSQL</span></li><li><button type="button" data-in="kite website" aria-pressed="false">KI-Agenten</button></li></ul></dd></div>
+        <div><dt>Arbeitsweise</dt><dd><ul><li><button type="button" data-in="kite" aria-pressed="false">Scrum</button></li><li><span>TDD</span></li><li><span>OOP</span></li><li><span>MVVM</span></li><li><span>Softwarearchitektur</span></li><li><span>Clean Code</span></li><li><span>UML &amp; C4</span></li><li><span>REST &amp; GraphQL</span></li><li><button type="button" data-in="viewlive kite website" aria-pressed="false">Testing</button></li><li><button type="button" data-in="blackout" aria-pressed="false">Algorithmen</button></li><li><button type="button" data-in="viewlive website" aria-pressed="false">Open-Source-Lizenzen</button></li></ul></dd></div>
+        <div><dt>Gesprochen</dt><dd><ul><li><span>Deutsch</span></li><li><button type="button" data-in="kite" aria-pressed="false">Englisch (C1)</button></li><li><span>Rumänisch (B1)</span></li><li><span>Latinum</span></li></ul></dd></div>
+      </dl>
+    </section>
   </section>
   <section class="projects" id="projekte" aria-labelledby="projekte-titel">
     <div class="projects-head">
@@ -161,8 +214,8 @@
     <div class="project-text">
       <h3 id="website-titel">Diese Website</h3>
       <p class="lead">Aus Daten gebaut: Ein neues Projekt ist ein neuer Eintrag in einer Datei.</p>
-      <p>Suche, Übersicht und Projektseite entstehen aus denselben Daten. Kein Framework und keine Pakete, nur HTML, CSS, JavaScript und ein kurzes Bauskript.</p>
-      <dl><div><dt>Rolle</dt><dd>Eigenes Projekt, gebaut mit KI-Agenten</dd></div><div><dt>Technik</dt><dd>JavaScript-Module, WebGL, View Transitions, Node.js</dd></div><div><dt>Prüfung</dt><dd>Ein Test baut die Seite und prüft Verweise, Bilder und Suche</dd></div></dl>
+      <p>Zeitachse, Projekte und Suche entstehen aus denselben Daten. Kein Framework und keine Pakete, nur HTML, CSS, JavaScript und ein kurzes Bauskript.</p>
+      <dl><div><dt>Rolle</dt><dd>Eigenes Projekt, gebaut mit KI-Agenten</dd></div><div><dt>Technik</dt><dd>JavaScript-Module, Canvas, View Transitions, Node.js</dd></div><div><dt>Prüfung</dt><dd>Ein Test baut die Seite und prüft Verweise, Bilder und Suche</dd></div></dl>
       <p class="links"><a href="https://github.com/Suptimio/Suptimio.github.io">Quellcode</a></p>
     </div>
     <pre class="shot source" tabindex="0" aria-label="Quelltext: So sieht ein Projekteintrag aus"><code>{

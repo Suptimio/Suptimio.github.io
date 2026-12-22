@@ -80,11 +80,11 @@ export const projects = [
     id: "website",
     title: "Diese Website",
     lead: "Aus Daten gebaut: Ein neues Projekt ist ein neuer Eintrag in einer Datei.",
-    text: "Suche, Übersicht und Projektseite entstehen aus denselben Daten. Kein Framework und keine Pakete, nur HTML, CSS, JavaScript und ein kurzes Bauskript.",
+    text: "Zeitachse, Projekte und Suche entstehen aus denselben Daten. Kein Framework und keine Pakete, nur HTML, CSS, JavaScript und ein kurzes Bauskript.",
     from: "2026-12",
     facts: [
       ["Rolle", "Eigenes Projekt, gebaut mit KI-Agenten"],
-      ["Technik", "JavaScript-Module, WebGL, View Transitions, Node.js"],
+      ["Technik", "JavaScript-Module, Canvas, View Transitions, Node.js"],
       ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Bilder und Suche"],
     ],
     links: [{ label: "Quellcode", href: "https://github.com/Suptimio/Suptimio.github.io" }],

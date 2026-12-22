@@ -19,9 +19,9 @@ export const skills = [
     { name: "JavaFX" },
     { name: "JUnit" },
     { name: "VS Code API", in: ["viewlive"], keywords: "Erweiterung Extension" },
-    { name: "Canvas", in: ["blackout"] },
+    { name: "Canvas", in: ["blackout", "website"] },
     { name: "Web Audio", in: ["blackout"] },
-    { name: "WebGL", in: ["website"], keywords: "Shader Grafik" },
+    { name: "WebGL", keywords: "Shader Grafik" },
     { name: "WebAssembly", in: ["viewlive"], keywords: "WASM" },
   ] },
   { group: "Werkzeuge", items: [

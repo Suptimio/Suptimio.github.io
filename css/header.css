@@ -4,7 +4,7 @@
   height: var(--bar); padding: 0 var(--edge);
   background: var(--ground);
 }
-.bar-home { margin-right: auto; font-weight: 640; text-decoration: none; }
+.bar-home { margin-right: auto; padding: 10px 0; font-weight: 640; text-decoration: none; }
 .bar nav { display: flex; gap: 28px; }
 .bar nav a { padding: 10px 0; text-decoration-color: transparent; }
 .bar button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 40px; }
