@@ -54,6 +54,7 @@
 .shot .button { position: absolute; left: 20px; bottom: 20px; background: #0b1411; border-color: #e4eee8; color: #e4eee8; }
 /* Vorschau in den Farben der Seite, ohne Linie wäre der Rand nicht zu sehen */
 #website .shot { border: 1px solid var(--line); }
+#website .shot img { object-position: 0 0; }
 .shot iframe { display: block; width: 100%; height: 100%; border: 0; }
 .shot.running { cursor: auto; }
 .filters { position: absolute; width: 0; height: 0; }
