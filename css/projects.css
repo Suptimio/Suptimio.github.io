@@ -1,43 +1,46 @@
-/* Projekte untereinander: links steht der Text still, rechts laufen die Bilder durch */
-.projects { padding: 72px var(--edge) 40px; }
-.project { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 32px 64px; align-items: start; padding: 48px 0 72px; }
-.project + .project { border-top: 1px solid var(--rule); }
-.project-text { position: sticky; top: calc(var(--bar) + 32px); }
-.shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-.shot { grid-column: span 6; }
-.shot[data-shape="phone"] { grid-column: span 2; }
-.project h3 { font-size: clamp(28px, 2.6vw, 38px); }
-.project .lead { margin: 10px 0 14px; font-size: 20px; line-height: 1.35; font-weight: 560; text-wrap: balance; }
-.project dl { margin: 18px 0 14px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
-.project dl div { display: grid; grid-template-columns: 6.2em 1fr; padding: 8px 0; border-top: 1px solid var(--line); }
+.projects { padding: 0 var(--edge); margin-top: clamp(120px, 14vw, 220px); }
+.projects > h2 { font-size: clamp(32px, 4.4vw, 68px); letter-spacing: -0.035em; }
+.project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.25fr); gap: 24px var(--gap); padding-top: clamp(56px, 6vw, 96px); }
+.project h3 { font-size: clamp(26px, 2.4vw, 36px); }
+.project-text { display: grid; align-content: start; gap: 12px; }
+.project .lead { font-size: 20px; line-height: 1.4; font-weight: 560; text-wrap: balance; }
+.project-facts { font-size: 16px; line-height: 1.5; }
+.project dl div { display: grid; grid-template-columns: 6em 1fr; padding-bottom: 8px; }
 .project dt { color: var(--soft); }
-.links { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.links a { padding: 8px 0; font-weight: 560; }
-.project .note { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--soft); }
-.project h4 { margin-top: 14px; font: 560 14px/1.5 var(--mono); }
-.commits { font-size: 14px; line-height: 1.4; }
-.commits li { display: grid; grid-template-columns: 6.4em 1fr; margin-top: 6px; }
+.project h4 { margin: 0; font-size: 16px; font-weight: 400; color: var(--soft); }
+.commits { font-size: 15px; }
+.commits li { display: grid; grid-template-columns: 6.4em 1fr; }
 .commits time { color: var(--soft); }
 .commits a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project .note { margin-top: 8px; font-size: 15px; color: var(--soft); }
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.links a { padding: 8px 0; font-weight: 560; }
 
-.shot { position: relative; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
-.shot img { width: 100%; }
-.shot .button { position: absolute; left: 20px; bottom: 20px; background: #0b1411; border-color: #e4eee8; color: #e4eee8; }
+.shots { grid-column: 1 / -1; display: grid; gap: 16px; margin-top: 12px; }
+.shots[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots[data-count="3"] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.shots[data-count="3"] .shot:first-child { grid-row: span 2; }
+.shots:has([data-shape="phone"]) { grid-column: 2 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shots[data-count="1"] { grid-column: 2 / -1; }
+.shot { position: relative; border-radius: 6px; overflow: hidden; background: var(--mark); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.shot .button { position: absolute; left: 20px; bottom: 20px; background: #0e0f12; border-color: #edece7; color: #edece7; }
 .shot iframe { display: block; width: 100%; height: 100%; border: 0; }
-.shot.running { aspect-ratio: 8 / 5; }
-.shot.running[data-shape="phone"] { grid-column: span 6; justify-self: center; height: min(844px, 86svh); aspect-ratio: 390 / 780; }
-
+.shot.running { grid-column: 1 / -1; grid-row: auto !important; aspect-ratio: 8 / 5; }
+.shot.running[data-shape="phone"] { justify-self: center; height: min(844px, 86svh); aspect-ratio: 390 / 780; }
 @media (hover: hover) and (pointer: fine) {
-  .shot .button:hover { background: #e4eee8; color: #0b1411; }
+  .shot .button:hover { background: #edece7; color: #0e0f12; }
 }
-@media screen and (max-width: 900px) {
-  .projects { padding-top: 56px; }
-  .project { grid-template-columns: minmax(0, 1fr); padding: 36px 0 48px; }
-  .project-text { position: static; }
+@media screen and (max-width: 1000px) {
+  .project { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .project h3 { grid-column: 1 / -1; }
+  .project .shots { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 700px) {
+  .project { grid-template-columns: minmax(0, 1fr); }
   .shots { gap: 10px; }
+  .shots:not(:has([data-shape="phone"])) { grid-template-columns: minmax(0, 1fr); }
   .shot.running { aspect-ratio: auto; height: 78svh; }
   .shot .button { left: 12px; bottom: 12px; }
-  .shot[data-shape="phone"] .button { left: 6px; right: 6px; bottom: 6px; padding: 0 4px; justify-content: center; font-size: 13px; }
-  .commits li { margin-top: 0; }
-  .commits :is(a, time) { padding: 8px 0; }
+  .shot[data-shape="phone"] .button { left: 6px; right: 6px; bottom: 6px; padding: 0 4px; justify-content: center; font-size: 14px; }
 }

@@ -35,15 +35,15 @@ export function createSearch(entries) {
   };
 }
 
-export function entriesFrom({ projects, stations, skills, automations, algorithms }, period) {
+export function entriesFrom({ projects, stations, skills, automations, pictures }, period) {
   const names = Object.fromEntries([...projects, ...stations].map((x) => [x.id, x.title]));
   return [
     ...projects.map((p) => ({ group: "Projekt", title: p.title, detail: p.lead, keywords: `${p.text} ${p.facts.flat().join(" ")} ${p.keywords}`, target: p.id })),
     ...stations.map((s) => ({ group: "Werdegang", title: s.title, detail: `${s.place}, ${period(s)}`, keywords: s.keywords, target: s.id })),
     ...skills.flatMap(({ group, items }) => items.map((item) => ({
-      group: "Kenntnis", title: item.name, detail: item.in ? item.in.map((id) => names[id]).join(", ") : group, keywords: `${group} ${item.keywords ?? ""}`, skill: item.name,
+      group: "Kenntnis", title: item.name, detail: item.in ? item.in.map((id) => names[id]).join(", ") : group, keywords: `${group} ${item.keywords ?? ""}`, target: "kenntnisse",
     }))),
     ...automations.map((a) => ({ group: "Automatisierung", title: a.when, detail: a.what, keywords: names[a.project], target: "automatisierung" })),
-    ...algorithms.map((a) => ({ group: "Algorithmus", title: a.title, detail: a.text, keywords: a.keywords, target: a.target })),
+    ...pictures.map((p) => ({ group: "Bild", title: p.title, detail: p.about, keywords: p.keywords, target: p.id })),
   ];
 }

@@ -10,7 +10,7 @@ const ACTIONS = [
   { group: "Aktion", title: "Hell oder dunkel", detail: "Design wechseln", keywords: "Theme Dark Mode Farbe Tinte", run: () => toggleTheme() },
 ];
 const find = createSearch([...entriesFrom(content, period), ...ACTIONS]);
-const START = [...ACTIONS, ...entriesFrom({ ...content, stations: [], skills: [], automations: [], algorithms: [] }, period)];
+const START = [...ACTIONS, ...entriesFrom({ ...content, stations: [], skills: [], automations: [] }, period)];
 
 export default function search(dialog) {
   const input = dialog.querySelector("input");
@@ -49,10 +49,7 @@ export default function search(dialog) {
   function open(hit) {
     dialog.close();
     if (hit.run) return hit.run();
-    dispatchEvent(new CustomEvent("trace", { detail: hit.skill }));
-    const target = document.getElementById(hit.skill ? "uebersicht" : hit.target) ?? document.querySelector(`[data-id="${hit.target}"]`);
-    target.scrollIntoView({ block: hit.skill || !target.id ? "center" : "start", inline: "start" });
-    if (target.dataset.id) target.querySelector("a").click(); // Die Zeitachse zoomt zur Station.
+    document.getElementById(hit.target).scrollIntoView({ block: hit.group === "Werdegang" || hit.group === "Kenntnis" ? "center" : "start" });
   }
 
   function show() {

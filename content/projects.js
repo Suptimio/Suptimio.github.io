@@ -80,12 +80,12 @@ export const projects = [
     id: "website",
     title: "Diese Website",
     lead: "Aus Daten gebaut: Ein neues Projekt ist ein neuer Eintrag in einer Datei.",
-    text: "Zeitachse, Projekte und Suche entstehen aus denselben Daten. Kein Framework und keine Pakete, nur HTML, CSS, JavaScript und ein kurzes Bauskript.",
+    text: "Projekte, Lebenslauf und Suche entstehen aus denselben Daten. Kein Framework und keine Pakete, nur HTML, CSS, JavaScript und ein kurzes Bauskript.",
     from: "2026-12",
     facts: [
       ["Rolle", "Eigenes Projekt, gebaut mit KI-Agenten"],
       ["Technik", "JavaScript-Module, Canvas, View Transitions, Node.js"],
-      ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Bilder und Suche"],
+      ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Suche und die Regeln der Bilder"],
     ],
     demo: { label: "Website in der Website öffnen", src: "index.html", sandbox: `${POPUPS} allow-modals`, allow: "clipboard-write", nested: true },
     shots: [

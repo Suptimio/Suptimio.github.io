@@ -1,0 +1,16 @@
+/* Überschrift links, Inhalt rechts */
+.cv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: clamp(56px, 6vw, 96px) var(--gap); padding: 0 var(--edge); margin-top: clamp(88px, 11vw, 168px); }
+.stations li { display: grid; grid-template-columns: 11em 1.3fr 1fr; gap: 0 24px; padding: 9px 0; }
+.stations :is(time, span), .skills dt, .jobs span { color: var(--soft); }
+.stations b, .jobs b { font-weight: 600; }
+.stations li:first-child, .skills div:first-child, .jobs li:first-child { padding-top: 4px; }
+.skills div, .jobs li { display: grid; grid-template-columns: 11em 1fr; gap: 0 24px; padding: 9px 0; }
+.about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--gap); padding-top: 4px; }
+:is(.stations, .skills, .jobs) { scroll-margin-top: 100px; }
+@media screen and (max-width: 1000px) {
+  .cv { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cv h2:not(:first-child) { margin-top: 48px; }
+}
+@media screen and (max-width: 700px) {
+  .stations li, .skills div, .jobs li, .about { grid-template-columns: minmax(0, 1fr); }
+}

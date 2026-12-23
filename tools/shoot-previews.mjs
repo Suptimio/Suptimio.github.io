@@ -16,7 +16,7 @@ const kite = (id, hash, wait = 4000) => ({
   id, path: "demos/kite/index.html", size: phone, wait,
   before: `localStorage.setItem('tosAccepted','true'); sessionStorage.setItem('introPlayed','true'); location.hash = '${hash}';`,
 });
-const website = (theme) => ({ id: `website-${theme}.webp`, path: "index.html", size: wide, wait: 3500, before: `localStorage.setItem("theme", "${theme}")` });
+const website = (theme) => ({ id: `website-${theme}.webp`, path: "index.html", size: wide, wait: 6000, before: `localStorage.setItem("theme", "${theme}")` });
 const scrollTo = (heading) => `[...document.querySelectorAll("span")].find((e) => !e.children.length && e.textContent.startsWith("${heading}")).scrollIntoView()`;
 const click = (selector) => `document.querySelector("${selector}").click()`;
 const skipDialog = `(async () => { for (let i = 0; i < 80 && !document.querySelector("#screen-hub.active"); i++) { document.querySelector("#dialogue").click(); await new Promise((r) => setTimeout(r, 40)); } })()`;

@@ -1,40 +1,33 @@
 @font-face {
-  font-family: "Hubot Sans";
-  src: url("../assets/fonts/hubot-sans.woff2") format("woff2");
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
+  font-family: Recursive;
+  src: url("../assets/fonts/recursive.woff2") format("woff2");
+  font-weight: 300 1000;
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Geist Mono";
-  src: url("../assets/fonts/geist-mono.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-/* Grund und Schrift tauschen beim Umschalten die Rollen. Grün gehört den Projekten und Commits. */
+/* --ramp: Farben aller Bilder vom Grund bis zur dichtesten Stelle, wie die Anlassfarben von Stahl (js/lib/ramp.js) */
 :root {
-  color-scheme: light;
-  --ground: #f3f6f4;
-  --ink: #10201b;
-  --accent: #00754d;
-  --on-accent: #ffffff;
-  --soft: color-mix(in srgb, var(--ink) 68%, var(--ground));
-  --line: color-mix(in srgb, var(--ink) 14%, var(--ground));
-  --rule: color-mix(in srgb, var(--ink) 38%, var(--ground));
-  --mark: color-mix(in srgb, var(--ink) 10%, var(--ground));
+  color-scheme: dark;
+  --ground: #0e0f12;
+  --ink: #edece7;
+  --accent: #f2b155;
+  --on-accent: #17110a;
+  --ramp: #0e0f12 #1d3a5f #6a3b5e #c0533a #eda23f #fdf0c4;
+  --soft: color-mix(in srgb, var(--ink) 66%, var(--ground));
+  --line: color-mix(in srgb, var(--ink) 15%, var(--ground));
+  --mark: color-mix(in srgb, var(--ink) 9%, var(--ground));
   --edge: clamp(20px, 2.8vw, 48px);
+  --gap: clamp(24px, 4vw, 72px);
   --bar: 60px;
-  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
   --out: cubic-bezier(0.23, 1, 0.32, 1);
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ground: #0b1411;
-  --ink: #e4eee8;
-  --accent: #45d49c;
-  --on-accent: #06120d;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: #ffffff;
+  --ink: #17181c;
+  --accent: #a83c26;
+  --on-accent: #ffffff;
+  --ramp: #ffffff #f6dfa4 #e39a45 #b8483a #5c3557 #16304f;
 }
 
 *, ::before, ::after { box-sizing: border-box; }
@@ -47,17 +40,16 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font: 400 16px/1.5 "Hubot Sans", system-ui, sans-serif;
-  word-spacing: 0.05em;
+  font: 400 17px/1.55 Recursive, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   overflow-x: clip;
 }
 h1, h2, h3, h4, p, ul, ol, dl, dd, pre { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { font-family: var(--mono); font-weight: 560; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
-h2 { font-size: clamp(24px, 2.3vw, 34px); }
-code, samp, kbd, output { font-family: var(--mono); font-size: 0.94em; }
-section > h2, section > div > h2 { max-width: 34ch; }
+h1, h2, h3 { font-weight: 640; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(24px, 2.1vw, 32px); }
+code, kbd { font-family: inherit; font-size: inherit; }
+code, kbd, .string { font-variation-settings: "MONO" 1; }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -69,27 +61,23 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 .skip { position: absolute; left: var(--edge); top: -60px; z-index: 20; padding: 10px 16px; background: var(--ink); color: var(--ground); }
 .skip:focus { top: 8px; }
 
-/* Knopfgruppe */
-.set { display: flex; }
-.set button { white-space: nowrap; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule); margin-left: -1px; font: 500 14px/1 var(--mono); transition: background-color 160ms ease, color 160ms ease; }
-.set button:first-child { margin-left: 0; border-radius: 3px 0 0 3px; }
-.set button:last-child { border-radius: 0 3px 3px 0; }
-.set button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
-.set button:focus-visible { position: relative; z-index: 1; }
-
 .button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
   border: 1px solid var(--ink); border-radius: 3px;
-  font: 500 15px/1 var(--mono); text-decoration: none;
+  font: 500 15px/1 Recursive, sans-serif; text-decoration: none;
   transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--out);
 }
 .button:active { transform: scale(0.97); }
+
+/* Bis das JavaScript fertig ist, bleibt die Seite leer, sonst blitzt sie ungestaltet auf.
+   Klappt etwas nicht, erscheint sie nach drei Sekunden trotzdem. */
+.js:not(.ready) body { visibility: hidden; animation: show 0s 3s forwards; }
+@keyframes show { to { visibility: visible; } }
 
 :root[data-theme="light"] .on-dark, :root[data-theme="dark"] .on-light { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
   a:hover { text-decoration-color: currentColor; }
-  .set button:not([aria-pressed="true"]):hover { background: var(--mark); }
   .button:hover { background: var(--ink); color: var(--ground); }
 }
 

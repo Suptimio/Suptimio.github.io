@@ -1,31 +1,19 @@
-/* Gedruckt wird der erste Bildschirm als einseitiger Lebenslauf, die Zeitachse als Liste */
+/* Gedruckt wird ein einseitiger Lebenslauf */
 @media print {
   @page { size: A4; margin: 14mm 15mm; }
-  :root, :root[data-theme="dark"] { color-scheme: light; --ground: #fff; --ink: #000; --accent: #000; --edge: 0px; }
-  body { font-size: 10pt; }
-  .bar, .tools, .projects, .hero canvas, .hero-tools, .rule, .overview-head, .algorithms, .facts, .automation, .actions button, .foot, .search, .skip, .contact h2, .viewport canvas, .commits-lane, .playhead { display: none !important; }
-  .overview { padding: 0; }
+  :root, :root[data-theme] { color-scheme: light; --ground: #fff; --ink: #000; --accent: #000; --edge: 0px; }
+  body { font-size: 10pt; line-height: 1.4; }
+  .bar, .hero canvas, .hero .words, .code, .picture, .projects, .actions button, .foot, .search, .skip, .contact h2, #automatisierung, .jobs { display: none !important; }
   .hero h1 { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; padding: 0 !important; font-size: 24pt !important; }
-  .hero-text { display: block; padding: 2mm 0 4mm; }
-  .who { gap: 1mm; max-width: none; font-size: 10pt; }
-  .timeline { margin: 0; }
-  .lane { padding-bottom: 3mm; }
-  .lane h3, .skills dt { font-size: 12pt; font-weight: 600; }
-  .lane h3 { padding-bottom: 0.8mm; }
-  .lane li { padding: 0.9mm 0; border-top: 0.2mm solid var(--line); }
-  .span, .span a { width: auto !important; transform: none !important; }
-  .span a { grid-template-columns: 42mm auto minmax(0, 1fr); }
-  .overview :is([data-id], [data-in], dd span) { opacity: 1 !important; }
-  .skills { padding-top: 1mm; font-size: 10pt; }
-  .skills dl { grid-template-columns: minmax(0, 1fr); gap: 1.4mm; }
-  .skills dl > div { display: grid; grid-template-columns: 42mm 1fr; column-gap: 16px; }
-  .skills dt { padding: 0; font-size: 10pt; }
-  .skills dd ul { gap: 0 3mm; }
-  .skills :is(button, span) { padding: 0; }
-  .skills button { font-weight: 400; }
-  .contact { padding: 5mm 0 0; border: 0; }
+  .hero-text { display: block; padding: 2mm 0 0; }
+  .who { gap: 1mm; font-size: 10pt; }
+  .cv { display: block; margin: 0; }
+  .cv h2 { margin: 6mm 0 1mm; font-size: 12pt; }
+  .cv :is(.stations li, .skills div) { grid-template-columns: 42mm 1.3fr 1fr; padding: 0.7mm 0 !important; }
+  .cv .skills div { grid-template-columns: 42mm 1fr; }
+  .contact { margin: 6mm 0 0; padding: 0; }
   .mail { margin: 0; font-size: 12pt; letter-spacing: 0; text-decoration: none; }
-  .actions { gap: 1mm 6mm; margin-top: 1.5mm; }
+  .actions { gap: 1mm 6mm; }
   .actions a { min-height: 0; padding: 0; border: 0; font-size: 0; }
   .actions a::after { content: attr(href); font-size: 10pt; font-weight: 400; }
 }

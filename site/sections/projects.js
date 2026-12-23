@@ -16,24 +16,24 @@ const commits = (list) => html`
       <h4>Letzte Commits</h4>
       <ol class="commits">${list.map(({ message, date, url }) => html`<li><time datetime="${date}">${date.slice(0, 10).split("-").reverse().join(".")}</time><a href="${url}" lang="en">${message}</a></li>`)}</ol>`;
 
-const project = ({ recent }) => (p) => html`
+const project = (recent) => (p) => html`
   <article class="project" id="${p.id}" aria-labelledby="${p.id}-titel">
+    <h3 id="${p.id}-titel">${p.title}</h3>
     <div class="project-text">
-      <h3 id="${p.id}-titel">${p.title}</h3>
       <p class="lead">${p.lead}</p>
       <p>${p.text}</p>
-      <dl>${p.facts.map(([term, value]) => html`<div><dt>${term}</dt><dd>${value}</dd></div>`)}</dl>
       <p class="links">${p.links.map(link)}</p>
+    </div>
+    <div class="project-facts">
+      <dl>${p.facts.map(([term, value]) => html`<div><dt>${term}</dt><dd>${value}</dd></div>`)}</dl>
       ${recent[p.repo] ? commits(recent[p.repo]) : ""}
       ${p.note ? html`<p class="note">${p.note.text} <a href="${p.note.link.href}">${p.note.link.label}</a>.</p>` : ""}
     </div>
-    <div class="shots">
-      ${(p.shots ?? []).map(shot(p))}
-    </div>
+    <div class="shots" data-count="${p.shots.length}">${p.shots.map(shot(p))}</div>
   </article>`;
 
 export const projectList = ({ projects, recent }) => html`
   <section class="projects" id="projekte" aria-labelledby="projekte-titel">
     <h2 id="projekte-titel">Was ich gebaut habe</h2>
-    ${projects.map(project({ recent }))}
+    ${projects.map(project(recent))}
   </section>`;

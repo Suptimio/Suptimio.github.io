@@ -1,31 +1,24 @@
 import { copy, printCv } from "./modules/actions.js";
-import cables from "./modules/cables.js";
-import clock from "./modules/clock.js";
 import demo from "./modules/demo.js";
-import life from "./modules/life.js";
+import pause from "./modules/pause.js";
+import picture from "./modules/picture.js";
 import search from "./modules/search.js";
 import theme from "./modules/theme.js";
-import timeline from "./modules/timeline.js";
-import trace from "./modules/trace.js";
-import typo from "./modules/typo.js";
 
 // Welches Modul zu welchem Element gehört. Neues Verhalten: Datei in modules/ anlegen und hier eintragen.
 const MODULES = {
   "[data-theme-toggle]": theme,
-  "[data-timeline]": timeline,
-  "[data-trace]": trace,
-  "[data-life]": life,
-  "[data-cables]": cables,
-  "[data-typo]": typo,
-  "[data-clock]": clock,
+  "[data-pause]": pause,
+  "[data-picture]": picture,
   "[data-demo]": demo,
   "[data-copy]": copy,
   "[data-print]": printCv,
   "#suche": search,
 };
+// Die Schrift muss vor den Bildern da sein, das erste zeichnet ihre Umrisse nach.
+await Promise.all(["800 1em Recursive", "400 1em Recursive"].map((font) => document.fonts.load(font))).catch(() => { /* dann mit Ersatzschrift */ });
 for (const [selector, start] of Object.entries(MODULES)) {
   document.querySelectorAll(selector).forEach((el) => start(el));
 }
-// Erst jetzt ist alles gezeichnet und die Schrift da, css/hero.css zeigt die Seite.
-await document.fonts.ready;
+// Erst jetzt ist alles gezeichnet, css/base.css zeigt die Seite.
 document.documentElement.classList.add("ready");

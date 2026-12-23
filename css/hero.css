@@ -1,22 +1,15 @@
-/* Bis das JavaScript fertig ist, bleibt die Seite leer, sonst blitzt sie ungestaltet auf.
-   Klappt etwas nicht, erscheint sie nach drei Sekunden trotzdem. */
-.js:not(.ready) body { visibility: hidden; animation: show 0s 3s forwards; }
-@keyframes show { to { visibility: visible; } }
-
-/* Der Name als Zellen */
-.hero { scroll-padding-left: var(--edge); }
-.hero canvas { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; }
-.hero:not(.live) :is(canvas, .hero-tools, .rule) { display: none; }
-.hero:not(.live) h1 { padding: 40px var(--edge) 0; font-size: 9vw; }
+.hero canvas { display: block; width: 100%; height: clamp(280px, 27vw, 500px); touch-action: pan-y; }
+.hero:not(.live) canvas { display: none; }
+.hero:not(.live) h1 { padding: 40px var(--edge); font-size: 9vw; }
 .hero.live h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.hero-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px var(--edge); border-block: 1px solid var(--rule); font: 400 14px/1.5 var(--mono); color: var(--soft); }
-.hero-tools .set { color: var(--ink); }
-.hero-text { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 64px; padding: 44px var(--edge) 40px; }
-.who { display: grid; gap: 14px; max-width: 34em; font-size: clamp(19px, 1.65vw, 25px); line-height: 1.4; }
-.rule { max-width: 56ch; color: var(--soft); }
-@media screen and (max-width: 900px) {
-  .hero-text { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
-  .hero-tools { flex-wrap: wrap; }
-  .hero-tools .set, .cables .set { width: 100%; }
-  .set button { flex: 1 1 auto; min-height: 44px; padding: 0 4px; }
+.hero-text { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px var(--gap); padding: 28px var(--edge) 0; }
+.hero h2 { font-size: 17px; line-height: 1.55; letter-spacing: 0; }
+.who { display: grid; align-content: start; gap: 14px; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.42; }
+@media screen and (max-width: 1100px) {
+  .hero-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .who { grid-column: 1 / -1; max-width: 34em; }
+}
+@media screen and (max-width: 700px) {
+  .hero canvas { height: 84vw; }
+  .hero-text { grid-template-columns: minmax(0, 1fr); }
 }
