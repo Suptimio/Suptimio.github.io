@@ -1,43 +1,41 @@
 .projects { overflow-anchor: none; padding: 0 var(--edge); }
-/* Links die Bilder, rechts der Text, von Projekt zu Projekt gewechselt. */
-.project { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px var(--gap); padding: clamp(48px, 6vw, 96px) 0 var(--air); }
-.project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
-.project .shots { grid-area: 1 / 1 / 3 / 2; }
-.project:nth-of-type(even) .shots { grid-column: 2; }
-.project-text, .project-facts { grid-column: 2; }
-.project:nth-of-type(even) :is(.project-text, .project-facts) { grid-column: 1; }
-.project h3 { font-size: clamp(34px, 3.8vw, 66px); }
-.project-text { display: grid; align-content: start; gap: 14px; max-width: 44em; }
-.project .lead { font-size: clamp(20px, 1.5vw, 24px); line-height: 1.35; font-weight: 560; letter-spacing: -0.012em; text-wrap: balance; }
+.project { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px var(--gap); padding-top: var(--air); }
+.project h3 { font-size: clamp(38px, 4.6vw, 68px); }
+.project-text { display: grid; align-content: start; gap: 14px; max-width: 42em; }
+.project .lead { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.35; font-weight: 520; letter-spacing: -0.012em; text-wrap: balance; }
+.project-facts { align-self: end; }
+.project > :is(.shots, .system, .study) { grid-column: 1 / -1; }
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .links a { padding: 8px 0; }
 .project-facts { font-size: 15px; line-height: 1.5; }
-.project-facts dt, .project h4, .commits time { color: var(--soft); }
+.project-facts dt, .project-facts h4, .commits time { color: var(--soft); }
 .project-facts dl div { display: grid; grid-template-columns: 6.2em 1fr; column-gap: 8px; padding-bottom: 8px; }
-.project h4 { margin: 0; font-size: 15px; font-weight: 400; }
+.project-facts h4 { margin-top: 8px; font-size: 15px; font-weight: 400; letter-spacing: 0; line-height: 1.5; }
 .commits li { display: grid; grid-template-columns: 6.2em 1fr; column-gap: 8px; }
 .commits a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .commits time { font-size: 13px; line-height: 22px; }
 
-.shots { display: grid; align-content: start; gap: 14px; }
-.shots[data-count-shots="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.shots[data-count-shots="3"] .shot:first-child { grid-column: 1 / -1; }
+.shots { display: grid; align-content: start; gap: 16px; }
+/* Das erste Bild groß, weitere daneben übereinander */
+.shots[data-count-shots="3"] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.shots[data-count-shots="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots[data-count-shots="3"] .shot:first-child { grid-row: 1 / 3; }
 .shots:has([data-shape="phone"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.shots:has([data-shape="phone"]) .shot:first-child { grid-column: auto; }
+.shot[data-shape="phone"]:not(.running) { aspect-ratio: 4 / 5; }
+.shots:has([data-shape="phone"]) .shot:first-child { grid-row: auto; }
+.shots[data-count-shots="1"] { max-width: 900px; }
 .shot { position: relative; border-radius: 10px; overflow: hidden; background: var(--ground); outline: 1px solid var(--line); outline-offset: -1px; }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 .shot .button { position: absolute; left: 18px; bottom: 18px; background: var(--ground); border-color: var(--ground); outline: 1px solid var(--line); }
 .shot iframe { display: block; width: 100%; height: 100%; border: 0; }
-.shot.running { grid-column: 1 / -1 !important; aspect-ratio: 8 / 5; }
-.shot.running[data-shape="phone"] { justify-self: center; height: min(844px, 86svh); aspect-ratio: 390 / 780; }
-/* Läuft eine Demo, bekommt sie die ganze Breite, auf derselben Höhe wie vorher. */
-.project:has(.running:not([data-shape="phone"])) .shots { grid-area: auto; grid-column: 1 / -1 !important; }
-@media screen and (max-width: 900px) {
-  .project, .project:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
-  .project :is(.shots, .project-text, .project-facts), .project:nth-of-type(even) :is(.shots, .project-text, .project-facts) { grid-area: auto; }
-}
+.shot.running { grid-column: 1 / -1; grid-row: auto !important; aspect-ratio: 8 / 5; max-height: 86svh; width: 100%; }
+.shot.running[data-shape="phone"] { width: auto; justify-self: center; height: min(844px, 86svh); aspect-ratio: 390 / 780; }
+.shots:has(.running) { max-width: none; }
+@media screen and (max-width: 900px) { .project { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 @media screen and (max-width: 700px) {
+  .shots[data-count-shots]:not(:has([data-shape="phone"])) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .shot.running { aspect-ratio: auto; height: 78svh; }
+  .shot[data-shape="phone"]:not(.running) { aspect-ratio: 1 / 2; }
   .shot .button { left: 12px; bottom: 12px; }
   .shot[data-shape="phone"] .button { left: 6px; right: 6px; bottom: 6px; padding: 0 4px; justify-content: center; font-size: 14px; }
   .shots:has([data-shape="phone"]) { gap: 8px; }

@@ -35,10 +35,7 @@ export function createSearch(entries) {
   };
 }
 
-// In welchem Abschnitt die Fundstücke einer Szene liegen
-const FINDS = { roots: "projekte", ants: "kite", metro: "blackout", relics: "website", machine: "automatisierung", cave: "ueber", deep: "kenntnisse", vents: "kontakt" };
-
-export function entriesFrom({ projects, stations, skills, automations, triggers, finds }, period) {
+export function entriesFrom({ projects, stations, skills, systems, study }, period) {
   const names = Object.fromEntries([...projects, ...stations].map((x) => [x.id, x.title]));
   return [
     ...projects.map((p) => ({ group: "Projekt", title: p.title, detail: p.lead, keywords: `${p.text} ${p.facts.flat().join(" ")} ${p.keywords}`, target: p.id })),
@@ -46,8 +43,7 @@ export function entriesFrom({ projects, stations, skills, automations, triggers,
     ...skills.flatMap(({ group, items }) => items.map((item) => ({
       group: "Kenntnis", title: item.name, detail: item.in ? item.in.map((id) => names[id]).join(", ") : group, keywords: `${group} ${item.keywords ?? ""}`, target: "kenntnisse",
     }))),
-    ...automations.map((a) => ({ group: "Automatisierung", title: a.when, detail: a.what, keywords: names[a.project], target: "automatisierung" })),
-    ...triggers.map((x) => ({ group: "Welt", title: x.title, detail: x.how, keywords: `Hintergrund Simulation Ereignis ${x.keywords}`, target: "zusammenhang" })),
-    ...finds.map((f) => ({ group: "Fundstück", title: f.year, detail: f.text, keywords: "Geschichte Informatik", target: FINDS[f.scene] })),
+    ...Object.entries(systems).flatMap(([id, { modules }]) => modules.map((m) => ({ group: "Baustein", title: m.name, detail: `${names[id]}: ${m.files}`, keywords: "Architektur Modul Datei Aufbau", target: `${id}-aufbau` }))),
+    { group: "Fallstudie", title: study.title, detail: names[study.project], keywords: `Performance Leistung Laufzeit Algorithmus ${study.parts.flat().join(" ")}`, target: "fallstudie" },
   ];
 }

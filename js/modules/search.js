@@ -10,7 +10,7 @@ const ACTIONS = [
   { group: "Aktion", title: "Hell oder dunkel", detail: "Design wechseln", keywords: "Theme Dark Mode Farbe Tinte", run: () => toggleTheme() },
 ];
 const find = createSearch([...entriesFrom(content, period), ...ACTIONS]);
-const START = [...ACTIONS, ...entriesFrom({ ...content, stations: [], skills: [], automations: [], finds: [] }, period)];
+const START = [...ACTIONS, ...entriesFrom({ ...content, stations: [], skills: [], systems: {} }, period)];
 
 export default function search(dialog) {
   const input = dialog.querySelector("input");

@@ -1,0 +1,24 @@
+.study { padding-top: var(--air); scroll-margin-top: -40px; }
+.project .study h3 { max-width: 15em; font-size: clamp(30px, 3.4vw, 50px); }
+.study-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--gap); margin-top: 32px; font-size: 16px; }
+.study-parts dt { margin-bottom: 4px; font-weight: 600; }
+.typing { margin-top: 48px; }
+.typing-field { display: grid; gap: 6px; max-width: 460px; margin-bottom: 40px; font-size: 15px; color: var(--soft); }
+.typing-field input { min-height: 48px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 8px; background: var(--ground); color: var(--ink); font: 400 18px/1 "Mona Sans", sans-serif; }
+.typing-field input::placeholder { color: var(--soft); }
+.race { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); }
+.lane { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 14px; }
+.lane h4 { font-size: 17px; letter-spacing: -0.01em; }
+.typed { min-height: 1.5em; font-size: clamp(20px, 2vw, 28px); line-height: 1.4; letter-spacing: -0.015em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.typed::after { content: ""; display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -0.18em; background: var(--own); }
+.walk { max-width: 100%; height: auto; fill: none; stroke: color-mix(in srgb, var(--own) 24%, var(--ground)); stroke-linecap: round; }
+.walked { stroke: var(--own); opacity: 0; }
+.walk + p { font-size: 15px; color: var(--soft); }
+.study pre { overflow-x: auto; padding: 18px 20px; border-radius: 10px; background: var(--mark); font-size: 16px; }
+.study mark { display: inline-block; min-width: 100%; margin: 0 -6px; padding: 0 6px; border-radius: 4px; background: color-mix(in srgb, var(--own) 18%, transparent); color: inherit; }
+.study .fine { margin-top: 20px; }
+@media (max-width: 1000px) { .study-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .study-parts, .race { grid-template-columns: minmax(0, 1fr); }
+  .lane { grid-row: auto; grid-template-rows: none; }
+}

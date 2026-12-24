@@ -1,19 +1,18 @@
 import { html } from "./html.js";
 import { contact, footer } from "./sections/contact.js";
-import { about, automation, path, skillList } from "./sections/cv.js";
+import { about, path, skillList } from "./sections/cv.js";
 import { header } from "./sections/header.js";
 import { hero } from "./sections/hero.js";
 import { projectList } from "./sections/projects.js";
 import { search } from "./sections/search.js";
 import { tools } from "./sections/tools.js";
-import { links, world } from "./sections/world.js";
 
 // Reihenfolge der Abschnitte. Neuer Abschnitt: Datei in sections/ anlegen, hier eintragen, CSS-Datei in STYLES ergänzen.
-const SECTIONS = [hero, links, projectList, automation, about, path, skillList, contact];
-export const STYLES = ["base", "header", "world", "hero", "projects", "cv", "search", "print"];
+const SECTIONS = [hero, projectList, skillList, path, about, contact];
+export const STYLES = ["base", "header", "hero", "projects", "system", "study", "cv", "search", "print"];
 
 const TITLE = "Lukas Alischer, Softwareentwickler aus Heilbronn";
-const DESCRIPTION = "Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, sein Werdegang und eine Welt vom Himmel bis zum Erdkern, in der alles zusammenhängt.";
+const DESCRIPTION = "Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn und sucht eine Stelle als Werkstudent und ein Thema für die Bachelorarbeit. Vier Projekte zum Ausprobieren, mit Aufbau, Entscheidungen und Code.";
 const URL = "https://suptimio.github.io/";
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
 
@@ -40,7 +39,7 @@ export const page = ({ modules, icon, ...content }) => html`<!doctype html>
   <meta property="og:image" content="${URL}assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${icon}" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   ${STYLES.map((name) => html`<link rel="stylesheet" href="css/${name}.css">
   `)}${modules.map((path) => html`<link rel="modulepreload" href="${path}">
   `)}<script src="js/theme.js"></script>
@@ -48,7 +47,7 @@ export const page = ({ modules, icon, ...content }) => html`<!doctype html>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-${world()}
+  <canvas class="flock" data-flock aria-hidden="true"></canvas>
 ${header(content)}
   <main id="inhalt">${SECTIONS.map((section) => section(content))}
   </main>

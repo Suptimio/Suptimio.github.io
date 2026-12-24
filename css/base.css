@@ -1,29 +1,52 @@
 @font-face {
-  font-family: Recursive;
-  src: url("../assets/fonts/recursive.woff2") format("woff2");
-  font-weight: 300 1000;
+  font-family: "Mona Sans";
+  src: url("../assets/fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 
+/* Jedes Projekt hat eine Linienfarbe. Sie steht überall für dasselbe Projekt: im Schwarm, im Plan, bei den Kenntnissen. */
 :root {
   color-scheme: light;
   --ground: #ffffff;
-  --ink: #1b1938;
-  --accent: #3a46a0;
-  --soft: color-mix(in srgb, var(--ink) 82%, transparent);
-  --line: color-mix(in srgb, var(--ink) 26%, transparent);
-  --mark: color-mix(in srgb, var(--ink) 7%, transparent);
-  --edge: clamp(34px, 7vw, 128px); /* rechts fährt hier der Aufzug, links läuft die Wasserleitung */
-  --gap: clamp(24px, 4vw, 72px);
-  --air: clamp(110px, 13vw, 220px);
+  --ink: #11151d;
+  --soft: #586072;
+  --line: #d9dde5;
+  --mark: #f2f4f7;
+  --accent: #1d5bd8;
+  --viewlive: #1d5bd8;
+  --kite: #cf2e62;
+  --blackout: #b77400;
+  --website: #0b8a5f;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --edge: max(clamp(20px, 5vw, 88px), (100vw - 1400px) / 2);
+  --gap: clamp(24px, 4vw, 64px);
+  --air: clamp(88px, 10vw, 168px);
   --out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground: #12132b;
-  --ink: #f3efe4;
-  --accent: #ffb68f;
+  --ground: #0e1218;
+  --ink: #edf0f5;
+  --soft: #a0a9ba;
+  --line: #2b323e;
+  --mark: #181e28;
+  --accent: #7ea9ff;
+  --viewlive: #6f9dff;
+  --kite: #ff7098;
+  --blackout: #f0b13c;
+  --website: #3fc795;
 }
+[data-line="viewlive"] { --own: var(--viewlive); }
+[data-line="kite"] { --own: var(--kite); }
+[data-line="blackout"] { --own: var(--blackout); }
+[data-line="website"] { --own: var(--website); }
 
 *, ::before, ::after { box-sizing: border-box; }
 html {
@@ -36,14 +59,14 @@ body {
   position: relative;
   background: var(--ground);
   color: var(--ink);
-  font: 400 clamp(17px, 13px + 0.28vw, 20px)/1.6 Recursive, system-ui, sans-serif;
+  font: 400 17px/1.58 "Mona Sans", system-ui, sans-serif;
   overflow-x: clip;
 }
 h1, h2, h3, h4, p, ul, ol, dl, dd, pre { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
-h2 { width: fit-content; max-width: 15em; font-size: clamp(32px, 4vw, 68px); }
-code, kbd { font-family: inherit; font-size: inherit; }
+h1, h2, h3, h4 { font-weight: 620; line-height: 1.1; letter-spacing: -0.028em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 3.4vw, 50px); }
+code { font: 400 0.82em/1.5 var(--mono); }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -58,12 +81,17 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 .skip:focus { top: 8px; }
 
 .button {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
-  border: 1px solid var(--ink); border-radius: 999px;
-  font: 500 15px/1 Recursive, sans-serif; text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--ink); border-radius: 8px;
+  font: 540 16px/1 "Mona Sans", sans-serif; text-decoration: none;
   transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--out);
 }
 .button:active { transform: scale(0.97); }
+.button:disabled { opacity: 0.5; }
+.button.full { background: var(--ink); color: var(--ground); }
+.section-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px var(--gap); align-items: end; }
+.section-head p { color: var(--soft); max-width: 36em; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Bis das JavaScript fertig ist, bleibt die Seite leer, sonst blitzt sie ungestaltet auf.
    Klappt etwas nicht, erscheint sie nach drei Sekunden trotzdem. */
@@ -75,6 +103,7 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 @media (hover: hover) and (pointer: fine) {
   a:hover { text-decoration-color: currentColor; }
   .button:hover { background: var(--ink); color: var(--ground); }
+  .button.full:hover { background: var(--ground); color: var(--ink); }
 }
 
 /* Themenwechsel: die neue Seite liegt oben und wird als Tintenfleck freigelegt (js/modules/theme.js) */
@@ -91,6 +120,7 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 .lost { min-height: calc(100svh - 80px); display: grid; align-content: center; justify-items: start; gap: 24px; padding: 40px var(--edge); }
 .lost h1 { font-size: clamp(40px, 9vw, 128px); }
 
+@media (max-width: 820px) { .section-head { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { transition-duration: 1ms !important; }

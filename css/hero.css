@@ -1,13 +1,20 @@
-/* Oben der Name, auf dem die Vögel landen, darunter wer hier wohnt */
-.hero { display: grid; grid-template-rows: 1fr auto; min-height: 100svh; padding: 96px var(--edge) 72px; }
-.hero h1 { align-self: center; display: grid; justify-items: start; margin-left: -0.04em; font-size: min(14.6vw, 31svh); font-weight: 900; line-height: 0.98; letter-spacing: -0.06em; }
-.hero-text { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 20px var(--gap); margin-top: 40px; }
-.hero .lead { font-size: clamp(20px, 1.6vw, 26px); font-weight: 640; line-height: 1.34; letter-spacing: -0.02em; text-wrap: balance; }
-@media screen and (max-width: 900px) {
-  .hero-text { grid-template-columns: 1fr 1fr; }
-  .hero .lead { grid-column: 1 / -1; }
+/* Links steht, worum es geht, rechts fliegt der Schwarm. */
+.flock { position: absolute; top: 0; left: 0; z-index: -1; width: 100%; pointer-events: none; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 40px 24px; min-height: min(100svh, 980px); padding: 96px var(--edge) 40px; }
+.hero-text { align-self: center; display: grid; justify-items: start; gap: 24px; }
+.hero h1 { margin-left: -0.04em; font-size: clamp(46px, 6.4vw, 104px); line-height: 0.98; letter-spacing: -0.045em; }
+.hero-lead { max-width: 27em; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.42; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.hero-actions .button { background-color: var(--ground); }
+.hero-actions .full { background-color: var(--ink); }
+.hero-air { display: grid; align-items: end; justify-items: end; }
+.hero-air p { max-width: 25em; font-size: 15px; line-height: 1.5; color: var(--soft); }
+.hero-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px var(--gap); padding-top: 24px; border-top: 1px solid var(--line); }
+.hero-facts dt { font-size: 15px; color: var(--soft); }
+.hero-facts dd { font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 300px auto; gap: 20px; min-height: 0; padding-top: 84px; }
+  .hero-air { justify-items: start; }
+  .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media screen and (max-width: 700px) {
-  .hero h1 { font-size: 18.4vw; }
-  .hero-text { grid-template-columns: 1fr; }
-}
+@media (max-width: 480px) { .hero-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; } }

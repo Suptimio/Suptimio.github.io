@@ -1,37 +1,47 @@
 /* Gedruckt wird ein einseitiger Lebenslauf */
 @media print {
-  @page { size: A4; margin: 14mm 15mm; }
-  :root, :root[data-theme] { color-scheme: light; --ground: #fff; --ink: #000; --edge: 0px; --soft: #444; }
+  @page { size: A4; margin: 15mm 16mm; }
+  :root, :root[data-theme] { color-scheme: light; --ground: #fff; --ink: #000; --edge: 0px; --soft: #444; --gap: 6mm; }
   body { font-size: 10pt; line-height: 1.4; }
-  .world, .bar, .tools, .tie, .view, .projects, .auto, .foot, .search, .skip, .contact h2, .contact-text > p:not(:has(.mail, a)), .fine, .contact button { display: none !important; }
+  .flock, .bar, .tools, .about, .projects .section-head p, .project-text > :not(h3, .lead), .shots, .system, .study, .project-facts > :not(dl), .hero-air, .hero-actions, .foot, .search, .skip, .legend, .proof, .contact h2, .contact-text, .contact button { display: none !important; }
   main { display: flex; flex-direction: column; }
-  p { text-wrap: wrap !important; }
-  .about, .contact { order: 1; }
   .hero { display: block; min-height: 0; padding: 0; }
-  .hero h1 { display: block; font-size: 26pt; font-weight: 700; line-height: 1.1; color: #000; }
-  .hero-text { display: grid; grid-template-columns: 1fr; gap: 1mm; margin: 2mm 0 0; padding: 0; border: 0; }
-  .hero .lead { font-size: 10pt; letter-spacing: 0; }
-  .path, .know, .about { display: block; margin: 0; padding: 0; }
-  .stations li { margin: 0 !important; }
-  .path h2, .know h2 { margin: 6mm 0 1.5mm; width: auto; font-size: 13pt; font-weight: 600; letter-spacing: 0; }
-  /* Auf Papier fehlt die Welt, dort sollen die Überschriften sachlich sein. */
-  :is(.path, .know) h2 { font-size: 0; }
-  :is(.path, .know) h2::after { font-size: 13pt; content: "Werdegang"; }
-  .know h2::after { content: "Kenntnisse"; }
-  .stations { display: block; margin: 0; }
-  .stations div { width: auto; display: grid; grid-template-columns: 42mm 1.2fr 1fr; gap: 0; padding: 0.7mm 0; }
-  .stations b { font-size: 10pt; font-weight: 600; letter-spacing: 0; }
-  .stations small { display: none; }
-  .know-text { display: block; max-width: none; }
-  .skills div { display: grid; grid-template-columns: 42mm 1fr; padding: 0.7mm 0; }
-  .skills :is(dt, dd) { font-size: 10pt; line-height: 1.4; }
-  .about-text { display: block; max-width: none; margin-top: 6mm; }
-  .about-text p { margin-top: 1mm; font-size: 10pt; font-weight: 400; line-height: 1.45; letter-spacing: 0; max-width: none; }
-  .contact { display: block; min-height: 0; margin: 6mm 0 0; padding: 0; }
-  .contact-text { display: flex; flex-wrap: wrap; gap: 1mm 8mm; align-items: baseline; }
-  .mail { font-size: 11pt; font-weight: 600; letter-spacing: 0; }
-  .ways { gap: 1mm 8mm; }
+  .hero-text { display: grid; gap: 2mm; }
+  .hero h1 { margin: 0; font-size: 26pt; letter-spacing: -0.03em; }
+  .hero-lead { max-width: none; font-size: 10.5pt; }
+  .hero-facts { display: none; }
+  .projects, .know, .path, .contact { display: block; padding: 0; }
+  .contact { order: 1; margin-top: 3mm; }
+  .hero { order: 0; }
+  .path { order: 2; }
+  .projects { order: 3; }
+  .know { order: 4; }
+  .projects h2, .know h2, .path h2 { margin: 7mm 0 2mm; font-size: 14pt; letter-spacing: 0; }
+  .section-head { display: block; }
+  .projects h2 { font-size: 0; }
+  .projects h2::after { content: "Projekte"; font-size: 14pt; }
+  .project { display: grid; grid-template-columns: 44mm 1fr; gap: 0; padding: 0.8mm 0 1.6mm; break-inside: avoid; }
+  .project-text { display: contents; }
+  .project h3 { grid-row: 1 / 3; font-size: 10pt; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+  .project .lead { font-size: 10pt; line-height: 1.4; letter-spacing: 0; }
+  .project > .project-facts { grid-column: 2; font-size: 9pt; line-height: 1.4; }
+  .project-facts dl div { display: block; padding: 0; }
+  .project-facts dt { display: inline; }
+  .project-facts dt::after { content: ": "; }
+  .project-facts dd { display: inline; }
+  .stations { margin: 0; }
+  .stations li { grid-template-columns: 38mm 1.15fr 1fr; padding: 0.8mm 0; }
+  .stations li::before, .stations li::after, .stations small { display: none; }
+  .stations b { font-size: 10pt; letter-spacing: 0; }
+  .skills { display: block; margin: 0; columns: auto; }
+  .skills > div { display: grid; grid-template-columns: 38mm 1fr; gap: 6mm; padding: 0.8mm 0; }
+  .skills h3 { margin: 0; font-size: 10pt; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: #444; }
+  .skills ul, .skills li { display: inline; border: 0; font-size: 10pt; }
+  .skills li:not(:last-child)::after { content: ", "; }
+  .contact { display: flex; flex-wrap: wrap; gap: 1mm 8mm; align-items: baseline; }
+  .mail { font-size: 10.5pt; font-weight: 600; letter-spacing: 0; }
   .contact a { min-height: 0; padding: 0; text-decoration: none; }
+  .ways { gap: 1mm 8mm; }
   .ways a { font-size: 0; }
   .ways a::after { content: attr(href); font-size: 10pt; }
 }

@@ -1,14 +1,10 @@
 .bar { position: absolute; inset: 0 0 auto; z-index: 5; padding: 14px var(--edge); }
-.bar nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 32px; }
+.bar nav { margin-right: 130px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 32px; }
 .bar a { padding: 10px 0; text-decoration-color: transparent; }
 .bar .bar-home { margin-right: auto; }
 
-.tools { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10; display: flex; border: 1px solid var(--line); border-radius: 999px; background: var(--ground); }
-.tools button { display: grid; place-items: center; width: 46px; height: 44px; border-radius: 999px; }
-.tools-log, .tools-depth { align-self: center; font-size: 14px; white-space: nowrap; }
-.tools-log { padding-left: 18px; }
-.tools-depth { min-width: 5.4em; padding: 0 4px 0 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-:is(.tools-log, .tools-depth):empty { display: none; }
+.tools { position: fixed; right: max(16px, env(safe-area-inset-right)); top: 14px; z-index: 10; display: flex; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); }
+.tools button { display: grid; place-items: center; width: 46px; height: 44px; border-radius: 9px; }
 .tools svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .tools svg .fill { fill: currentColor; stroke: none; }
 .tools-pause:not(.stopped) .go, .tools-pause.stopped .hold { display: none; }
@@ -19,4 +15,4 @@
   .bar a:hover { text-decoration-color: currentColor; }
   .tools button:hover { background: var(--mark); }
 }
-@media screen and (max-width: 700px) { .tools-log { display: none; }  .bar nav { justify-content: space-between; gap: 0 12px; } .bar { font-size: 15px; } }
+@media screen and (max-width: 700px) { .tools { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); } .bar nav { margin-right: 0; } .bar nav { justify-content: space-between; gap: 0 12px; } .bar { font-size: 15px; } }
