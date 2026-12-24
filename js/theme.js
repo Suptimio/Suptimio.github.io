@@ -107,7 +107,7 @@ function updateThemeUi() {
   const button = $("#theme-toggle");
   if (button) button.setAttribute("aria-label", getTheme() === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln");
   const meta = $('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", getTheme() === "dark" ? "#05070b" : "#f6f8fc");
+  if (meta) meta.setAttribute("content", getTheme() === "dark" ? "#0a0d13" : "#ffffff");
 }
 
 function updateColorUi() {

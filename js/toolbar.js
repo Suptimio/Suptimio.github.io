@@ -21,7 +21,7 @@ export function initToolbar({ projects, categories, statusLabels, openProject })
             items.map((p) =>
               h("li", {},
                 h("a", {
-                  class: `mega__item${p.status === "placeholder" ? " is-placeholder" : ""}`,
+                  class: "mega__item",
                   href: `#/projekt/${p.id}`,
                   onclick: (event) => {
                     event.preventDefault();

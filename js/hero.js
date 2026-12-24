@@ -1,8 +1,10 @@
+import { flock } from "./programs.js";
 import { $, emit, h, reducedMotion, store, svg } from "./util.js";
 
 export const ALGORITHMS = [
   { id: "maze", title: "Labyrinth · Randomized DFS", hint: "Tiefensuche mit Backtracking gräbt Gänge" },
   { id: "astar", title: "A*-Suche", hint: "findet den kürzesten Weg durchs Labyrinth" },
+  { id: "flock", title: "Schwarm", hint: "drei Regeln, kein Anführer, folgt deinem Zeiger" },
   { id: "life", title: "Game of Life", hint: "Conways zellulärer Automat" },
   { id: "sort", title: "Sortieralgorithmen", hint: "14 Verfahren im Wechsel – oder direkt eins wählen:" },
   { id: "langton", title: "Langtons Ameise", hint: "drei Ameisen, zwei einfache Regeln" },
@@ -291,7 +293,7 @@ export function initHero() {
   const pauseBtn = $("#algo-pause");
 
   let W = 0, H = 0, dpr = 1, cell = 22, cols = 0, rows = 0, n = 0;
-  let wall, heat, mark, gridLayer;
+  let wall, heat, mark, quiet, mouse = null;
   let accent = [61, 139, 255], ink = [230, 237, 247], light = false;
   let visible = true, paused = false, raf = 0, last = 0, statTimer = 0;
   let seqIndex = 0, mode = null, maze = null, game = null, resumeId = "maze";
@@ -309,19 +311,21 @@ export function initHero() {
     ink = parseColor(getComputedStyle(probe).color);
     probe.remove();
     light = document.documentElement.dataset.theme === "light";
-    buildGridLayer();
   }
 
-  function buildGridLayer() {
-    if (!W) return;
-    gridLayer = document.createElement("canvas");
-    gridLayer.width = canvas.width;
-    gridLayer.height = canvas.height;
-    const g = gridLayer.getContext("2d");
-    g.scale(dpr, dpr);
-    g.fillStyle = `rgba(${ink.join(",")},${light ? 0.12 : 0.07})`;
-    for (let y = 0; y <= rows; y++) {
-      for (let x = 0; x <= cols; x++) g.fillRect(x * cell - 0.75, y * cell - 0.75, 1.5, 1.5);
+  // Text und Knöpfe des Intros sind im Raster belegt. Auf schmalen Fenstern bliebe sonst kein Weg übrig, da wird nur blasser gezeichnet.
+  let quietAlpha = 0;
+  const blocked = (i) => !quietAlpha && quiet[i];
+  function findQuiet() {
+    quiet = new Uint8Array(n);
+    quietAlpha = cols > 45 ? 0 : 0.22;
+    const from = canvas.getBoundingClientRect();
+    for (const el of [...$(".hero__content").children, dock]) {
+      const r = el.getBoundingClientRect();
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const px = from.left + (x + 0.5) * cell, py = from.top + (y + 0.5) * cell;
+        if (px > r.left - 10 && px < r.right + 10 && py > r.top - 10 && py < r.bottom + 10) quiet[idx(x, y)] = 1;
+      }
     }
   }
 
@@ -344,7 +348,7 @@ export function initHero() {
       heat = new Float32Array(n);
       mark = new Uint8Array(n);
     }
-    buildGridLayer();
+    findQuiet();
     return changed;
   }
 
@@ -354,7 +358,8 @@ export function initHero() {
     wall.fill(1); heat.fill(0); mark.fill(0);
     const carve = (x, y) => { const i = idx(x, y); wall[i] = 0; heat[i] = 1; };
     const inside = (x, y) => x > 0 && y > 0 && x < mc - 1 && y < mr - 1;
-    const total = Math.max(1, ((mc - 1) / 2) * ((mr - 1) / 2));
+    let total = 0;
+    for (let y = 1; y < mr - 1; y += 2) for (let x = 1; x < mc - 1; x += 2) if (!blocked(idx(x, y))) total++;
     const dirs = [[2, 0], [-2, 0], [0, 2], [0, -2]];
     let visited = 1, acc = 0, done = false, head = [1, 1];
     carve(1, 1);
@@ -367,7 +372,7 @@ export function initHero() {
         shuffle(dirs);
         for (const [dx, dy] of dirs) {
           const nx = x + dx, ny = y + dy;
-          if (inside(nx, ny) && wall[idx(nx, ny)]) {
+          if (inside(nx, ny) && wall[idx(nx, ny)] && !blocked(idx(nx, ny))) {
             carve(x + dx / 2, y + dy / 2);
             carve(nx, ny);
             stack.push([nx, ny]);
@@ -385,7 +390,7 @@ export function initHero() {
         for (const [dx, dy] of dirs) {
           const nx = x + dx, ny = y + dy;
           const i = idx(nx, ny);
-          if (inside(nx, ny) && wall[i] && !mark[i]) { mark[i] = 1; frontier.push(i); }
+          if (inside(nx, ny) && wall[i] && !mark[i] && !blocked(i)) { mark[i] = 1; frontier.push(i); }
         }
       };
       addFrontier(1, 1);
@@ -426,6 +431,9 @@ export function initHero() {
     };
   }
 
+  // Ist der Weg gefunden, fährt ein Zug mit fünf Wagen darüber.
+  const onTrain = (ride, k) => ride > 0 && ride - k >= 0 && ride - k < 5;
+
   function readyMaze(kind) {
     if (!maze || maze.kind !== kind) maze = createMaze(kind);
     maze.finish();
@@ -441,7 +449,7 @@ export function initHero() {
     mark.fill(0);
     const hFn = (i) => Math.abs((i % cols) - gx) + Math.abs(((i / cols) | 0) - gy);
     g[start] = 0; open.push(start, hFn(start)); mark[start] = 1;
-    let visited = 0, found = false, path = [], shown = 0, hold = 0, acc = 0;
+    let visited = 0, found = false, path = [], shown = 0, ride = 0, acc = 0;
     let passages = 0;
     for (let i = 0; i < n; i++) if (!wall[i]) passages++;
     const rate = Math.max(40, passages / 11);
@@ -476,7 +484,7 @@ export function initHero() {
           if (!found && !open.size) return true;
         } else if (shown < path.length) {
           shown = Math.min(path.length, shown + dt * 55);
-        } else if ((hold += dt) > 4) {
+        } else if ((ride += dt * 26) > path.length + 20) {
           return true;
         }
         return false;
@@ -493,7 +501,7 @@ export function initHero() {
         });
         for (let k = 0; k < shown; k++) {
           const i = path[k];
-          drawCell(i % cols, (i / cols) | 0, 0.7, k === Math.floor(shown) - 1);
+          drawCell(i % cols, (i / cols) | 0, onTrain(ride, k) ? 1 : 0.5, onTrain(ride, k));
         }
         drawCell(1, 1, 1, true);
         drawCell(gx, gy, 1, true);
@@ -506,7 +514,7 @@ export function initHero() {
     const dist = new Int32Array(n).fill(-1);
     const came = new Int32Array(n).fill(-1);
     heat.fill(0);
-    let frontier = [start], ring = 0, visited = 1, acc = 0, path = null, shown = 0, wave = 0, hold = 0;
+    let frontier = [start], ring = 0, visited = 1, acc = 0, path = null, shown = 0, wave = 0, ride = 0;
     dist[start] = 0;
     const expand = () => {
       const next = [];
@@ -536,7 +544,7 @@ export function initHero() {
         }
         wave += dt;
         if (shown < path.length) { shown = Math.min(path.length, shown + dt * 55); return false; }
-        return (hold += dt) > 5;
+        return (ride += dt * 26) > path.length + 20;
       },
       finish() { while (!path) expand(); shown = path.length; },
       stat: () => (path ? `Ziel: ${path.length - 1} Schritte · ${fmt(visited)} Felder` : `Ring ${ring} · ${fmt(visited)} Felder`),
@@ -549,7 +557,7 @@ export function initHero() {
         });
         for (let k = 0; k < shown; k++) {
           const i = path[k];
-          drawCell(i % cols, (i / cols) | 0, 0.75, k === Math.floor(shown) - 1);
+          drawCell(i % cols, (i / cols) | 0, onTrain(ride, k) ? 1 : 0.5, onTrain(ride, k));
         }
         drawCell(1, 1, 1, true);
         drawCell(m.mc - 2, m.mr - 2, 1, true);
@@ -571,6 +579,23 @@ export function initHero() {
       }
     }
     return pop;
+  }
+
+  function createFlock() {
+    heat.fill(0);
+    const swarm = flock({ cols, rows, solid: quiet, view: () => [0, rows], pointer: () => mouse }, Math.round(n / 22));
+    const pen = {
+      cells: (glow, a) => drawCells((i) => glow[i] * a),
+      dot: (x, y, s) => { ctx.fillStyle = `rgb(${accent.join(",")})`; ctx.fillRect((x - s / 2) * cell, (y - s / 2) * cell, s * cell, s * cell); },
+    };
+    let time = 0;
+    return {
+      id: "flock", label: "Schwarm · Boids",
+      update(dt) { swarm.update(dt); return !mouse && (time += dt) > 30; },
+      finish() { for (let k = 0; k < 300; k++) swarm.update(0.033); },
+      stat: swarm.stat,
+      draw() { swarm.draw(pen); },
+    };
   }
 
   function createLife() {
@@ -663,9 +688,9 @@ export function initHero() {
     const block = (b, y, alpha, glow = false) => {
       const g = gap();
       ctx.globalAlpha = Math.min(1, alpha);
-      if (glow) { ctx.shadowColor = `rgb(${accent.join(",")})`; ctx.shadowBlur = 16; }
+      if (glow) ctx.fillStyle = `rgb(${ink.join(",")})`;
       ctx.fillRect(b * cell + g, y * cell + g, cell - g * 2, cell - g * 2);
-      if (glow) ctx.shadowBlur = 0;
+      if (glow) ctx.fillStyle = `rgb(${accent.join(",")})`;
       ctx.globalAlpha = 1;
     };
     return {
@@ -1185,10 +1210,8 @@ export function initHero() {
           ctx.roundRect?.(x, y, w, w, P * 0.2);
           ctx.fillStyle = light ? `rgba(255,255,255,0.75)` : `rgba(8,12,20,0.75)`;
           ctx.fill();
-          if (e > 0) { ctx.shadowColor = `rgb(${c})`; ctx.shadowBlur = 44 * e; }
           ctx.fillStyle = `rgba(${c},${0.14 + 0.8 * e})`;
           ctx.fill();
-          ctx.shadowBlur = 0;
           ctx.strokeStyle = `rgba(${c},${0.55 + 0.45 * e})`;
           ctx.lineWidth = 2;
           ctx.stroke();
@@ -1335,14 +1358,10 @@ export function initHero() {
 
   function drawCell(x, y, alpha, glow = false) {
     const gap = cell > 18 ? 2 : 1.5;
-    ctx.fillStyle = `rgb(${accent.join(",")})`;
+    if (!game && quiet[idx(x, y)]) alpha *= quietAlpha;
+    ctx.fillStyle = `rgb(${(glow ? ink : accent).join(",")})`;
     ctx.globalAlpha = Math.min(1, alpha);
-    if (glow) {
-      ctx.shadowColor = `rgb(${accent.join(",")})`;
-      ctx.shadowBlur = 16;
-    }
     ctx.fillRect(x * cell + gap, y * cell + gap, cell - gap * 2, cell - gap * 2);
-    if (glow) ctx.shadowBlur = 0;
     ctx.globalAlpha = 1;
   }
 
@@ -1351,7 +1370,7 @@ export function initHero() {
     const size = cell - gap * 2;
     ctx.fillStyle = `rgb(${accent.join(",")})`;
     for (let i = 0; i < n; i++) {
-      const a = alphaAt(i);
+      const a = alphaAt(i) * (quiet[i] && !game ? quietAlpha : 1);
       if (a < 0.012) continue;
       ctx.globalAlpha = Math.min(1, a);
       ctx.fillRect((i % cols) * cell + gap, ((i / cols) | 0) * cell + gap, size, size);
@@ -1361,12 +1380,6 @@ export function initHero() {
 
   function render() {
     ctx.clearRect(0, 0, W, H);
-    if (gridLayer) {
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(gridLayer, 0, 0);
-      ctx.restore();
-    }
     ctx.fillStyle = `rgb(${accent.join(",")})`;
     (game || mode)?.draw();
   }
@@ -1377,6 +1390,7 @@ export function initHero() {
     if (id === "maze" || id === "prim") { maze = createMaze(id === "maze" ? "dfs" : "prim"); mode = maze; }
     else if (id === "astar") mode = createAStar(readyMaze("dfs"));
     else if (id === "bfs") mode = createBFS(readyMaze("prim"));
+    else if (id === "flock") mode = createFlock();
     else if (id === "life") mode = createLife();
     else if (id === "langton") mode = createLangton();
     else if (id === "sort") mode = createSort(option);
@@ -1544,6 +1558,13 @@ export function initHero() {
   $("#life-clear")?.addEventListener("click", () => { if (game?.id === "editor") { game.clear(); syncLifeHud(); } });
   lifeSpeed?.addEventListener("input", () => { syncSpeed(); if (game?.id === "editor") game.setSpeed(Number(lifeSpeed.value)); });
   $("#life-exit")?.addEventListener("click", stopGame);
+
+  hero.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const rect = canvas.getBoundingClientRect();
+    mouse = { x: (event.clientX - rect.left) / cell, y: (event.clientY - rect.top) / cell };
+  });
+  hero.addEventListener("pointerleave", () => { mouse = null; });
 
   const cellAt = (event) => {
     const rect = canvas.getBoundingClientRect();

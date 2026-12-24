@@ -1,13 +1,14 @@
 import { profile } from "../data/profile.js";
 import { categories, projects, statusLabels } from "../data/projects.js";
 import { initActivity } from "./activity.js";
-import { initAmbient } from "./ambient.js";
 import { initAutomation } from "./automation.js";
+import { initCv } from "./cv.js";
 import { initEggs } from "./eggs.js";
 import { ALGORITHMS, initHero, SORT_NAMES } from "./hero.js";
 import { initPalette } from "./palette.js";
 import { initProfile } from "./profile.js";
 import { initProjects } from "./projects.js";
+import { initRaster } from "./raster.js";
 import { initScrollFx } from "./scroll-fx.js";
 import { initTerminal } from "./terminal.js";
 import { getTheme, initTheme, randomAccent, setAccent, setMotion, setTheme, SWATCHES, toggleTheme } from "./theme.js";
@@ -38,9 +39,10 @@ projectsApi = safe("projects", () => initProjects({ projects, categories, status
 const openProject = (id) => projectsApi?.open(id) ?? false;
 safe("toolbar", () => initToolbar({ projects, categories, statusLabels, openProject }));
 const hero = safe("hero", initHero);
-safe("ambient", () => initAmbient({ tickerWords: profile.ticker || [] }));
 safe("automation", () => initAutomation({ profile }));
 safe("scroll", initScrollFx);
+safe("raster", initRaster);
+safe("cv", () => initCv({ profile, projects }));
 initActivity({ profile, projects }).catch((error) => console.error("[activity]", error));
 
 const actions = {
@@ -77,6 +79,7 @@ safe("palette", () => initPalette(() => [
     keywords: `${p.id} ${p.category} ${(p.tags || []).join(" ")}`, run: () => openProject(p.id),
   })),
   { group: "Aktionen", title: getTheme() === "dark" ? "Helles Design" : "Dunkles Design", icon: getTheme() === "dark" ? "sun" : "moon", hint: "T", keywords: "theme hell dunkel light dark", run: () => toggleTheme() },
+  { group: "Aktionen", title: "Lebenslauf als PDF", icon: "file", keywords: "cv drucken bewerbung", run: () => print() },
   { group: "Aktionen", title: "Snake spielen", icon: "gamepad", keywords: "game spiel easter egg", run: () => hero?.startSnake() },
   { group: "Aktionen", title: "Blockstapel spielen", icon: "blocks", keywords: "game spiel blöcke bloecke stapel zeilen", run: () => hero?.startBlocks() },
   { group: "Aktionen", title: "Signalfolge spielen", icon: "signal", keywords: "game spiel merken memory folge", run: () => hero?.startSignal() },

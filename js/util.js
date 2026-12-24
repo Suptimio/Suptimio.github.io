@@ -73,7 +73,6 @@ export function reducedMotion() {
   return systemReduced.matches;
 }
 
-export const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
 export function safeUrl(href) {
   if (!href) return null;
@@ -119,15 +118,6 @@ export function relativeTime(date) {
 }
 export const formatDate = (date, opts = { day: "numeric", month: "short", year: "numeric" }) =>
   new Intl.DateTimeFormat("de-DE", opts).format(new Date(date));
-
-export function hashString(str) {
-  let hash = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    hash ^= str.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return hash >>> 0;
-}
 
 export async function copyText(value) {
   try {

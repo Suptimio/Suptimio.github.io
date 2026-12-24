@@ -1,9 +1,9 @@
 import { $, clamp, emit, h, icon, on, relativeTime, reducedMotion, svg, text } from "./util.js";
 
-const CRON_UTC = { hour: 4, minute: 17 };
+const CRON_UTC = { every: 3, minute: 17 };
 
 const STEPS = [
-  { icon: "clock", title: "Auslöser", detail: "täglich 04:17 UTC und bei jedem Push", sim: 0.3, log: () => ['on: schedule "17 4 * * *" → Workflow startet'] },
+  { icon: "clock", title: "Auslöser", detail: "alle 3 Stunden und bei jedem Push", sim: 0.3, log: () => ['on: schedule "17 */3 * * *" → Workflow startet'] },
   { icon: "branch", title: "Checkout", detail: "actions/checkout, auf Commit-SHA gepinnt", sim: 1.4, log: () => ["git checkout main  (persist-credentials: false)"] },
   { icon: "globe", title: "GitHub-API abfragen", detail: "node tools/fetch-github.mjs", sim: 2.8, log: (ctx) => [`GET /users/${ctx.login} · /repos · /commits · /events`, ctx.total != null ? `→ ${ctx.total} Commits an ${ctx.active} Tagen im letzten Jahr` : "→ Daten empfangen"] },
   { icon: "shield", title: "Prüfen & speichern", detail: "nur öffentliche Daten → data/github.json", sim: 0.4, log: () => ["Felder validiert, nur https://github.com/-Links → data/github.json"] },
@@ -13,8 +13,8 @@ const STEPS = [
 ];
 
 function nextRun(now = new Date()) {
-  const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), CRON_UTC.hour, CRON_UTC.minute));
-  if (next <= now) next.setUTCDate(next.getUTCDate() + 1);
+  const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), now.getUTCHours() - (now.getUTCHours() % CRON_UTC.every), CRON_UTC.minute));
+  if (next <= now) next.setUTCHours(next.getUTCHours() + CRON_UTC.every);
   return next;
 }
 const until = (date) => {

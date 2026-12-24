@@ -320,7 +320,7 @@ export async function initActivity({ profile, projects }) {
   } else {
     const langs = ["TypeScript", "JavaScript", "Java", "HTML & CSS", "SQL"];
     const counts = langs
-      .map((name) => ({ name, value: projects.filter((p) => p.status !== "placeholder" && p.tags?.includes(name)).length }))
+      .map((name) => ({ name, value: projects.filter((p) => p.tags?.includes(name)).length }))
       .filter((l) => l.value > 0)
       .sort((a, b) => b.value - a.value);
     if (counts.length) children.push(languagePanel(counts, "nach Projekten"));
@@ -365,6 +365,6 @@ export async function initActivity({ profile, projects }) {
 
   root.replaceChildren(...children);
   root.setAttribute("aria-busy", "false");
-  emit("pf:github", { ...stats, generatedAt: data?.generatedAt ?? null });
+  emit("pf:github", { ...stats, days: data?.days, generatedAt: data?.generatedAt ?? null });
   return stats;
 }

@@ -6,11 +6,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#05070b">
-  <title>Lukas Alischer · Softwareentwickler</title>
-  <meta name="description" content="Lukas Alischer - Software Engineering Student an der HHN und begeistert für Automatisierung und Digitalisierung. Projekte zum Ausprobieren im Browser.">
+  <meta name="theme-color" content="#0a0d13">
+  <title>Lukas Alischer, Software Engineering</title>
+  <meta name="description" content="Lukas Alischer studiert Software Engineering in Heilbronn und sucht eine Stelle als Werkstudent und ein Thema für die Bachelorarbeit. Alle Projekte laufen direkt im Browser.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
   <script src="js/boot.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>
@@ -85,14 +87,12 @@
   <main id="main">
     <section class="hero" id="top" aria-label="Intro">
       <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero__glow" data-parallax="0.35" aria-hidden="true"></div>
-      <div class="hero__content container" data-parallax="0.18" data-fade>
+      <div class="hero__content container">
         <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-bind="status">Status</span></p>
         <h1 class="hero__title">
-          <span class="hero__hello">Hi, ich bin</span>
-          <span class="hero__name" data-bind="name" data-scramble>Lukas Alischer</span>
+                    <span class="hero__name" data-bind="name">Lukas Alischer</span>
         </h1>
-        <p class="hero__role"><span data-bind="role">Softwareentwickler</span> für <span class="typer" id="typer">Automatisierung für Everyday Tasks</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero__role"><span data-bind="role">Ich baue</span> <span class="typer" id="typer">Web-Apps</span><span class="caret" aria-hidden="true"></span></p>
         <p class="hero__lead" data-bind="lead"></p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="#projekte">
@@ -103,7 +103,7 @@
         </div>
       </div>
 
-      <div class="algo-dock" id="algo-dock" role="group" aria-label="Hintergrund-Animation" data-fade="0.5">
+      <div class="algo-dock" id="algo-dock" role="group" aria-label="Hintergrund-Animation">
         <span class="algo-dock__live" aria-hidden="true"></span>
         <button class="algo-dock__text" type="button" id="algo-menu-toggle" aria-expanded="false" aria-controls="algo-menu" title="Algorithmus auswählen">
           <span class="algo-dock__label"><span id="algo-label">Algorithmus</span><svg class="icon icon--sm algo-dock__chevron" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></span>
@@ -183,14 +183,14 @@
         </div>
       </div>
 
-      <a class="scroll-cue" href="#ich" aria-label="Weiter nach unten" data-fade="0.3"><span></span></a>
+      <a class="scroll-cue" href="#ich" aria-label="Weiter nach unten"><span></span></a>
     </section>
 
     <section class="section" id="ich" aria-labelledby="ich-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker"><span>01</span> Ich</p>
-          <h2 id="ich-title" data-scramble>Wer hier baut</h2>
+          <h2 id="ich-title">Wer hier baut</h2>
+          <p class="program" data-program><b>Schwarm</b> <span></span></p>
         </header>
 
         <div class="about">
@@ -201,7 +201,7 @@
           </div>
 
           <div class="reveal">
-          <div class="terminal" id="terminal" data-tilt>
+          <div class="terminal" id="terminal">
             <div class="terminal__bar">
               <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="terminal__title mono">~/portfolio — zsh</span>
@@ -214,8 +214,6 @@
           </div>
           </div>
         </div>
-
-        <div class="stats reveal" id="stats"></div>
 
         <div class="two-col">
           <div>
@@ -231,14 +229,12 @@
       </div>
     </section>
 
-    <div class="ticker" id="ticker" aria-hidden="true"></div>
-
     <section class="section section--alt" id="projekte" aria-labelledby="projekte-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker"><span>02</span> Projekte</p>
-          <h2 id="projekte-title" data-scramble>Dinge, die ich gebaut habe</h2>
+          <h2 id="projekte-title">Dinge, die ich gebaut habe</h2>
           <p class="lead">Klick auf ein Projekt: Es wird hier gestartet und läuft direkt auf der Seite, ohne Umweg über GitHub.</p>
+          <p class="program" data-program><b>Breitensuche</b> <span></span></p>
         </header>
         <div class="filters reveal" id="filters" role="toolbar" aria-label="Projekte filtern"></div>
         <p class="filter-note" id="filter-note" hidden></p>
@@ -249,9 +245,9 @@
     <section class="section" id="aktivitaet" aria-labelledby="aktivitaet-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker"><span>03</span> Aktivität</p>
-          <h2 id="aktivitaet-title" data-scramble>Was gerade passiert</h2>
+          <h2 id="aktivitaet-title">Woran ich zuletzt saß</h2>
           <p class="lead">Öffentliche Aktivität von GitHub, alle 3 Stunden als Snapshot aktualisiert.</p>
+          <p class="program" data-program><b>Game of Life</b> <span></span></p>
         </header>
         <div class="activity" id="activity" aria-busy="true">
           <div class="activity__loading muted">Lade Aktivität …</div>
@@ -262,9 +258,9 @@
     <section class="section" id="automation" aria-labelledby="automation-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker"><span>04</span> Automation</p>
-          <h2 id="automation-title" data-scramble>Was sich wiederholt, wird automatisiert</h2>
+          <h2 id="automation-title">Was sich wiederholt, wird automatisiert</h2>
           <p class="lead">Automatisierung und Digitalisierung machen mir am meisten Spaß: Abläufe, die vorher Handarbeit waren, laufen danach von selbst. Diese Seite ist selbst ein Beispiel dafür.</p>
+          <p class="program" data-program><b>Zug</b> <span></span></p>
         </header>
 
         <div class="auto">
@@ -327,8 +323,8 @@
     <section class="section section--alt" id="ueber" aria-labelledby="ueber-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker"><span>05</span> Über</p>
-          <h2 id="ueber-title" data-scramble>Über diese Seite</h2>
+          <h2 id="ueber-title">Über diese Seite</h2>
+          <p class="program" data-program><b>Labyrinth</b> <span></span></p>
         </header>
 
         <div class="features">
@@ -360,7 +356,7 @@
             <div class="eggs" id="eggs">
               <details>
                 <summary>Was läuft da im Hintergrund?</summary>
-                <p>Acht Algorithmen wechseln sich im Intro ab: zwei Labyrinth-Generatoren (DFS und Prim), A*- und Breitensuche, 14 Sortierverfahren (von Quick- bis Pancakesort), Langtons Ameise, elementare zelluläre Automaten und Conway's Game of Life. Ein Klick auf den Namen unten links öffnet die Auswahl.</p>
+                <p>Neun Programme wechseln sich im Intro ab: ein Schwarm, zwei Labyrinth-Generatoren (DFS und Prim), A*- und Breitensuche, 14 Sortierverfahren (von Quick- bis Pancakesort), Langtons Ameise, elementare zelluläre Automaten und Conway's Game of Life. Ein Klick auf den Namen unten links öffnet die Auswahl. Weiter unten hat jeder Abschnitt sein eigenes Programm auf demselben Raster. Texte und Karten sind darin Wände, deshalb läuft alles außen herum.</p>
               </details>
               <details>
                 <summary>Gibt es ein Spiel?</summary>
@@ -379,18 +375,17 @@
 
     <section class="section contact" id="kontakt" aria-labelledby="kontakt-title">
       <div class="container contact__inner reveal">
-        <p class="kicker"><span>→</span> Kontakt</p>
-        <h2 id="kontakt-title" class="contact__title" data-scramble>Lass uns reden.</h2>
+        <h2 id="kontakt-title" class="contact__title">Schreib mir</h2>
         <p class="lead" data-bind="contactText"></p>
         <div class="contact__actions" id="contact-actions"></div>
+        <p class="program" data-program><b>Wellenfront</b> <span></span></p>
       </div>
     </section>
 
     <section class="section section--alt" id="quellen" aria-labelledby="quellen-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker"><span>06</span> Quellen</p>
-          <h2 id="quellen-title" data-scramble>Quellen &amp; Credits</h2>
+          <h2 id="quellen-title">Quellen &amp; Credits</h2>
           <p class="lead">Woher die Ideen und Bausteine stammen und unter welchen Lizenzen sie stehen.</p>
         </header>
         <div class="sources">
@@ -406,6 +401,7 @@
               <li><a href="https://mathworld.wolfram.com/ElementaryCellularAutomaton.html" target="_blank" rel="noopener noreferrer">Elementare zelluläre Automaten</a> <span>Wolfram MathWorld</span></li>
               <li><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener noreferrer">Conway's Game of Life</a> <span>Wikipedia</span></li>
               <li><a href="https://conwaylife.com/wiki/Main_Page" target="_blank" rel="noopener noreferrer">Muster: Gleiterkanone, Pulsar, Eichel …</a> <span>LifeWiki</span></li>
+              <li><a href="https://www.red3d.com/cwr/boids/" target="_blank" rel="noopener noreferrer">Schwarm: Boids</a> <span>Craig Reynolds, 1987</span></li>
               <li><a href="https://en.wikipedia.org/wiki/Snake_(video_game_genre)" target="_blank" rel="noopener noreferrer">Snake (Genre)</a> <span>Wikipedia</span></li>
             </ul>
           </div>
@@ -423,7 +419,8 @@
             <h3>Diese Seite</h3>
             <ul>
               <li><span class="source-plain">Code, Icons, Animationen</span> <span>eigene Arbeit, keine Fremdbibliotheken</span></li>
-              <li><span class="source-plain">Schriften</span> <span>Systemschriften des Geräts, nichts wird nachgeladen</span></li>
+              <li><a href="assets/fonts/mona-sans-OFL.txt" target="_blank" rel="noopener">Schrift Mona Sans</a> <span>GitHub, SIL OFL 1.1, liegt auf dieser Seite</span></li>
+              <li><a href="assets/fonts/geist-mono-OFL.txt" target="_blank" rel="noopener">Schrift Geist Mono</a> <span>Vercel, SIL OFL 1.1, liegt auf dieser Seite</span></li>
               <li><a href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer">GitHub REST API</a> <span>Datenquelle für „Aktivität“</span></li>
               <li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a> <span>Referenz für Web-APIs</span></li>
               <li><a href="https://xkcd.com/1205/" target="_blank" rel="noopener noreferrer">xkcd 1205 „Is It Worth the Time?“</a> <span>Idee für „Lohnt sich das?“, Randall Munroe; Rechnung und Darstellung eigene Umsetzung</span></li>
@@ -504,6 +501,8 @@
       <p class="palette__foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> wählen</span><span><kbd>↵</kbd> ausführen</span></p>
     </div>
   </dialog>
+
+  <article class="cv" id="cv" aria-hidden="true"></article>
 
   <noscript>
     <div class="noscript">Die interaktiven Teile dieser Seite (Projekte, Demos, Aktivität) benötigen JavaScript.</div>

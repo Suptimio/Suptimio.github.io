@@ -1,0 +1,17 @@
+/* Gedruckt wird nur der Lebenslauf, auf einer Seite A4. */
+@page { size: A4; margin: 15mm 16mm; }
+html, body { background: #fff !important; color-scheme: light !important; }
+body { font-size: 10pt; line-height: 1.4; color: #000; min-height: 0; }
+body > :not(.cv) { display: none !important; }
+.cv { display: block; }
+.cv h1 { font-size: 26pt; font-weight: 600; margin-bottom: 3mm; }
+.cv h2 { margin: 7mm 0 2mm; font-size: 14pt; font-weight: 600; letter-spacing: 0; }
+.cv p { font-size: 10.5pt; }
+.cv__contact { display: flex; flex-wrap: wrap; gap: 1mm 8mm; margin-top: 3mm; }
+.cv a { color: #000; text-decoration: none; }
+.cv dl { margin: 0; }
+.cv dl div { display: grid; grid-template-columns: 46mm 1fr; padding: 1mm 0; break-inside: avoid; }
+.cv dt { color: #444; }
+.cv dd { margin: 0; }
+.cv b { display: block; font-weight: 600; }
+.cv span { display: block; font-size: 9pt; color: #222; }

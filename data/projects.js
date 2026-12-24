@@ -9,12 +9,12 @@ export const statusLabels = {
   live: "Live-Demo",
   wip: "In Arbeit",
   soon: "Bald",
-  placeholder: "Platzhalter",
 };
 
 export const projects = [
   {
     id: "viewlive",
+    cv: "Markdown-Editor für VS Code, allein entwickelt",
     title: "ViewLive",
     category: "vscode",
     status: "live",
@@ -53,45 +53,8 @@ export const projects = [
     note: "Lizenz: Zlib. Drittanbieter-Lizenzen (KaTeX, Prism, Tree-sitter …) liegen der Demo bei, siehe „Quellen“.",
   },
   {
-    id: "kite",
-    title: "KITE · Visual Novels",
-    category: "web",
-    status: "live",
-    year: 2026,
-    featured: true,
-    summary:
-      "Web-App mit interaktiven Visual Novels für Gründerinnen: Man erlebt typische Gesprächssituationen, wählt Antworten und bekommt am Ende eine Auswertung. Entstanden im Team im Software-Engineering-Labor.",
-    description: [
-      "KITE ist ein Forschungsprojekt der Hochschule Heilbronn. Gründerinnen können damit diskriminierende Gesprächsmuster erkennen und üben, darauf zu reagieren, etwa im Gespräch mit der Bank, der Presse oder den Eltern. Die Inhalte stammen aus der ursprünglichen Unity-App.",
-      "Im Software-Engineering-Labor haben wir die App als internationales, englischsprachiges Scrum-Team komplett als Web-App neu gebaut: Web Components ohne Framework, ein eigener Router und Services für Fortschritt, Lesezeichen, Einstellungen, Sound und Sprachausgabe. Gearbeitet haben wir mit Sprints, Backlog und User Stories, die Tests laufen in der GitLab-CI.",
-    ],
-    highlights: [
-      "Web Components (Custom Elements) und eigener Hash-Router, kein Framework",
-      "Novel-Engine, die Szenen, Figuren und Entscheidungen aus JSON abspielt",
-      "Mobile-first: Die App skaliert sich als Smartphone-Ansicht in jedes Fenster",
-      "Sound, Sprachausgabe, Lesezeichen, Archiv und Auswertung am Ende jeder Novel",
-      "Eigener Test-Runner mit JUnit-Report in der GitLab-CI",
-    ],
-    role: "Internationales, englischsprachiges Scrum-Team im Software-Engineering-Labor (SS 2026). Wir haben gemeinsam an allen Teilen gearbeitet, full-stack: Konzept, Screens, Novel-Engine, Services, Tests und CI, unterstützt von KI-Agents.",
-    tags: ["JavaScript", "Web Components", "HTML & CSS", "Tailwind CSS", "Scrum", "GitLab CI", "Testing", "KI-Tools & AI-Agents"],
-    links: [
-      { label: "Offizielle KITE-App", href: "https://kite-app.de" },
-      { label: "Über das KITE-Projekt (HHN)", href: "https://www.hs-heilbronn.de/de/kite-II" },
-    ],
-    demo: {
-      src: "demos/kite/index.html",
-      sandbox: "allow-scripts allow-popups allow-popups-to-escape-sandbox",
-    },
-    preview: "assets/previews/kite.webp",
-    build: [
-      "node test/test-runner.js         # GitLab CI: test",
-      "cp -r . public                     # GitLab CI: pages",
-      "node tools/sync-demos.mjs kite     # nur App + Assets, mit Speicher-Weiche",
-    ],
-    note: "KITE ist ein Projekt der Hochschule Heilbronn, nicht meine eigene App. Die Demo zeigt den Stand, den wir im Labor gebaut haben. Die offizielle KITE-App (Link oben) habe ich zuletzt am 01.12.2026 geprüft; sie wird von der Hochschule weiterentwickelt und kann sich seitdem verändert haben. Inhalte © Hochschule Heilbronn / Lab for Social Informatics, gefördert vom BMBFSFJ, Lizenz CC BY-SA 4.0 (Details unter „Quellen“). In der Demo bleibt dein Fortschritt erhalten, solange das Fenster offen ist.",
-  },
-  {
     id: "blackout",
+    cv: "MINT-Rätselspiel im Browser, zu zweit mit Kevin Ganske (Wintersemester 2026/27)",
     title: "BLACKOUT",
     category: "games",
     status: "live",
@@ -146,19 +109,60 @@ export const projects = [
     note: "In der Demo bleibt der Spielstand erhalten, solange das Fenster offen ist. Im eigenen Tab (Pfeil oben rechts) speichert das Spiel dauerhaft in deinem Browser.",
   },
   {
+    id: "kite",
+    cv: "Web-App mit Visual Novels, im internationalen Scrum-Team (Sommersemester 2026)",
+    title: "KITE · Visual Novels",
+    category: "web",
+    status: "live",
+    year: 2026,
+    featured: true,
+    summary:
+      "Web-App mit interaktiven Visual Novels für Gründerinnen: Man erlebt typische Gesprächssituationen, wählt Antworten und bekommt am Ende eine Auswertung. Entstanden im Team im Software-Engineering-Labor.",
+    description: [
+      "KITE ist ein Forschungsprojekt der Hochschule Heilbronn. Gründerinnen können damit diskriminierende Gesprächsmuster erkennen und üben, darauf zu reagieren, etwa im Gespräch mit der Bank, der Presse oder den Eltern. Die Inhalte stammen aus der ursprünglichen Unity-App.",
+      "Im Software-Engineering-Labor haben wir die App als internationales, englischsprachiges Scrum-Team komplett als Web-App neu gebaut: Web Components ohne Framework, ein eigener Router und Services für Fortschritt, Lesezeichen, Einstellungen, Sound und Sprachausgabe. Gearbeitet haben wir mit Sprints, Backlog und User Stories, die Tests laufen in der GitLab-CI.",
+    ],
+    highlights: [
+      "Web Components (Custom Elements) und eigener Hash-Router, kein Framework",
+      "Novel-Engine, die Szenen, Figuren und Entscheidungen aus JSON abspielt",
+      "Mobile-first: Die App skaliert sich als Smartphone-Ansicht in jedes Fenster",
+      "Sound, Sprachausgabe, Lesezeichen, Archiv und Auswertung am Ende jeder Novel",
+      "Eigener Test-Runner mit JUnit-Report in der GitLab-CI",
+    ],
+    role: "Internationales, englischsprachiges Scrum-Team im Software-Engineering-Labor (SS 2026). Wir haben gemeinsam an allen Teilen gearbeitet, full-stack: Konzept, Screens, Novel-Engine, Services, Tests und CI, unterstützt von KI-Agents.",
+    tags: ["JavaScript", "Web Components", "HTML & CSS", "Tailwind CSS", "Scrum", "GitLab CI", "Testing", "KI-Tools & AI-Agents"],
+    links: [
+      { label: "Offizielle KITE-App", href: "https://kite-app.de" },
+      { label: "Über das KITE-Projekt (HHN)", href: "https://www.hs-heilbronn.de/de/kite-II" },
+    ],
+    demo: {
+      src: "demos/kite/index.html",
+      sandbox: "allow-scripts allow-popups allow-popups-to-escape-sandbox",
+    },
+    preview: "assets/previews/kite.webp",
+    build: [
+      "node test/test-runner.js         # GitLab CI: test",
+      "cp -r . public                     # GitLab CI: pages",
+      "node tools/sync-demos.mjs kite     # nur App + Assets, mit Speicher-Weiche",
+    ],
+    note: "KITE ist ein Projekt der Hochschule Heilbronn, nicht meine eigene App. Die Demo zeigt den Stand, den wir im Labor gebaut haben. Die offizielle KITE-App (Link oben) habe ich zuletzt am 01.12.2026 geprüft; sie wird von der Hochschule weiterentwickelt und kann sich seitdem verändert haben. Inhalte © Hochschule Heilbronn / Lab for Social Informatics, gefördert vom BMBFSFJ, Lizenz CC BY-SA 4.0 (Details unter „Quellen“). In der Demo bleibt dein Fortschritt erhalten, solange das Fenster offen ist.",
+  },
+  {
     id: "portfolio",
+    cv: "Portfolio mit eigenen Live-Demos, veröffentlicht sich selbst",
     title: "Diese Website",
     category: "web",
     status: "live",
     year: 2026,
     summary:
-      "Mein Portfolio als eigenes Projekt: Vanilla JavaScript ohne Framework, Algorithmen und Spiele auf einem Canvas-Raster, Live-Demos in der Sandbox und eine automatische Deploy-Pipeline.",
+      "Mein Portfolio als eigenes Projekt: Ein Raster läuft unter der ganzen Seite, Texte und Karten sind darin Wände. Dazu Live-Demos in der Sandbox, vier Spiele und eine Pipeline, die alles selbst veröffentlicht.",
     description: [
-      "Die Seite ist bewusst ohne Framework und ohne Build-Schritt gebaut: HTML, CSS und JavaScript-Module, keine Abhängigkeiten. Im Intro laufen Algorithmen auf einem Raster, darauf lassen sich auch vier kleine Spiele spielen.",
+      "Die Seite ist bewusst ohne Framework und ohne Build-Schritt gebaut: HTML, CSS und JavaScript-Module, keine Abhängigkeiten. Im Intro laufen Algorithmen auf einem Raster, darauf lassen sich auch vier kleine Spiele spielen. Weiter unten hat jeder Abschnitt sein eigenes Programm: Schwarm, Pakete, Game of Life, Zug, Labyrinth und Welle finden ihren Weg um die Karten mit derselben Breitensuche.",
       "Die Projekte laufen als echte Anwendungen in abgeschotteten iframes. Eine GitHub Action holt alle 3 Stunden die öffentliche GitHub-Aktivität und veröffentlicht die Seite automatisch auf GitHub Pages.",
     ],
     highlights: [
-      "Acht Algorithmen im Intro: Labyrinthe, A*, Breitensuche, 14 Sortierverfahren, zelluläre Automaten",
+      "Neun Programme im Intro: Schwarm, Labyrinthe, A*, Breitensuche, 14 Sortierverfahren, zelluläre Automaten",
+      "Eine Breitensuche steuert alles, was sich im Hintergrund um die Karten bewegt",
       "Vier Spiele auf dem Hintergrund-Raster, Töne per Web Audio API",
       "Demos in Sandbox-iframes, strikte Content-Security-Policy, kein innerHTML",
       "GitHub Action: Snapshot der Aktivität alle 3 Stunden und automatisches Deployment",
@@ -175,27 +179,5 @@ export const projects = [
       "# deploy → GitHub Pages",
     ],
     note: "Die Demo ist diese Seite selbst, in einer Sandbox. Ja, man kann sie darin noch einmal öffnen.",
-  },
-  {
-    id: "placeholder-web",
-    title: "Projekt-Platzhalter",
-    category: "web",
-    status: "placeholder",
-    summary: "Hier kommt bald ein weiteres Projekt hin.",
-    description: ["Dieser Eintrag ist ein Platzhalter. Kopiere ihn in data/projects.js und passe die Felder an."],
-    tags: [],
-    links: [],
-    demo: null,
-  },
-  {
-    id: "placeholder-game",
-    title: "Projekt-Platzhalter",
-    category: "games",
-    status: "placeholder",
-    summary: "Hier kommt bald ein weiteres Projekt hin.",
-    description: ["Dieser Eintrag ist ein Platzhalter."],
-    tags: [],
-    links: [],
-    demo: null,
   },
 ];

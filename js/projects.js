@@ -1,23 +1,8 @@
-import { $, emit, h, hashString, icon, link, reducedMotion, svg, text } from "./util.js";
-import { tilt } from "./scroll-fx.js";
+import { $, emit, h, icon, link, reducedMotion, text } from "./util.js";
 
 const DEFAULT_SANDBOX = "allow-scripts";
 const PLACEHOLDER_DEMO = "demos/placeholder/index.html";
 const LOAD_TIMEOUT = 15000;
-
-function glyph(id) {
-  const hash = hashString(id);
-  const rects = [];
-  for (let y = 0; y < 5; y++) {
-    for (let x = 0; x < 3; x++) {
-      if ((hash >> (y * 3 + x)) & 1) {
-        rects.push(svg("rect", { x: x * 8, y: y * 8, width: 7, height: 7, rx: 1.6 }));
-        if (x < 2) rects.push(svg("rect", { x: (4 - x) * 8, y: y * 8, width: 7, height: 7, rx: 1.6 }));
-      }
-    }
-  }
-  return svg("svg", { class: "card__glyph", viewBox: "0 0 39 39", fill: "currentColor", "aria-hidden": "true" }, ...rects);
-}
 
 function preview(p) {
   const url = p.preview && demoUrl(p.preview);
@@ -60,9 +45,8 @@ export function initProjects({ projects, categories, statusLabels }) {
 
   const cards = projects.map((p) => {
     const cat = catById[p.category] || { label: p.category, icon: "layers" };
-    const placeholder = p.status === "placeholder";
     const card = h("a", {
-      class: `card${p.featured ? " card--wide" : ""}${placeholder ? " card--placeholder" : ""}${p.preview ? " has-preview" : ""}`,
+      class: `card${p.featured ? " card--wide" : ""}${p.preview ? " has-preview" : ""}`,
       href: `#/projekt/${p.id}`,
       dataset: { id: p.id, category: p.category },
       "aria-label": `${p.title}: ${statusLabels[p.status] || ""}. Details und Demo öffnen`,
@@ -78,18 +62,16 @@ export function initProjects({ projects, categories, statusLabels }) {
         h("div", { class: "card__top" },
           h("span", { class: "badge" }, icon(cat.icon, "icon icon--sm"), cat.label),
           h("span", { class: "badge badge--status", dataset: { status: p.status } }, statusLabels[p.status] || p.status),
-          p.preview ? null : glyph(p.id),
         ),
         h("h3", { class: "card__title" }, p.title),
         text(p.summary, "p", "card__summary"),
         p.tags?.length ? h("div", { class: "card__tags" }, p.tags.slice(0, 4).map((t) => h("span", { class: "tag" }, t))) : null,
         h("div", { class: "card__foot" },
           h("span", {}, p.year ? String(p.year) : ""),
-          h("span", { class: "card__cta" }, placeholder ? "Ansehen" : p.demo ? "Bauen & starten" : "Details", icon("arrow-right", "icon icon--sm")),
+          h("span", { class: "card__cta" }, p.demo ? "Bauen & starten" : "Details", icon("arrow-right", "icon icon--sm")),
         ),
       ),
     );
-    tilt(card, { max: 3 });
     return card;
   });
   grid.replaceChildren(...cards);

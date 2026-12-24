@@ -2,23 +2,9 @@ export const profile = {
   name: "Lukas Alischer",
   initials: "LA",
   handle: "suptimio.github.io",
-  role: "Softwareentwickler",
-  roleWords: [
-    "Automatisierung für Everyday Tasks",
-    "Projekte mit Liebe zum Detail",
-    "Web-Apps",
-    "Software, die lange hält",
-    "Web-Games",
-    "Long-term Maintainability",
-    "VS-Code-Extensions",
-    "Code, der auch morgen noch läuft",
-    "Java-Plugins",
-    "Lösungen, die mitwachsen",
-    "Java & JavaFX",
-    "Digitalisierung, die was bringt",
-    "Clean Code",
-  ],
-  status: "Im Praxissemester · offen für Werkstudentenstellen",
+  role: "Ich baue",
+  roleWords: ["Web-Apps", "VS-Code-Extensions", "Rätselspiele", "Abläufe, die von selbst laufen", "Code, den man später noch versteht"],
+  status: "Suche: Werkstudent und Bachelorarbeit",
   lead:
     "Ich studiere Software Engineering an der Hochschule Heilbronn und baue am liebsten Dinge, die man direkt ausprobieren kann: vom Markdown-Editor in VS Code bis zum Rätselspiel im Browser.",
 
@@ -41,8 +27,6 @@ export const profile = {
     { when: "05/2025 – 06/2025", what: "Nachhilfe in Scratch und Java", where: "Förderung durch Bildung – Sputnik e. V., für Kinder und Jugendliche" },
     { when: "03/2025 – 08/2025", what: "Mentoring und Betreuung von Studierenden", where: "Hochschule Heilbronn · TechCampus" },
     { when: "09/2024 – heute", what: "Studium Software Engineering (B.Sc.)", where: "Hochschule Heilbronn · TechCampus" },
-    { when: "04/2024 – 08/2024", what: "Patiententransport", where: "SLK-Kliniken Heilbronn" },
-    { when: "10/2023 – 04/2024", what: "Studium Physik (B.Sc.)", where: "Karlsruher Institut für Technologie (KIT)" },
     { when: "2015 – 2023", what: "Abitur", where: "Justinus-Kerner-Gymnasium, Heilbronn" },
   ],
 
@@ -58,7 +42,7 @@ export const profile = {
       {
         icon: "branch",
         title: "Diese Seite",
-        text: "Eine GitHub Action holt jeden Tag die öffentliche Aktivität, prüft die Daten und veröffentlicht die Seite neu. Skripte machen die Demos sandbox-fest und fotografieren die Vorschaubilder per Headless-Browser.",
+        text: "Eine GitHub Action holt alle drei Stunden die öffentliche Aktivität, prüft die Daten und veröffentlicht die Seite neu. Skripte machen die Demos sandbox-fest und fotografieren die Vorschaubilder per Headless-Browser.",
         tag: "GitHub Actions",
       },
       {
@@ -82,20 +66,17 @@ export const profile = {
     ],
   },
 
-  ticker: ["Automatisierung", "Digitalisierung", "Web-Apps", "Java & JavaFX", "CI/CD", "Scrum", "VS-Code-Extensions", "Clean Code", "Algorithmen", "Web Components", "TypeScript", "Web-Games", "Testing", "Open Source"],
-
   now: [
     { icon: "pen", title: "ViewLive", text: "WYSIWYG-Editor für erweitertes Markdown in VS Code: Tabellen, KaTeX-Mathe und Code direkt im Dokument bearbeiten, mit PDF-Export." },
     { icon: "briefcase", title: "Praxissemester", text: "Softwareentwicklung bei Mayer & Ott, daneben HiWi an der Hochschule Heilbronn." },
     { icon: "gamepad", title: "BLACKOUT", text: "Fertig und hier im Portfolio spielbar, als komplettes Spiel oder als einzelne Minigames." },
   ],
 
-  contactText: "Fragen zu einem Projekt, eine Idee oder eine spannende Stelle? Schreib mir gerne.",
+  contactText: "Du hast eine Stelle, ein Thema für eine Bachelorarbeit oder eine Frage zu einem Projekt? Ich freue mich über jede Mail.",
   contact: {
     email: "lukas.alischer04@gmail.com",
     github: "https://github.com/Suptimio",
     linkedin: "https://www.linkedin.com/in/Lukas-Alischer",
-    cv: null,
   },
 
   github: {

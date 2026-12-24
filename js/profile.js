@@ -1,10 +1,10 @@
-import { $, $$, copyText, h, icon, isPlaceholder, link, on, richText, text } from "./util.js";
-import { countUp, observeReveal, onVisible } from "./scroll-fx.js";
+import { $, $$, copyText, h, icon, isPlaceholder, link, richText, text } from "./util.js";
+import { observeReveal } from "./scroll-fx.js";
 
 export const realEmail = (email) => typeof email === "string" && /^[^\s@[\]]+@[^\s@[\]]+\.[a-z]{2,}$/i.test(email);
 
 function contactButtons(profile, { primary = false } = {}) {
-  const { email, github, linkedin, cv } = profile.contact || {};
+  const { email, github, linkedin } = profile.contact || {};
   const buttons = [];
   if (realEmail(email)) {
     const mail = link(`mailto:${email}`, icon("mail", "icon icon--sm"), "E-Mail schreiben");
@@ -21,11 +21,7 @@ function contactButtons(profile, { primary = false } = {}) {
       },
     }, icon("copy", "icon icon--sm"), "Kopieren"));
   }
-  if (cv) {
-    const a = link(cv, icon("file", "icon icon--sm"), "Lebenslauf (PDF)");
-    a.className = "btn btn--ghost";
-    buttons.push(a);
-  }
+  buttons.push(h("button", { class: "btn btn--ghost", type: "button", onclick: () => print() }, icon("file", "icon icon--sm"), "Lebenslauf als PDF"));
   if (github) {
     const a = link(github, icon("code", "icon icon--sm"), "GitHub");
     a.className = "btn btn--ghost";
@@ -67,14 +63,13 @@ export function initProfile(profile, { projects, onSkill }) {
     h("li", {}, text(t.when, "div", "timeline__when"), text(t.what, "div", "timeline__what"), text(t.where, "div", "timeline__where")),
   ));
 
-  const usable = projects.filter((p) => p.status !== "placeholder");
   const skillsHost = $("#skills");
   if (skillsHost) {
     skillsHost.replaceChildren(...(profile.skills || []).map((group) =>
       h("div", { class: "skill-group reveal" },
         h("h4", {}, group.group),
         h("ul", {}, group.items.map((skill) => {
-          const n = usable.filter((p) => p.tags?.includes(skill)).length;
+          const n = projects.filter((p) => p.tags?.includes(skill)).length;
           if (!n) return h("li", {}, h("span", { class: "skill skill--static", title: "Aus Studium und Praxis" }, skill));
           return h("li", {},
             h("button", {
@@ -88,27 +83,6 @@ export function initProfile(profile, { projects, onSkill }) {
     ));
     observeReveal($$(".skill-group", skillsHost));
   }
-
-  const tags = new Set(usable.flatMap((p) => p.tags || []));
-  const statsHost = $("#stats");
-  const commitValue = h("span", {}, "–");
-  const items = [
-    [usable.length, "Projekte"],
-    [projects.filter((p) => p.demo).length, "Live-Demos im Browser"],
-    [tags.size, "Technologien"],
-    [null, "Commits (12 Monate, öffentlich)", commitValue],
-  ];
-  const counters = [];
-  statsHost?.replaceChildren(...items.map(([value, label, custom]) => {
-    const valueEl = custom || h("span", {}, "0");
-    if (!custom) counters.push([valueEl, value]);
-    return h("div", { class: "stat" }, h("div", { class: "stat__value" }, valueEl), h("div", { class: "stat__label" }, label));
-  }));
-  if (statsHost) onVisible(statsHost, () => counters.forEach(([el, v]) => countUp(el, v)));
-  on("pf:github", (stats) => {
-    if (!stats || !statsHost) return;
-    onVisible(statsHost, () => countUp(commitValue, stats.total));
-  });
 
   const year = $("#year");
   if (year) year.textContent = String(new Date().getFullYear());
