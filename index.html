@@ -35,18 +35,25 @@
   <link rel="modulepreload" href="js/lib/motion.js">
   <link rel="modulepreload" href="js/lib/period.js">
   <link rel="modulepreload" href="js/lib/search.js">
+  <link rel="modulepreload" href="js/lib/string.js">
   <link rel="modulepreload" href="js/main.js">
   <link rel="modulepreload" href="js/modules/actions.js">
   <link rel="modulepreload" href="js/modules/demo.js">
   <link rel="modulepreload" href="js/modules/pause.js">
+  <link rel="modulepreload" href="js/modules/scene.js">
   <link rel="modulepreload" href="js/modules/search.js">
   <link rel="modulepreload" href="js/modules/sky.js">
   <link rel="modulepreload" href="js/modules/theme.js">
+  <link rel="modulepreload" href="js/scenes/lake.js">
+  <link rel="modulepreload" href="js/scenes/meadow.js">
+  <link rel="modulepreload" href="js/scenes/slime.js">
+  <link rel="modulepreload" href="js/scenes/tree.js">
   <link rel="modulepreload" href="content/automations.js">
   <link rel="modulepreload" href="content/index.js">
   <link rel="modulepreload" href="content/profile.js">
   <link rel="modulepreload" href="content/projects.js">
   <link rel="modulepreload" href="content/rules.js">
+  <link rel="modulepreload" href="content/scenes.js">
   <link rel="modulepreload" href="content/skills.js">
   <link rel="modulepreload" href="content/stations.js">
   <script src="js/theme.js"></script>
@@ -190,31 +197,34 @@
   </section>
   <section class="auto" id="automatisierung" aria-labelledby="automatisierung-titel">
     <h2 id="automatisierung-titel" data-calm>Läuft auch, wenn ich schlafe</h2>
-    <div class="side-sky" data-sky></div>
+    <canvas class="scene" data-scene="slime" aria-hidden="true"></canvas>
+    <div class="side-sky" data-sky="away"></div>
     <ul class="jobs" data-calm>
       <li data-wire="0.14"><b>Alle drei Stunden</b><p>Eine GitHub Action holt meine neuesten Commits, baut diese Website und veröffentlicht sie. <span>Diese Website, <a href="https://github.com/Suptimio/Suptimio.github.io/blob/main/.github/workflows/pages.yml">Workflow ansehen</a></span></p></li>
       <li data-wire="0.14"><b>Bei jedem Push</b><p>GitLab CI lässt die Tests laufen und veröffentlicht den Hauptzweig. <span>KITE</span></p></li>
       <li data-wire="0.14"><b>Auf einen Befehl</b><p>Editor und Erweiterung werden gebaut, Typen und Stil geprüft. Die Tests laufen in einer echten VS-Code-Instanz. <span>ViewLive</span></p></li>
       <li data-wire="0.14"><b>Auf einen Befehl</b><p>Ein Skript öffnet die Projekte in einem unsichtbaren Browser und fotografiert die Bilder für diese Seite. <span>Diese Website</span></p></li>
     </ul>
+    <p class="fine" data-calm>Dahinter sucht ein Schleimpilz kurze Wege zwischen den dicken Punkten. Jeder kleine Punkt folgt nur der stärksten Spur. 2010 hat ein echter Schleimpilz so fast das Bahnnetz von Tokio nachgebaut.</p>
   </section>
   <section class="about" id="ueber" aria-label="Über mich">
     <div class="about-sky" data-sky></div>
-    <div class="about-text" data-calm><p class="about-lead">Spannend wird ein Projekt für mich, wenn es läuft. Dann merkt man, ob sich der Code auch nach einem Jahr noch ändern lässt.</p><p class="">Bevor ich zur Software kam, habe ich ein Semester Physik in Karlsruhe studiert und ein paar Monate lang Patienten durch die Heilbronner Klinik gefahren. Heute entwickle ich gern im Team. Mit Sprints und User Stories habe ich schon in einer internationalen Gruppe gearbeitet, komplett auf Englisch.</p><p class="">Wenn der Rechner aus ist, mache ich Musik an, meditiere oder spiele Strategiespiele mit Freunden. Die besten Ideen kommen mir abends, wenn es ruhig wird.</p></div>
+    <div class="about-text" data-calm><p class="about-lead">Spannend wird ein Projekt für mich, wenn es läuft. Dann merkt man, ob sich der Code auch nach einem Jahr noch ändern lässt.</p><p class="">Ich entwickle gern im Team. Mit Sprints und User Stories habe ich schon in einer internationalen Gruppe gearbeitet, komplett auf Englisch.</p><p class="">Wenn der Rechner aus ist, mache ich Musik an, meditiere oder spiele Strategiespiele mit Freunden. Die besten Ideen kommen mir abends, wenn es ruhig wird.</p></div>
+    <div class="lake" data-sky="away"><canvas class="scene" data-scene="lake" aria-hidden="true"></canvas></div>
+    <p class="fine" data-calm>Fahr mal durchs Wasser. Jede Stelle wird nur von ihren Nachbarn gezogen, daraus entstehen die Wellen.</p>
   </section>
   <section class="path" id="werdegang" aria-labelledby="werdegang-titel">
     <h2 id="werdegang-titel" data-calm>Mein Weg bis hierher</h2>
-    <div class="side-sky" data-sky></div>
+    <div class="side-sky tree" data-sky="away"><canvas class="scene" data-scene="tree" aria-hidden="true"></canvas></div>
     <ol class="stations" data-calm>
       <li id="praxissemester" data-wire="0.16"><time>seit 08/2026</time><b>Praktikum Softwareentwicklung</b><p><span>Mayer &amp; Ott</span> <small>Mein Praxissemester im Studium.</small></p></li>
       <li id="hiwi" data-wire="0.16"><time>seit 08/2025</time><b>Wissenschaftliche Hilfskraft</b><p><span>Hochschule Heilbronn</span> <small>Am TechCampus, neben dem Studium.</small></p></li>
       <li id="nachhilfe" data-wire="0.16"><time>05/2025 bis 06/2025</time><b>Nachhilfe in Scratch und Java</b><p><span>Sputnik e. V.</span> <small>Für Kinder und Jugendliche.</small></p></li>
       <li id="mentoring" data-wire="0.16"><time>03/2025 bis 08/2025</time><b>Mentoring für Studierende</b><p><span>Hochschule Heilbronn</span> <small>Betreuung am TechCampus.</small></p></li>
-      <li id="studium" data-wire="0.16"><time>seit 09/2024</time><b>Software Engineering, B. Sc.</b><p><span>Hochschule Heilbronn</span> <small>Hier bin ich geblieben.</small></p></li>
-      <li id="patiententransport" data-wire="0.16"><time>04/2024 bis 08/2024</time><b>Patiententransport</b><p><span>SLK-Kliniken Heilbronn</span> <small>Zwischen den beiden Studiengängen.</small></p></li>
-      <li id="physik" data-wire="0.16"><time>10/2023 bis 04/2024</time><b>Physik, B. Sc.</b><p><span>KIT Karlsruhe</span> <small>Ein Semester, dann der Wechsel.</small></p></li>
+      <li id="studium" data-wire="0.16"><time>seit 09/2024</time><b>Software Engineering, B. Sc.</b><p><span>Hochschule Heilbronn</span> <small>Gerade im Praxissemester.</small></p></li>
       <li id="abitur" data-wire="0.16"><time>2015 bis 2023</time><b>Abitur</b><p><span>Justinus-Kerner-Gymnasium</span> <small>Mit Latinum.</small></p></li>
     </ol>
+    <p class="fine" data-calm>Jeder Ast wächst zum nächsten freien Licht. Die Blätter sind Vögel, also Vorsicht mit dem Zeiger.</p>
   </section>
   <section class="know" id="kenntnisse" aria-labelledby="kenntnisse-titel">
     <div class="know-sky" data-sky></div>
@@ -240,17 +250,22 @@
       <li data-wire="0.6"><a href="https://www.linkedin.com/in/Lukas-Alischer">LinkedIn</a> <span>Lukas-Alischer</span></li>
       <li class="cv-print" data-wire="0.5"><button type="button" data-print hidden>Lebenslauf drucken</button> <span>Eine Seite, auch als PDF</span></li>
     </ul>
+    <p class="fine" data-calm>Alle Linien auf dieser Seite sind Saiten. Fahr darüber oder tipp sie an.</p>
   </section>
   </main>
 
   <footer class="foot" data-wire="0.4">
-    <p>© 2026 Lukas Alischer</p>
-    <nav aria-label="Rechtliches">
+    <p data-calm>© 2026 Lukas Alischer</p>
+    <nav data-calm aria-label="Rechtliches">
       <a href="https://github.com/Suptimio/Suptimio.github.io">Code dieser Seite</a>
       <a href="datenschutz.html">Datenschutz</a>
       <a href="datenschutz.html#lizenzen">Lizenzen und Quellen</a>
     </nav>
   </footer>
+  <div class="meadow" id="wiese" data-sky="away">
+    <canvas class="scene" data-scene="meadow" aria-hidden="true"></canvas>
+    <p class="fine" data-calm>Die Glühwürmchen blinken erst durcheinander. Jedes achtet nur auf die in seiner Nähe, und nach einer Weile blinken alle gemeinsam.</p>
+  </div>
 
   <div class="tools" role="group" aria-label="Werkzeuge">
     <button type="button" data-open-search aria-label="Suchen" title="Suchen (Strg K)" hidden>

@@ -1,6 +1,6 @@
 import { html } from "../html.js";
 
-export const contact = ({ profile }) => {
+export const contact = ({ profile, scenes }) => {
   const [user, host] = profile.email.split("@");
   return html`
   <section class="contact" id="kontakt" aria-labelledby="kontakt-titel">
@@ -11,15 +11,20 @@ export const contact = ({ profile }) => {
       <li data-wire="0.6"><a href="${l.href}">${l.label}</a> <span>${l.name}</span></li>`)}
       <li class="cv-print" data-wire="0.5"><button type="button" data-print hidden>Lebenslauf drucken</button> <span>Eine Seite, auch als PDF</span></li>
     </ul>
+    <p class="fine" data-calm>${scenes.strings.text}</p>
   </section>`;
 };
 
-export const footer = ({ profile }) => html`
+export const footer = ({ profile, scenes }) => html`
   <footer class="foot" data-wire="0.4">
-    <p>© 2026 ${profile.name}</p>
-    <nav aria-label="Rechtliches">
+    <p data-calm>© 2026 ${profile.name}</p>
+    <nav data-calm aria-label="Rechtliches">
       <a href="${profile.source}">Code dieser Seite</a>
       <a href="datenschutz.html">Datenschutz</a>
       <a href="datenschutz.html#lizenzen">Lizenzen und Quellen</a>
     </nav>
-  </footer>`;
+  </footer>
+  <div class="meadow" id="wiese" data-sky="away">
+    <canvas class="scene" data-scene="meadow" aria-hidden="true"></canvas>
+    <p class="fine" data-calm>${scenes.meadow.text}</p>
+  </div>`;

@@ -1,4 +1,5 @@
 import { createFlock, land, leave, step } from "../lib/flock.js";
+import { createString, GRID, heightAt, pluck, swing } from "../lib/string.js";
 import { paused } from "./pause.js";
 
 const FRAME = 1000 / 60;
@@ -6,8 +7,8 @@ const GOLDEN = 137.508 * (Math.PI / 180);
 const FAINT = [0.12, 0.5, 0.74, 0.95]; // Deckkraft: hinter Text, fern, mittel, nah
 
 // Der Himmel hinter der ganzen Seite. Was die Vögel tun, bestimmen Attribute im HTML:
-// data-sky: hier ist Platz zum Fliegen. data-calm: hier steht Text, drum herum fliegen.
-// data-wire="0.4": Oberkante ist eine Leitung zum Landen, die Zahl ist die Dichte. data-name: auf den Buchstaben landen. data-flower: als Sonnenblume landen.
+// data-sky: hier ist Platz zum Fliegen, data-sky="away": hier läuft ein anderer Hintergrund, der Schwarm wartet über dem Bild. data-calm: hier steht Text, drum herum fliegen.
+// data-wire="0.4": Oberkante ist eine Saite zum Landen, die Zahl ist die Dichte. data-name: auf den Buchstaben landen. data-flower: als Sonnenblume landen.
 // data-rule: Schalter für eine der drei Regeln.
 export default function sky(canvas) {
   const ctx = canvas.getContext("2d");
@@ -15,7 +16,7 @@ export default function sky(canvas) {
   const seats = { x: [], y: [], taken: [], round: [], open: [], scroll: 0 };
   const pointer = { x: 0, y: 0, reach: 150, force: 0.9, startles: true, until: 0 };
   const falcon = { x: 0, y: 0, reach: 130, force: 0.3 };
-  let width = 0, height = 0, pageHeight = 0, flock = null, skies = [], blocks = [], groups = [], last = 0, spare = 0, waiting = 0, asked = 0;
+  let width = 0, height = 0, pageHeight = 0, flock = null, skies = [], blocks = [], groups = [], last = 0, spare = 0, waiting = 0, asked = 0, sat = [];
 
   const boxOf = (el) => {
     const { left, right, top, bottom } = el.getBoundingClientRect();
@@ -32,7 +33,7 @@ export default function sky(canvas) {
     const group = (el, fill) => {
       const box = boxOf(el), from = seats.x.length;
       if (box.right > box.left) fill(box, el);
-      groups.push({ from, to: seats.x.length, top: Math.min(...seats.y.slice(from)), bottom: Math.max(...seats.y.slice(from)) });
+      groups.push({ el, box, from, to: seats.x.length, top: Math.min(...seats.y.slice(from)), bottom: Math.max(...seats.y.slice(from)) });
     };
     for (const el of all("wire")) group(el, ({ left, right, top }) => {
       const wave = Math.random() * 6, dense = Number(el.dataset.wire);
@@ -40,6 +41,9 @@ export default function sky(canvas) {
         if (Math.random() < dense * (1 + Math.sin(x * 0.011 + wave) + 0.5 * Math.sin(x * 0.037 + wave))) seat(x, top);
       }
     });
+    for (const g of groups) { g.string = createString(g.box.right - g.box.left); g.el.classList.remove("swings"); }
+    // Auf dem Baum (js/scenes/tree.js) sitzen sie als Blätter.
+    for (const el of all("scene")) group(el, ({ left, top }) => { for (const [x, y] of el.perches ?? []) seat(left + x, top + y); });
     for (const el of all("name")) group(el, () => { for (const word of el.children) sitOnLetters(word); });
     for (const el of all("flower")) group(el, ({ left, right, top, bottom }) => {
       const radius = Math.min(right - left, bottom - top) / 2, seeds = Math.round(Math.min(1400, flock.count * 0.58));
@@ -87,7 +91,7 @@ export default function sky(canvas) {
       all("count").forEach((el) => { el.textContent = count.toLocaleString("de"); });
     }
     [width, height, pageHeight] = [w, h, page];
-    skies = all("sky").map(boxOf);
+    skies = all("sky").map((el) => ({ ...boxOf(el), away: el.dataset.sky === "away" }));
     blocks = all("calm").map(boxOf).map((b) => ({ left: b.left - (b.left < 40 ? 300 : 14), right: b.right + (b.right > w - 40 ? 300 : 14), top: b.top - 16, bottom: b.bottom + 16 }));
     findSeats();
     look();
@@ -99,8 +103,9 @@ export default function sky(canvas) {
     for (const s of skies) {
       const top = Math.max(0, s.top - scrollY), bottom = Math.min(height, s.bottom - scrollY);
       const area = (bottom - top) * (s.right - s.left);
-      if (bottom > top && area > most) { most = area; best = { left: s.left, right: s.right, top, bottom }; }
+      if (bottom > top && area > most) { most = area; best = { left: s.left, right: s.right, top, bottom, away: s.away }; }
     }
+    if (best?.away) return { away: true, x: width * (0.5 + 0.3 * Math.sin(time * 0.0002)), y: -170, rx: width * 0.4, ry: 30 };
     const { left, right, top, bottom } = most > 24000 ? best : { left: 0, right: width, top: 0, bottom: height };
     const [rx, ry] = [(right - left) / 2, (bottom - top) / 2];
     const middle = { x: left + rx, y: top + ry };
@@ -116,14 +121,34 @@ export default function sky(canvas) {
   function world(now) {
     seats.scroll = scrollY;
     const calm = blocks.filter((b) => b.bottom > scrollY && b.top < scrollY + height).map((b) => ({ ...b, top: b.top - scrollY, bottom: b.bottom - scrollY }));
-    return { width, height, rules, seats, calm, home: home(now), threats: now < pointer.until ? [pointer, falcon] : [falcon] };
+    const to = home(now);
+    // Auf dem Weg aus dem Bild dürfen sie auch hinter Texten durch, sonst kämen sie nie weg.
+    return { width, height, rules, seats, text: calm, calm: to.away ? [] : calm, home: to, threats: now < pointer.until ? [pointer, falcon] : [falcon] };
+  }
+  const strings = () => groups.filter((g) => g.string && g.box.top > scrollY - 20 && g.box.top < scrollY + height + 20);
+  // Wer landet oder abhebt, zupft an der Saite. Die Sitzenden schwingen mit.
+  function swingAll() {
+    const near = strings();
+    for (let i = 0; i < flock.count; i += 1) {
+      if (sat[i] === flock.sits[i]) continue;
+      sat[i] = flock.sits[i];
+      const g = near.find(({ box }) => flock.x[i] > box.left && flock.x[i] < box.right && Math.abs(flock.y[i] + scrollY - box.top) < 14);
+      if (g) pluck(g.string, flock.x[i] - g.box.left, 0.35);
+    }
+    for (const g of groups) {
+      if (!g.string?.moving) continue;
+      swing(g.string);
+      for (let p = g.from; p < g.to; p += 1) seats.y[p] = g.box.top + heightAt(g.string, seats.x[p] - g.box.left);
+      g.el.classList.toggle("swings", g.string.moving);
+    }
   }
   function openSeats() {
     seats.open = groups.flatMap((g) => (g.bottom > scrollY && g.top < scrollY + height
       ? Array.from({ length: g.to - g.from }, (_, i) => g.from + i).filter((p) => !seats.taken[p]) : []));
   }
 
-  function paint(calm) {
+  function paint({ text: calm, home: { away } }) {
+    const gone = away && paused(); // im Standbild können sie nicht wegfliegen, also gleich weglassen
     const { count, x, y, vx, vy, depth, roll, place, sits, frame } = flock;
     ctx.clearRect(0, 0, width, height);
     // Viele kleine Pfade zeichnet der Browser deutlich schneller als wenige riesige.
@@ -143,6 +168,7 @@ export default function sky(canvas) {
         }
         continue;
       }
+      if (gone) continue;
       const speed = Math.hypot(vx[i], vy[i]) || 1, ux = vx[i] / speed, uy = vy[i] / speed;
       const size = 1.7 + 3.4 * depth[i];
       const wing = size * (0.95 + 0.4 * Math.sin(frame * (0.42 - 0.12 * depth[i]) + i));
@@ -158,6 +184,14 @@ export default function sky(canvas) {
       if ((birds[level] += 1) === 48) flush(level);
     }
     FAINT.forEach((_, level) => flush(level));
+    ctx.globalAlpha = 0.3;
+    ctx.lineWidth = 1;
+    for (const { string, box } of groups) {
+      if (!string?.moving || box.top < scrollY - 20 || box.top > scrollY + height + 20) continue;
+      ctx.beginPath();
+      string.y.forEach((y, i) => ctx.lineTo(Math.min(box.right, box.left + i * GRID), box.top - scrollY + 0.5 + y));
+      ctx.stroke();
+    }
     ctx.lineCap = "round";
     ctx.globalAlpha = 1;
     ctx.fill(seeds);
@@ -186,7 +220,7 @@ export default function sky(canvas) {
       for (let i = 0; i < flock.count; i += 1) if (flock.sits[i]) flock.y[i] = seats.y[flock.place[i]] - scrollY;
       if (waiting) wake();
       else { openSeats(); land(flock, seats, height, seats.open.length * 3, true); }
-      return paint(w.calm);
+      return paint(w);
     }
     // Beim Scrollen ziehen nahe Vögel schneller vorbei als ferne.
     const shift = Math.max(-height / 2, Math.min(height / 2, moved));
@@ -199,12 +233,24 @@ export default function sky(canvas) {
       if (flock.frame % 12 === 0) openSeats();
       land(flock, seats, height, Math.ceil(seats.open.length / 45));
       step(flock, w);
+      swingAll();
     }
-    if (due || shift) paint(w.calm);
+    if (due || shift) paint(w);
     asked = requestAnimationFrame(tick);
   }
 
-  const watch = (event) => Object.assign(pointer, { x: event.clientX, y: event.clientY, until: performance.now() + (event.pointerType === "mouse" ? 1600 : 700) });
+  // Fährt der Zeiger über eine Saite, schwingt sie. Am Handy reicht Antippen.
+  function strum({ type, clientX: x, clientY: y }) {
+    if (paused()) return;
+    for (const g of strings()) {
+      const line = g.box.top - scrollY, inside = x > g.box.left && x < g.box.right;
+      if (!inside) continue;
+      if (type === "pointerdown" ? Math.abs(y - line) < 22 : (pointer.y - line) * (y - line) < 0 && performance.now() < pointer.until) {
+        pluck(g.string, x - g.box.left, Math.max(-5, Math.min(5, type === "pointerdown" ? 4 : (y - pointer.y) * 0.35 + Math.sign(y - pointer.y) * 1.5)));
+      }
+    }
+  }
+  const watch = (event) => { strum(event); Object.assign(pointer, { x: event.clientX, y: event.clientY, until: performance.now() + (event.pointerType === "mouse" ? 1600 : 700) }); };
   addEventListener("pointermove", watch, { passive: true });
   addEventListener("pointerdown", watch, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { pointer.until = 0; });
@@ -219,6 +265,7 @@ export default function sky(canvas) {
   new ResizeObserver(measure).observe(document.body);
   addEventListener("resize", measure);
   addEventListener("scroll", () => { if (paused()) wake(); }, { passive: true });
-  addEventListener("themechange", () => { look(); if (paused()) paint(world(0).calm); });
+  addEventListener("themechange", () => { look(); if (paused()) paint(world(0)); });
   addEventListener("pausechange", wake);
+  addEventListener("perches", () => { if (flock) { findSeats(); look(); } });
 }

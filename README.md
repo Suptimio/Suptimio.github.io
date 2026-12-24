@@ -8,11 +8,12 @@ HTML, CSS und JavaScript-Module, ohne Framework und ohne Pakete. `tools/build.mj
 
 | Ordner | Inhalt |
 | --- | --- |
-| `content/` | Alle Inhalte als Daten: Profil, Projekte, Werdegang, Kenntnisse, Automatisierungen, Regeln des Schwarms |
+| `content/` | Alle Inhalte als Daten: Profil, Projekte, Werdegang, Kenntnisse, Automatisierungen, Texte zu den Hintergründen |
 | `site/` | Vorlagen, eine Datei je Abschnitt. Die Reihenfolge steht in `site/page.js` |
 | `css/` | Eine Datei je Abschnitt, Farben und Schrift in `base.css` |
 | `js/modules/` | Ein Modul je Verhalten. `js/main.js` ordnet sie den Elementen zu |
-| `js/lib/` | Der Schwarm als reine Rechnung (`flock.js`), Suche, Editierdistanz, Tinten-Übergang |
+| `js/scenes/` | Ein Hintergrund je Datei: Schleimpilz, See, Baum, Wiese |
+| `js/lib/` | Der Schwarm als reine Rechnung (`flock.js`), schwingende Saiten (`string.js`), Suche, Editierdistanz, Tinten-Übergang |
 | `demos/` | Die echten Projekte, laufen in Sandbox-iframes |
 
 ## Erweitern
@@ -20,7 +21,8 @@ HTML, CSS und JavaScript-Module, ohne Framework und ohne Pakete. `tools/build.mj
 - **Neues Projekt:** Eintrag in `content/projects.js` ergänzen, Bilder nach `assets/` legen. Projektliste und Suche übernehmen es.
 - **Neue Station oder Kenntnis:** Eintrag in `content/stations.js` oder `content/skills.js`. Mit `in: ["viewlive"]` findet die Suche die Projekte zu einer Kenntnis.
 - **Neuer Abschnitt:** Vorlage in `site/sections/` und CSS-Datei anlegen, beide in `site/page.js` eintragen.
-- **Den Schwarm steuern:** Er richtet sich nach Attributen im HTML. `data-sky`: hier ist Platz zum Fliegen. `data-calm`: Text, drum herum fliegen. `data-wire="0.4"`: Oberkante ist eine Leitung zum Landen, die Zahl ist die Dichte. `data-flower`: als Sonnenblume landen.
+- **Den Schwarm steuern:** Er richtet sich nach Attributen im HTML. `data-sky`: hier ist Platz zum Fliegen, mit `data-sky="away"` bleibt er über dem Bild. `data-calm`: Text, drum herum fliegen. `data-wire="0.4"`: Oberkante ist eine Saite zum Landen, die Zahl ist die Dichte. `data-flower`: als Sonnenblume landen.
+- **Neuer Hintergrund:** Datei in `js/scenes/` anlegen und in `js/modules/scene.js` eintragen. Sie rechnet mit `step(pointer)` und zeichnet mit `draw(ctx)`. Im Abschnitt steht dann `<canvas class="scene" data-scene="name">`, Text und Suchwörter kommen in `content/scenes.js`.
 
 Danach `npm run build` und `npm test`.
 

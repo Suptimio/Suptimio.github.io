@@ -1,28 +1,35 @@
 import { period } from "../../js/lib/period.js";
 import { html } from "../html.js";
 
-export const automation = ({ automations, projects }) => html`
+const backdrop = (id) => html`<canvas class="scene" data-scene="${id}" aria-hidden="true"></canvas>`;
+
+export const automation = ({ automations, projects, scenes }) => html`
   <section class="auto" id="automatisierung" aria-labelledby="automatisierung-titel">
     <h2 id="automatisierung-titel" data-calm>Läuft auch, wenn ich schlafe</h2>
-    <div class="side-sky" data-sky></div>
+    ${backdrop("slime")}
+    <div class="side-sky" data-sky="away"></div>
     <ul class="jobs" data-calm>${automations.map((job) => html`
       <li data-wire="0.14"><b>${job.when}</b><p>${job.what} <span>${projects.find((p) => p.id === job.project).title}${job.link ? html`, <a href="${job.link.href}">${job.link.label}</a>` : ""}</span></p></li>`)}
     </ul>
+    <p class="fine" data-calm>${scenes.slime.text}</p>
   </section>`;
 
-export const about = ({ profile }) => html`
+export const about = ({ profile, scenes }) => html`
   <section class="about" id="ueber" aria-label="Über mich">
     <div class="about-sky" data-sky></div>
     <div class="about-text" data-calm>${profile.about.map((text, i) => html`<p class="${i ? "" : "about-lead"}">${text}</p>`)}</div>
+    <div class="lake" data-sky="away">${backdrop("lake")}</div>
+    <p class="fine" data-calm>${scenes.lake.text}</p>
   </section>`;
 
-export const path = ({ stations }) => html`
+export const path = ({ stations, scenes }) => html`
   <section class="path" id="werdegang" aria-labelledby="werdegang-titel">
     <h2 id="werdegang-titel" data-calm>Mein Weg bis hierher</h2>
-    <div class="side-sky" data-sky></div>
+    <div class="side-sky tree" data-sky="away">${backdrop("tree")}</div>
     <ol class="stations" data-calm>${stations.map((s) => html`
       <li id="${s.id}" data-wire="0.16"><time>${period(s)}</time><b>${s.title}</b><p><span>${s.place}</span> <small>${s.note}</small></p></li>`)}
     </ol>
+    <p class="fine" data-calm>${scenes.tree.text}</p>
   </section>`;
 
 export const skillList = ({ skills }) => html`

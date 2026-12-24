@@ -3,7 +3,7 @@
   @page { size: A4; margin: 14mm 15mm; }
   :root, :root[data-theme] { color-scheme: light; --ground: #fff; --day: none; --ink: #000; --edge: 0px; --soft: #444; }
   body { font-size: 10pt; line-height: 1.4; }
-  .flock, .bar, .tools, .rules, .projects, .auto, .foot, .search, .skip, .contact h2, .fine, [data-sky], .know-flower, .wires button, .cv-print { display: none !important; }
+  .flock, .bar, .tools, .rules, .projects, .auto, .foot, .search, .skip, .contact h2, .fine, [data-sky], .know-flower, .scene, .lake, .meadow, .wires button, .cv-print { display: none !important; }
   main { display: flex; flex-direction: column; }
   p { text-wrap: wrap !important; }
   .about, .contact { order: 1; }

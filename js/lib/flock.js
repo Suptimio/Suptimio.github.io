@@ -65,7 +65,7 @@ function findNear(flock, width, height) {
 }
 
 // Ein Zeitschritt. world: { width, height, rules, home, threats, calm, seats }
-// home: wo der Himmel frei ist. threats: Falken. calm: Textblöcke, um die sie herumfliegen. seats: Plätze zum Landen.
+// home: wo der Himmel frei ist, mit away liegt er über dem Bild. threats: Falken. calm: Textblöcke, um die sie herumfliegen. seats: Plätze zum Landen.
 export function step(flock, world) {
   const { count, x, y, vx, vy, depth, roll, rest, place, sits, near } = flock;
   const { width, height, rules, home, threats, calm, seats } = world;
@@ -114,7 +114,7 @@ export function step(flock, world) {
     const pull = Math.min(1, h * h) * (rules.together ? 0.052 : 0.012);
     ax += (hx / h) * pull; ay += (hy / h) * pull;
     if (x[i] < 0) ax += 0.12; else if (x[i] > width) ax -= 0.12;
-    if (y[i] < 0) ay += 0.12; else if (y[i] > height) ay -= 0.12;
+    if (y[i] < 0 && !home.away) ay += 0.12; else if (y[i] > height) ay -= 0.12;
     for (const box of calm) {
       if (x[i] < box.left || x[i] > box.right || y[i] < box.top || y[i] > box.bottom) continue;
       const l = x[i] - box.left, r = box.right - x[i], t = y[i] - box.top, b = box.bottom - y[i], edge = Math.min(l, r, t, b);

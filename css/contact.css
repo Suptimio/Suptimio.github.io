@@ -9,7 +9,13 @@
 .wires button { text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.22em; }
 .wires span { font-size: 17px; color: var(--soft); }
 .cv-print:has([hidden]) { display: none !important; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 20px var(--edge) 84px; border-top: 1px solid var(--line); font-size: 15px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 20px var(--edge) 40px; border-top: 1px solid var(--line); font-size: 15px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.contact > .fine { padding: 0 0 28px; }
+/* Nach dem Abend kommt die Dämmerung */
+.meadow { position: relative; isolation: isolate; height: clamp(340px, 40vw, 620px); padding: 0 var(--edge); background: linear-gradient(transparent, #dba5a4 40%, #75607f); --glow: #fff3b0; }
+.meadow .fine { max-width: 34em; }
+:root[data-theme="dark"] .meadow { background: linear-gradient(transparent, #4d3a3f 45%, #6b4a48); --glow: #ffe08a; }
+:root[data-theme="dark"] .meadow .scene { color: #070a14; }
 @media (hover: hover) and (pointer: fine) { .wires button:hover { text-decoration-color: currentColor; } }
 @media screen and (max-width: 700px) { .foot :is(a, p) { padding: 10px 0; } }
