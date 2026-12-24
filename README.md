@@ -8,20 +8,19 @@ HTML, CSS und JavaScript-Module, ohne Framework und ohne Pakete. `tools/build.mj
 
 | Ordner | Inhalt |
 | --- | --- |
-| `content/` | Alle Inhalte als Daten: Profil, Projekte, Werdegang, Kenntnisse, Automatisierungen, Bilder |
+| `content/` | Alle Inhalte als Daten: Profil, Projekte, Werdegang, Kenntnisse, Automatisierungen, Regeln des Schwarms |
 | `site/` | Vorlagen, eine Datei je Abschnitt. Die Reihenfolge steht in `site/page.js` |
 | `css/` | Eine Datei je Abschnitt, Farben und Schrift in `base.css` |
 | `js/modules/` | Ein Modul je Verhalten. `js/main.js` ordnet sie den Elementen zu |
-| `js/pictures/` | Eine Datei je Bild: aufbauen, einen Schritt rechnen, zeichnen |
-| `js/lib/` | Regeln der Bilder, Umrisse und Fourier-Zerlegung, Suche, Editierdistanz, Tinten-Übergang |
+| `js/lib/` | Der Schwarm als reine Rechnung (`flock.js`), Suche, Editierdistanz, Tinten-Übergang |
 | `demos/` | Die echten Projekte, laufen in Sandbox-iframes |
 
 ## Erweitern
 
 - **Neues Projekt:** Eintrag in `content/projects.js` ergänzen, Bilder nach `assets/` legen. Projektliste und Suche übernehmen es.
 - **Neue Station oder Kenntnis:** Eintrag in `content/stations.js` oder `content/skills.js`. Mit `in: ["viewlive"]` findet die Suche die Projekte zu einer Kenntnis.
-- **Neues Bild:** Regel in `js/lib/rules.js`, Zeichnung in `js/pictures/`, dort anmelden in `js/modules/picture.js`. Text und Zahlen in `content/pictures.js`, die Stelle auf der Seite in `site/page.js`. Der Code auf der Seite ist die Funktion selbst.
 - **Neuer Abschnitt:** Vorlage in `site/sections/` und CSS-Datei anlegen, beide in `site/page.js` eintragen.
+- **Den Schwarm steuern:** Er richtet sich nach Attributen im HTML. `data-sky`: hier ist Platz zum Fliegen. `data-calm`: Text, drum herum fliegen. `data-wire="0.4"`: Oberkante ist eine Leitung zum Landen, die Zahl ist die Dichte. `data-flower`: als Sonnenblume landen.
 
 Danach `npm run build` und `npm test`.
 
@@ -38,4 +37,4 @@ npm run previews   # fotografiert die Projekte neu, braucht den laufenden Server
 
 ## Lizenzen
 
-Schrift: Recursive, SIL Open Font License 1.1 (`assets/fonts/recursive-OFL.txt`). Hinweise zu den Demos stehen in `demos/*/NOTICE.txt` und unter `datenschutz.html#lizenzen`.
+Schrift: Mona Sans, SIL Open Font License 1.1 (`assets/fonts/mona-sans-OFL.txt`). Hinweise zu den Demos stehen in `demos/*/NOTICE.txt` und unter `datenschutz.html#lizenzen`.

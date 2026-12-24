@@ -35,7 +35,7 @@ export function createSearch(entries) {
   };
 }
 
-export function entriesFrom({ projects, stations, skills, automations, pictures }, period) {
+export function entriesFrom({ projects, stations, skills, automations, rules }, period) {
   const names = Object.fromEntries([...projects, ...stations].map((x) => [x.id, x.title]));
   return [
     ...projects.map((p) => ({ group: "Projekt", title: p.title, detail: p.lead, keywords: `${p.text} ${p.facts.flat().join(" ")} ${p.keywords}`, target: p.id })),
@@ -44,6 +44,6 @@ export function entriesFrom({ projects, stations, skills, automations, pictures 
       group: "Kenntnis", title: item.name, detail: item.in ? item.in.map((id) => names[id]).join(", ") : group, keywords: `${group} ${item.keywords ?? ""}`, target: "kenntnisse",
     }))),
     ...automations.map((a) => ({ group: "Automatisierung", title: a.when, detail: a.what, keywords: names[a.project], target: "automatisierung" })),
-    ...pictures.map((p) => ({ group: "Bild", title: p.title, detail: p.about, keywords: p.keywords, target: p.id })),
+    { group: "Hintergrund", title: "Der Schwarm", detail: rules.map((r) => r.title).join(", "), keywords: "Boids Vögel Stare Regeln Simulation Reynolds Algorithmus", target: "schwarm" },
   ];
 }

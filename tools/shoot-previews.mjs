@@ -33,7 +33,7 @@ const SHOTS = [
   kite("kite-wissen.webp", "#/knowledge"),
   website("dark"),
   website("light"),
-  { id: "share.png", path: "index.html", size: { width: 1200, height: 630, deviceScaleFactor: 1 }, wait: 5000 },
+  { id: "share.png", path: "index.html", size: { width: 1200, height: 630, deviceScaleFactor: 1 }, wait: 5000, after: ['document.querySelector(".tools").hidden = true'] },
 ];
 const ONLY = process.argv.slice(2);
 

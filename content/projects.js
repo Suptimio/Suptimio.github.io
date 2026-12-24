@@ -6,8 +6,8 @@ export const projects = [
   {
     id: "viewlive",
     title: "ViewLive",
-    lead: "Ein Markdown-Editor für VS Code, in dem du direkt im fertigen Dokument schreibst.",
-    text: "Tabellen, Formeln und Code bearbeitest du dort, wo du sie liest. In der Datei bleibt normales Markdown stehen, deshalb funktionieren Speichern, Rückgängig und Git wie immer.",
+    lead: "Markdown schreiben, ohne Sternchen und Rauten zu sehen.",
+    text: "Normalerweise steht in VS Code links der Quelltext und rechts die Vorschau. ViewLive behält nur die Vorschau, und du schreibst direkt hinein, auch in Tabellen, Formeln und Code. Gespeichert wird weiter reines Markdown, Git merkt also keinen Unterschied. Fertige Dokumente gibt es als PDF.",
     from: "2026-11",
     repo: "ViewLive",
     facts: [
@@ -30,8 +30,8 @@ export const projects = [
   {
     id: "kite",
     title: "KITE",
-    lead: "Interaktive Geschichten, mit denen Gründerinnen schwierige Gespräche üben.",
-    text: "Bei der Bank, mit der Presse, mit den Eltern: Du wählst Antworten, erkennst diskriminierende Muster und bekommst am Ende eine Auswertung. Die ursprüngliche Unity-App haben wir im Software-Engineering-Labor komplett für das Web neu gebaut.",
+    lead: "Unfaire Gespräche üben, bevor sie wirklich stattfinden.",
+    text: "Gründerinnen spielen Gespräche mit der Bank, der Presse oder den eigenen Eltern durch. Sie wählen Antworten, lernen diskriminierende Muster zu erkennen und bekommen am Schluss eine Auswertung. Die App gab es schon in Unity, im Software-Engineering-Labor haben wir sie fürs Web von Grund auf neu gebaut.",
     from: "2026-03",
     to: "2026-08",
     facts: [
@@ -56,8 +56,8 @@ export const projects = [
   {
     id: "blackout",
     title: "Blackout",
-    lead: "Ein Rätselspiel, in dem du nach einem Sonnensturm das Internet neu startest.",
-    text: "Du lernst Binärzahlen, Logikgatter, Verschlüsselung und Routing, indem du sie benutzt. Eine Runde dauert 30 bis 45 Minuten, ab etwa 12 Jahren und ohne Vorwissen.",
+    lead: "Ein Sonnensturm hat das Internet ausgeschaltet. Du bist ein Datenpaket und machst es wieder an.",
+    text: "Der Cyberspace ist eine Stadt ohne Strom, und jeder Stadtteil hat sein eigenes Problem: Hebel am Generator, die Binärzahlen sind, ein verschlüsseltes Archiv, ein Netz mit ausgefallenen Knoten. Vorwissen brauchst du keines. Eine Runde dauert 30 bis 45 Minuten, ab etwa 12 Jahren, allein oder zu viert.",
     from: "2026-10",
     facts: [
       ["Rolle", "Zu zweit mit Kevin Ganske, Kurs „MINT-Spiele entwickeln“, Wintersemester 2026/27"],
@@ -79,13 +79,13 @@ export const projects = [
   {
     id: "website",
     title: "Diese Website",
-    lead: "Aus Daten gebaut: Ein neues Projekt ist ein neuer Eintrag in einer Datei.",
-    text: "Projekte, Lebenslauf und Suche entstehen aus denselben Daten. Kein Framework und keine Pakete, nur HTML, CSS, JavaScript und ein kurzes Bauskript.",
+    lead: "Man kann sie in sich selbst öffnen. Und darin noch einmal.",
+    text: "Projekte, Werdegang, Suche und der Lebenslauf zum Drucken kommen aus denselben kleinen Dateien. Ändere ich dort eine Zeile, stimmt sie überall. Es gibt kein Framework und keine Pakete, auch der Schwarm ist selbst geschrieben.",
     from: "2026-12",
     facts: [
       ["Rolle", "Eigenes Projekt, gebaut mit KI-Agenten"],
       ["Technik", "JavaScript-Module, Canvas, View Transitions, Node.js"],
-      ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Suche und die Regeln der Bilder"],
+      ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Suche und die Regeln des Schwarms"],
     ],
     demo: { label: "Website in der Website öffnen", src: "index.html", sandbox: `${POPUPS} allow-modals`, allow: "clipboard-write", nested: true },
     shots: [

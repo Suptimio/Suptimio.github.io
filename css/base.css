@@ -1,55 +1,53 @@
 @font-face {
-  font-family: Recursive;
-  src: url("../assets/fonts/recursive.woff2") format("woff2");
-  font-weight: 300 1000;
+  font-family: "Mona Sans";
+  src: url("../assets/fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
   font-display: swap;
 }
 
-/* --ramp: Farben aller Bilder vom Grund bis zur dichtesten Stelle, wie die Anlassfarben von Stahl (js/lib/ramp.js) */
+/* Der Himmel: --day beim Laden, nach unten wird es Abend (--dusk). */
 :root {
-  color-scheme: dark;
-  --ground: #0e0f12;
-  --ink: #edece7;
-  --accent: #f2b155;
-  --on-accent: #17110a;
-  --ramp: #0e0f12 #1d3a5f #6a3b5e #c0533a #eda23f #fdf0c4;
-  --soft: color-mix(in srgb, var(--ink) 66%, var(--ground));
-  --line: color-mix(in srgb, var(--ink) 15%, var(--ground));
-  --mark: color-mix(in srgb, var(--ink) 9%, var(--ground));
-  --edge: clamp(20px, 2.8vw, 48px);
-  --gap: clamp(24px, 4vw, 72px);
-  --bar: 60px;
-  --out: cubic-bezier(0.23, 1, 0.32, 1);
-}
-:root[data-theme="light"] {
   color-scheme: light;
   --ground: #ffffff;
-  --ink: #17181c;
-  --accent: #a83c26;
-  --on-accent: #ffffff;
-  --ramp: #ffffff #f6dfa4 #e39a45 #b8483a #5c3557 #16304f;
+  --day: linear-gradient(#ffffff 0 42%, #eef3fa 66%, #fbe6d8 90%, #f7cdb4);
+  --ink: #161b2b;
+  --accent: #b4431f;
+  --bird: #1c2338;
+  --soft: color-mix(in srgb, var(--ink) 72%, transparent);
+  --line: color-mix(in srgb, var(--ink) 24%, transparent);
+  --mark: color-mix(in srgb, var(--ink) 7%, transparent);
+  --edge: clamp(20px, 4vw, 72px);
+  --gap: clamp(24px, 4vw, 72px);
+  --air: clamp(120px, 17vw, 280px);
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #080c17;
+  --day: linear-gradient(#080c17 0 42%, #0d1629 66%, #18233a 82%, #3f2f33);
+  --ink: #edf0f7;
+  --accent: #ffb27a;
+  --bird: #dfe6f5;
 }
 
 *, ::before, ::after { box-sizing: border-box; }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--bar);
+  scroll-padding-top: 32px;
   -webkit-text-size-adjust: 100%;
 }
 body {
   margin: 0;
-  background: var(--ground);
+  background: var(--ground) var(--day);
   color: var(--ink);
-  font: 400 17px/1.55 Recursive, system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
+  font: 400 clamp(17px, 13px + 0.28vw, 20px)/1.6 "Mona Sans", system-ui, sans-serif;
   overflow-x: clip;
 }
 h1, h2, h3, h4, p, ul, ol, dl, dd, pre { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { font-weight: 640; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
-h2 { font-size: clamp(24px, 2.1vw, 32px); }
+h1, h2, h3 { font-weight: 300; line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
+h2 { font-size: clamp(36px, 5vw, 84px); }
 code, kbd { font-family: inherit; font-size: inherit; }
-code, kbd, .string { font-variation-settings: "MONO" 1; }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -58,13 +56,17 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 ::selection { background: var(--ink); color: var(--ground); }
 
+/* Die Vögel fliegen hinter allem, ihre Farbe steht hier (js/modules/sky.js). */
+.flock { position: fixed; inset: 0 0 auto; z-index: -1; width: 100%; height: 100lvh; color: var(--bird); pointer-events: none; }
+.fine { font-size: 15px; line-height: 1.55; color: var(--soft); }
+
 .skip { position: absolute; left: var(--edge); top: -60px; z-index: 20; padding: 10px 16px; background: var(--ink); color: var(--ground); }
 .skip:focus { top: 8px; }
 
 .button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
-  border: 1px solid var(--ink); border-radius: 3px;
-  font: 500 15px/1 Recursive, sans-serif; text-decoration: none;
+  border: 1px solid var(--ink); border-radius: 999px;
+  font: 500 15px/1 "Mona Sans", sans-serif; text-decoration: none;
   transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--out);
 }
 .button:active { transform: scale(0.97); }
@@ -92,7 +94,7 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 .page :is(p, ul) { margin-top: 12px; }
 .page ul { padding-left: 20px; list-style: disc; }
 .page li + li { margin-top: 6px; }
-.lost { min-height: calc(100svh - var(--bar)); display: grid; align-content: center; justify-items: start; gap: 24px; padding: 40px var(--edge); }
+.lost { min-height: calc(100svh - 80px); display: grid; align-content: center; justify-items: start; gap: 24px; padding: 40px var(--edge); }
 .lost h1 { font-size: clamp(40px, 9vw, 128px); }
 
 @media (prefers-reduced-motion: reduce) {

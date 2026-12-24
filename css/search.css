@@ -1,6 +1,6 @@
 .search {
   width: min(680px, 100vw - 32px); max-width: none; max-height: min(620px, 100svh - 32px); margin: min(14vh, 120px) auto auto; padding: 0;
-  overflow: hidden; border: 1px solid var(--ink); border-radius: 8px;
+  overflow: hidden; border: 1px solid var(--ink); border-radius: 14px;
   background: var(--ground); color: var(--ink);
   box-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.5);
 }
@@ -15,7 +15,7 @@
 .hits b { font-weight: 600; }
 .hits span { grid-column: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; color: var(--soft); }
 .hits small { grid-area: 1 / 2; font-size: 14px; color: var(--soft); }
-.hits [aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+.hits [aria-selected="true"] { background: var(--accent); color: var(--ground); }
 .hits [aria-selected="true"] :is(span, small) { color: inherit; opacity: 0.88; }
 .search-status:not(:empty) { padding: 20px; }
 @media screen and (max-width: 700px) { .search { margin-top: 16px; } }

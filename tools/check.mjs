@@ -4,8 +4,7 @@ import { existsSync } from "node:fs";
 import * as content from "../content/index.js";
 import { period } from "../js/lib/period.js";
 import { distance } from "../js/lib/distance.js";
-import { circlesOf, contours, resample } from "../js/lib/outline.js";
-import { draw, jump, react, seed, steer, swing } from "../js/lib/rules.js";
+import { createFlock, land, NEAR, step } from "../js/lib/flock.js";
 import { createSearch, entriesFrom } from "../js/lib/search.js";
 import { output, read } from "./build.mjs";
 
@@ -37,40 +36,38 @@ assert.equal(first("mayer"), "Praktikum Softwareentwicklung");
 assert.ok(find("team").some((hit) => hit.title === "KITE"));
 assert.deepEqual(find("xyzzy"), []);
 
-assert.equal(first("sonnenblume"), "Der Winkel der Sonnenblume");
+assert.equal(first("boids"), "Der Schwarm");
 for (const [a, b, steps] of [["javascirpt", "javascript", 1], ["", "git", 3], ["kitten", "sitting", 3], ["git", "git", 0]]) assert.equal(distance(a, b), steps);
-for (const { id, params } of content.pictures) {
-  assert.ok(existsSync(`js/pictures/${id}.js`), `Zeichnung fehlt: ${id}`);
-  for (const p of params) assert.ok(p.text || (p.min <= p.value && p.value <= p.max), `${id}: ${p.name} liegt außerhalb`);
-}
 
-// Umriss: Ein Ring hat zwei Linien. In Kreise zerlegt und wieder zusammengesetzt kommt dieselbe Linie heraus.
-const [width, height] = [80, 60];
-const ring = Uint8Array.from({ length: width * height }, (_, i) => {
-  const d = Math.hypot((i % width) - 40, Math.floor(i / width) - 30);
-  return d < 20 && d > 8 ? 255 : 0;
-});
-const lines = contours(ring, width, height);
-assert.equal(lines.length, 2);
-const points = resample(lines[0], 128);
-const circles = circlesOf(points, 60);
-points.forEach(([x, y], n) => {
-  const [u, v] = draw(circles, (n / 128) * 2 * Math.PI);
-  assert.ok(Math.hypot(x - u, y - v) < 0.1);
-});
-
-// Muster: Ohne b passiert nichts. Sonnenblume: Kern n liegt bei Wurzel n. Attraktor: verlässt sein Feld nie.
-const [a, b, nextA, nextB] = [1, 0, 0, 0].map((v) => new Float32Array(9).fill(v));
-react(a, b, nextA, nextB, 4, 3, { feed: 0.04, kill: 0.06 });
-assert.ok(Math.abs(nextA[4] - 1) < 1e-6 && Math.abs(nextB[4]) < 1e-6);
-assert.ok(Math.abs(Math.hypot(...seed(49, { angle: 137.508 })) - 7) < 1e-9);
-let [x, y] = [0.1, 0.1];
-for (let n = 0; n < 1000; n += 1) [x, y] = jump(x, y, { a: -1.4, b: 1.6, c: 1, d: 0.7 });
-assert.ok(Math.abs(x) <= 2 && Math.abs(y) <= 1.7);
-
-// Pendel: Hängt es still, bleibt es still. Schwarm: Wer zu nah ist, stößt ab, wer weit weg ist, zieht an.
-assert.ok(swing(0, 0, 0, 0).every((v) => Math.abs(v) < 1e-9));
-const bird = { x: 0, y: 0, vx: 1, vy: 0 };
-const push = (distance) => steer(bird, [{ x: distance, y: 0, vx: 1, vy: 0 }], { apart: 1, align: 1, together: 1 })[0];
-assert.ok(push(5) < 0 && push(50) > 0);
-console.log(`✓ ${ids.length} ids, ${known.size} Einträge, ${content.pictures.length} Bilder, Suche und Regeln in Ordnung`);
+// Schwarm: mit festem Zufall, damit der Test immer gleich läuft.
+let seed = 7;
+const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const [width, height] = [900, 600];
+const flock = createFlock(500, width, height, random);
+const seats = { x: [200, 400, 600], y: [500, 500, 1500], taken: [0, 0, 0], open: [0, 1, 2], scroll: 0 };
+const world = (more) => ({ width, height, seats, threats: [], calm: [], rules: { apart: true, align: true, together: true }, home: { x: 450, y: 250, rx: 250, ry: 150 }, ...more });
+const fly = (steps, more) => { for (let n = 0; n < steps; n += 1) step(flock, world(more)); };
+// Wie einig sind sich Nachbarn über die Richtung? 1 heißt: alle gleich.
+const unity = () => {
+  let sum = 0, pairs = 0;
+  for (let i = 0; i < flock.count; i += 1) for (let k = i * NEAR; k < (i + 1) * NEAR; k += 1) {
+    const o = flock.near[k];
+    if (o < 0) continue;
+    sum += (flock.vx[i] * flock.vx[o] + flock.vy[i] * flock.vy[o]) / (Math.hypot(flock.vx[i], flock.vy[i]) * Math.hypot(flock.vx[o], flock.vy[o]));
+    pairs += 1;
+  }
+  return sum / pairs;
+};
+fly(300);
+assert.ok([...flock.x, ...flock.y].every(Number.isFinite));
+assert.ok(unity() > 0.9, "Nachbarn fliegen nicht in dieselbe Richtung");
+fly(300, { rules: { apart: true, align: false, together: true } });
+assert.ok(unity() < 0.8, "Ohne die Regel müsste die Richtung auseinanderlaufen");
+// Landen: nur auf sichtbaren Plätzen, höchstens ein Vogel je Platz. Der Falke scheucht sie auf.
+land(flock, seats, height, 200);
+fly(400);
+assert.deepEqual(seats.taken, [1, 1, 0]);
+assert.equal(flock.sits.reduce((a, b) => a + b), 2);
+fly(2, { threats: [{ x: 200, y: 490, reach: 150, force: 0.9, startles: true }] });
+assert.deepEqual(seats.taken, [0, 1, 0]);
+console.log(`✓ ${ids.length} ids, ${known.size} Einträge, Suche und Schwarm in Ordnung`);

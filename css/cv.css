@@ -1,16 +1,30 @@
-/* Überschrift links, Inhalt rechts */
-.cv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: clamp(56px, 6vw, 96px) var(--gap); padding: 0 var(--edge); margin-top: clamp(88px, 11vw, 168px); }
-.stations li { display: grid; grid-template-columns: 11em 1.3fr 1fr; gap: 0 24px; padding: 9px 0; }
-.stations :is(time, span), .skills dt, .jobs span { color: var(--soft); }
-.stations b, .jobs b { font-weight: 600; }
-.stations li:first-child, .skills div:first-child, .jobs li:first-child { padding-top: 4px; }
-.skills div, .jobs li { display: grid; grid-template-columns: 11em 1fr; gap: 0 24px; padding: 9px 0; }
-.about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--gap); padding-top: 4px; }
-:is(.stations, .skills, .jobs) { scroll-margin-top: 100px; }
-@media screen and (max-width: 1000px) {
-  .cv { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .cv h2:not(:first-child) { margin-top: 48px; }
-}
-@media screen and (max-width: 700px) {
-  .stations li, .skills div, .jobs li, .about { grid-template-columns: minmax(0, 1fr); }
+.auto, .path, .about, .know { padding: 0 var(--edge); margin-top: var(--air); }
+/* Links Himmel, rechts die Liste, jede Zeile hängt an einer Leitung */
+:is(.auto, .path) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.7fr); gap: clamp(36px, 4vw, 64px) var(--gap); }
+:is(.auto, .path) h2 { grid-column: 1 / -1; }
+:is(.jobs, .stations) li { display: grid; gap: 4px var(--gap); padding: 18px 0 26px; border-top: 1px solid var(--line); }
+.jobs li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.jobs b { font-size: 21px; font-weight: 500; line-height: 27px; }
+.jobs span, .stations :is(time, small) { color: var(--soft); }
+.stations li { grid-template-columns: 10em minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 28px; align-items: baseline; scroll-margin-top: 100px; }
+.stations b { font-size: clamp(21px, 1.7vw, 30px); font-weight: 350; line-height: 1.2; letter-spacing: -0.02em; }
+.stations p span { display: block; }
+.stations small { font-size: 15px; }
+/* Der erste Satz groß, die anderen beiden daneben, dazwischen Himmel */
+.about-text { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gap); }
+.about-sky { height: clamp(180px, 24vw, 380px); }
+.about-lead { grid-column: 1 / -1; max-width: 20em; font-size: clamp(30px, 4.1vw, 68px); font-weight: 300; line-height: 1.14; letter-spacing: -0.032em; text-wrap: balance; }
+.about p:nth-of-type(2) { grid-column: 2; }
+.know { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--gap); align-items: center; }
+.know-sky { grid-column: 1 / -1; height: clamp(100px, 12vw, 200px); }
+.know-flower { aspect-ratio: 1; max-height: 86svh; justify-self: center; width: 100%; }
+.know-text { display: grid; gap: 28px; }
+.know h2 { font-size: clamp(36px, 4vw, 66px); }
+.skills div { padding: 11px 0; }
+.skills dt { font-size: 15px; color: var(--soft); }
+.skills dd { font-size: 18px; line-height: 1.5; }
+@media screen and (max-width: 820px) {
+  .auto, .path, .jobs li, .stations li, .know, .about-text { grid-template-columns: minmax(0, 1fr); }
+  .side-sky { height: 44vw; }
+  .about p:nth-of-type(2) { grid-column: 1; }
 }

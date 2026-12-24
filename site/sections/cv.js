@@ -1,20 +1,39 @@
 import { period } from "../../js/lib/period.js";
 import { html } from "../html.js";
 
-export const cv = ({ profile, stations, skills, automations, projects }) => html`
-  <section class="cv" id="werdegang" aria-labelledby="werdegang-titel">
-    <h2 id="werdegang-titel">Was ich bisher gemacht habe</h2>
-    <ol class="stations">${stations.map((s) => html`
-      <li id="${s.id}"><time>${period(s)}</time><b>${s.title}</b><span>${s.place}</span></li>`)}
-    </ol>
-    <h2 id="kenntnisse">Womit ich arbeite</h2>
-    <dl class="skills">${skills.map(({ group, items }) => html`
-      <div><dt>${group}</dt><dd>${items.map((s) => s.name).join(", ")}</dd></div>`)}
-    </dl>
-    <h2 id="automatisierung">Was schon von allein läuft</h2>
-    <ul class="jobs">${automations.map((job) => html`
-      <li><b>${job.when}</b><p>${job.what} <span>${projects.find((p) => p.id === job.project).title}${job.link ? html`, <a href="${job.link.href}">${job.link.label}</a>` : ""}</span></p></li>`)}
+export const automation = ({ automations, projects }) => html`
+  <section class="auto" id="automatisierung" aria-labelledby="automatisierung-titel">
+    <h2 id="automatisierung-titel" data-calm>Läuft auch, wenn ich schlafe</h2>
+    <div class="side-sky" data-sky></div>
+    <ul class="jobs" data-calm>${automations.map((job) => html`
+      <li data-wire="0.14"><b>${job.when}</b><p>${job.what} <span>${projects.find((p) => p.id === job.project).title}${job.link ? html`, <a href="${job.link.href}">${job.link.label}</a>` : ""}</span></p></li>`)}
     </ul>
-    <h2>Wie ich arbeite</h2>
-    <div class="about">${profile.about.map((text) => html`<p>${text}</p>`)}</div>
+  </section>`;
+
+export const about = ({ profile }) => html`
+  <section class="about" id="ueber" aria-label="Über mich">
+    <div class="about-sky" data-sky></div>
+    <div class="about-text" data-calm>${profile.about.map((text, i) => html`<p class="${i ? "" : "about-lead"}">${text}</p>`)}</div>
+  </section>`;
+
+export const path = ({ stations }) => html`
+  <section class="path" id="werdegang" aria-labelledby="werdegang-titel">
+    <h2 id="werdegang-titel" data-calm>Mein Weg bis hierher</h2>
+    <div class="side-sky" data-sky></div>
+    <ol class="stations" data-calm>${stations.map((s) => html`
+      <li id="${s.id}" data-wire="0.16"><time>${period(s)}</time><b>${s.title}</b><p><span>${s.place}</span> <small>${s.note}</small></p></li>`)}
+    </ol>
+  </section>`;
+
+export const skillList = ({ skills }) => html`
+  <section class="know" id="kenntnisse" aria-labelledby="kenntnisse-titel">
+    <div class="know-sky" data-sky></div>
+    <div class="know-flower" data-calm data-flower></div>
+    <div class="know-text" data-calm>
+      <h2 id="kenntnisse-titel">Womit ich umgehen kann</h2>
+      <dl class="skills">${skills.map(({ group, items }) => html`
+        <div><dt>${group}</dt><dd>${items.map((s) => s.name).join(", ")}</dd></div>`)}
+      </dl>
+      <p class="fine">Die Vögel sitzen hier wie die Kerne einer Sonnenblume: jeder 137,5 Grad weiter als der vorige. Bei genau diesem Winkel bleibt keine Lücke.</p>
+    </div>
   </section>`;

@@ -23,6 +23,8 @@ export default function demo(button) {
     const shot = button.closest(".shot");
     shot.classList.add("running");
     shot.replaceChildren(frame);
+    // Die Demo braucht mehr Platz als das Bild, der Text rutscht darunter. Sie selbst bleibt im Blick.
+    shot.scrollIntoView({ block: "center", behavior: "instant" });
   });
   button.hidden = false;
 }

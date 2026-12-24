@@ -1,19 +1,32 @@
 /* Gedruckt wird ein einseitiger Lebenslauf */
 @media print {
   @page { size: A4; margin: 14mm 15mm; }
-  :root, :root[data-theme] { color-scheme: light; --ground: #fff; --ink: #000; --accent: #000; --edge: 0px; }
+  :root, :root[data-theme] { color-scheme: light; --ground: #fff; --day: none; --ink: #000; --edge: 0px; --soft: #444; }
   body { font-size: 10pt; line-height: 1.4; }
-  .bar, .hero canvas, .hero .words, .code, .picture, .projects, .actions button, .foot, .search, .skip, .contact h2, #automatisierung, .jobs { display: none !important; }
-  .hero h1 { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; padding: 0 !important; font-size: 24pt !important; }
-  .hero-text { display: block; padding: 2mm 0 0; }
-  .who { gap: 1mm; font-size: 10pt; }
-  .cv { display: block; margin: 0; }
-  .cv h2 { margin: 6mm 0 1mm; font-size: 12pt; }
-  .cv :is(.stations li, .skills div) { grid-template-columns: 42mm 1.3fr 1fr; padding: 0.7mm 0 !important; }
-  .cv .skills div { grid-template-columns: 42mm 1fr; }
+  .flock, .bar, .tools, .rules, .projects, .auto, .foot, .search, .skip, .contact h2, .fine, [data-sky], .know-flower, .wires button, .cv-print { display: none !important; }
+  main { display: flex; flex-direction: column; }
+  p { text-wrap: wrap !important; }
+  .about, .contact { order: 1; }
+  .hero { display: block; min-height: 0; padding: 0; }
+  .hero h1 { font-size: 26pt; font-weight: 400; line-height: 1.1; }
+  .hero-text { display: grid; grid-template-columns: 1fr; gap: 1mm; margin: 2mm 0 0; padding: 0; border: 0; }
+  .hero .lead { font-size: 10pt; letter-spacing: 0; }
+  .path, .know, .about { display: block; margin: 0; }
+  .path h2, .know h2 { margin: 6mm 0 1.5mm; font-size: 13pt; font-weight: 600; letter-spacing: 0; }
+  .stations li { grid-template-columns: 42mm 1.2fr 1fr !important; padding: 0.7mm 0; border: 0; }
+  .stations b { font-size: 10pt; font-weight: 600; letter-spacing: 0; }
+  .stations small { display: none; }
+  .know-text { display: block; }
+  .skills div { display: grid; grid-template-columns: 42mm 1fr; padding: 0.7mm 0; }
+  .skills :is(dt, dd) { font-size: 10pt; line-height: 1.4; }
+  .about-text { display: block; margin-top: 6mm; }
+  .about-text p { margin-top: 1mm; font-size: 10pt; font-weight: 400; line-height: 1.45; letter-spacing: 0; max-width: none; }
   .contact { margin: 6mm 0 0; padding: 0; }
-  .mail { margin: 0; font-size: 12pt; letter-spacing: 0; text-decoration: none; }
-  .actions { gap: 1mm 6mm; }
-  .actions a { min-height: 0; padding: 0; border: 0; font-size: 0; }
-  .actions a::after { content: attr(href); font-size: 10pt; font-weight: 400; }
+  .wires { margin: 0; }
+  .wires li { justify-content: start; gap: 4mm; margin: 0; padding: 0; border: 0; font-size: 10pt; letter-spacing: 0; }
+  .wires .mail { font-size: 11pt; font-weight: 600; letter-spacing: 0; }
+  .wires a { min-height: 0; padding: 0; text-decoration: none; }
+  .wires li:nth-child(n + 2) a { font-size: 0; }
+  .wires li:nth-child(n + 2) a::after { content: attr(href); font-size: 10pt; }
+  .wires span { display: none; }
 }

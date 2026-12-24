@@ -1,6 +1,15 @@
-.contact { padding: 0 var(--edge); margin-top: clamp(88px, 11vw, 168px); }
-.mail { display: inline-block; margin: 10px 0 28px -0.03em; font-size: clamp(21px, 4.4vw, 68px); font-weight: 640; line-height: 1.25; letter-spacing: -0.035em; text-decoration-thickness: 0.05em; text-underline-offset: 0.14em; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 88px var(--edge) 28px; color: var(--soft); font-size: 15px; }
+/* Unten ist es Abend, hier landet der Schwarm auf den Leitungen. */
+.contact { padding: 0 var(--edge); margin-top: calc(var(--air) / 2); }
+.contact-sky { height: clamp(220px, 34vw, 520px); }
+.contact h2 { font-size: clamp(56px, 11vw, 200px); font-weight: 250; letter-spacing: -0.05em; }
+.wires { margin-top: clamp(40px, 5vw, 80px); }
+.wires li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 32px; margin-inline: calc(-1 * var(--edge)); padding: 20px var(--edge) 34px; border-top: 1px solid var(--line); font-size: clamp(19px, 1.7vw, 26px); letter-spacing: -0.012em; }
+.wires .mail { font-size: clamp(21px, 3.4vw, 54px); font-weight: 300; line-height: 1.25; letter-spacing: -0.035em; }
+.wires :is(a, button) { min-height: 44px; padding: 6px 0; text-align: left; }
+.wires button { text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.22em; }
+.wires span { font-size: 17px; color: var(--soft); }
+.cv-print:has([hidden]) { display: none !important; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 20px var(--edge) 84px; border-top: 1px solid var(--line); font-size: 15px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-@media screen and (max-width: 700px) { .foot { padding-top: 56px; } .foot :is(a, p) { padding: 10px 0; } }
+@media (hover: hover) and (pointer: fine) { .wires button:hover { text-decoration-color: currentColor; } }
+@media screen and (max-width: 700px) { .foot :is(a, p) { padding: 10px 0; } }
