@@ -3,10 +3,11 @@ import { html } from "../html.js";
 // Bleibt beim Scrollen stehen, unten rechts
 export const tools = () => html`
   <div class="tools" role="group" aria-label="Werkzeuge">
+    <output class="tools-height" data-altitude aria-label="Höhe auf der Karte" title="So hoch bist du gerade"></output>
     <button type="button" data-open-search aria-label="Suchen" title="Suchen (Strg K)" hidden>
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.25"/><path d="m12.5 12.5 4 4"/></svg>
     </button>
-    <button class="tools-pause" type="button" data-pause aria-label="Schwarm anhalten" hidden>
+    <button class="tools-pause" type="button" data-pause aria-label="Bewegung anhalten" hidden>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path class="hold" d="M7 4.5v11M13 4.5v11"/><path class="go" d="M6.5 4.2v11.6l9-5.8z"/></svg>
     </button>
     <button class="tools-theme" type="button" data-theme-toggle aria-label="Dunkles Design" aria-pressed="false" hidden>

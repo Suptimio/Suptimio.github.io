@@ -1,12 +1,12 @@
 export const profile = {
   name: "Lukas Alischer",
-  headline: "Ich studiere Software Engineering in Heilbronn. Am liebsten baue ich Dinge, die anderen Handarbeit abnehmen.",
-  now: "Mein Praxissemester mache ich in der Softwareentwicklung bei Mayer & Ott. Nebenher arbeite ich als Hilfskraft an der Hochschule.",
-  open: "Ich suche eine Stelle als Werkstudent und ein Thema für die Abschlussarbeit, beides gern rund um Automatisierung und Digitalisierung.",
+  headline: "Ich studiere Software Engineering in Heilbronn und baue am liebsten Werkzeuge, die jemandem Arbeit abnehmen.",
+  now: "Gerade bin ich im Praxissemester in der Softwareentwicklung bei Mayer & Ott, nebenbei Hilfskraft an der Hochschule.",
+  open: "Danach suche ich eine Stelle als Werkstudent und ein Thema für die Abschlussarbeit. Am liebsten Automatisierung und Digitalisierung.",
   about: [
-    "Spannend wird ein Projekt für mich, wenn es läuft. Dann merkt man, ob sich der Code auch nach einem Jahr noch ändern lässt.",
-    "Ich entwickle gern im Team. Mit Sprints und User Stories habe ich schon in einer internationalen Gruppe gearbeitet, komplett auf Englisch.",
-    "Wenn der Rechner aus ist, mache ich Musik an, meditiere oder spiele Strategiespiele mit Freunden. Die besten Ideen kommen mir abends, wenn es ruhig wird.",
+    "Interessant wird Code für mich, wenn er läuft und sich ein Jahr später noch ändern lässt.",
+    "Ich arbeite gern im Team. In einer internationalen Gruppe habe ich in Sprints und mit User Stories entwickelt, alles auf Englisch.",
+    "Ist der Rechner aus, läuft Musik, ich meditiere oder spiele mit Freunden Strategiespiele. Gute Ideen kommen mir meistens abends.",
   ],
   email: "lukas.alischer04@gmail.com",
   links: [

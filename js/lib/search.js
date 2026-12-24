@@ -35,7 +35,7 @@ export function createSearch(entries) {
   };
 }
 
-export function entriesFrom({ projects, stations, skills, automations, rules, scenes }, period) {
+export function entriesFrom({ projects, stations, skills, automations, layers }, period) {
   const names = Object.fromEntries([...projects, ...stations].map((x) => [x.id, x.title]));
   return [
     ...projects.map((p) => ({ group: "Projekt", title: p.title, detail: p.lead, keywords: `${p.text} ${p.facts.flat().join(" ")} ${p.keywords}`, target: p.id })),
@@ -44,7 +44,7 @@ export function entriesFrom({ projects, stations, skills, automations, rules, sc
       group: "Kenntnis", title: item.name, detail: item.in ? item.in.map((id) => names[id]).join(", ") : group, keywords: `${group} ${item.keywords ?? ""}`, target: "kenntnisse",
     }))),
     ...automations.map((a) => ({ group: "Automatisierung", title: a.when, detail: a.what, keywords: names[a.project], target: "automatisierung" })),
-    { group: "Hintergrund", title: "Der Schwarm", detail: rules.map((r) => r.title).join(", "), keywords: "Boids Vögel Stare Regeln Simulation Reynolds Algorithmus", target: "schwarm" },
-    ...Object.values(scenes).map((s) => ({ group: "Hintergrund", title: s.title, detail: s.text, keywords: s.keywords, target: s.target })),
+    { group: "Landkarte", title: "Neue Landschaft", detail: "Dieselbe Seite in einem anderen Land", keywords: "Karte Hintergrund Zufall Seed Algorithmus Simulation", target: "karte" },
+    ...layers.map((l) => ({ group: "Landkarte", title: l.title, detail: l.how, keywords: `Karte Hintergrund Algorithmus ${l.keywords}`, target: "karte" })),
   ];
 }

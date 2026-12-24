@@ -1,19 +1,19 @@
 import { html } from "./html.js";
+import { map, mapSection } from "./sections/map.js";
 import { contact, footer } from "./sections/contact.js";
 import { about, automation, path, skillList } from "./sections/cv.js";
 import { header } from "./sections/header.js";
 import { hero } from "./sections/hero.js";
 import { projectList } from "./sections/projects.js";
-import { rules } from "./sections/rules.js";
 import { search } from "./sections/search.js";
 import { tools } from "./sections/tools.js";
 
 // Reihenfolge der Abschnitte. Neuer Abschnitt: Datei in sections/ anlegen, hier eintragen, CSS-Datei in STYLES ergänzen.
-const SECTIONS = [hero, rules, projectList, automation, about, path, skillList, contact];
-export const STYLES = ["base", "header", "hero", "rules", "projects", "cv", "contact", "search", "print"];
+const SECTIONS = [hero, mapSection, projectList, automation, about, path, skillList, contact];
+export const STYLES = ["base", "header", "map", "hero", "projects", "cv", "search", "print"];
 
 const TITLE = "Lukas Alischer, Softwareentwickler aus Heilbronn";
-const DESCRIPTION = "Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, sein Werdegang und ein Schwarm, der hinter allem fliegt.";
+const DESCRIPTION = "Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, sein Werdegang und eine Landkarte, die der Browser selbst zeichnet.";
 const URL = "https://suptimio.github.io/";
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
 
@@ -37,10 +37,10 @@ export const page = ({ modules, icon, ...content }) => html`<!doctype html>
   <meta property="og:url" content="${URL}">
   <meta property="og:title" content="${TITLE}">
   <meta property="og:description" content="${DESCRIPTION}">
-  <meta property="og:image" content="${URL}assets/share.png">
+  <meta property="og:image" content="${URL}assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${icon}" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   ${STYLES.map((name) => html`<link rel="stylesheet" href="css/${name}.css">
   `)}${modules.map((path) => html`<link rel="modulepreload" href="${path}">
   `)}<script src="js/theme.js"></script>
@@ -48,7 +48,7 @@ export const page = ({ modules, icon, ...content }) => html`<!doctype html>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-  <canvas class="flock" id="himmel" aria-hidden="true"></canvas>
+${map()}
 ${header(content)}
   <main id="inhalt">${SECTIONS.map((section) => section(content))}
   </main>

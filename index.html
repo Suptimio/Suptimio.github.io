@@ -9,51 +9,50 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff">
   <title>Lukas Alischer, Softwareentwickler aus Heilbronn</title>
-  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, sein Werdegang und ein Schwarm, der hinter allem fliegt.">
+  <meta name="description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, sein Werdegang und eine Landkarte, die der Browser selbst zeichnet.">
   <link rel="canonical" href="https://suptimio.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://suptimio.github.io/">
   <meta property="og:title" content="Lukas Alischer, Softwareentwickler aus Heilbronn">
-  <meta property="og:description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, sein Werdegang und ein Schwarm, der hinter allem fliegt.">
-  <meta property="og:image" content="https://suptimio.github.io/assets/share.png">
+  <meta property="og:description" content="Lukas Alischer studiert Software Engineering an der Hochschule Heilbronn. Projekte zum Ausprobieren, sein Werdegang und eine Landkarte, die der Browser selbst zeichnet.">
+  <meta property="og:image" content="https://suptimio.github.io/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23161b2b%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M20%207%206%2011l7.5%202.5L16%2021z%22%2F%3E%3Cpath%20d%3D%22m27.500%2017.500-7.500%202%204%201.400%201.300%204.100z%22%20fill%3D%22%23ffb27a%22%2F%3E%3Cpath%20d%3D%22m13%2023-5%201.300%202.700%201%20.9%202.700z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/map.css">
   <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/rules.css">
   <link rel="stylesheet" href="css/projects.css">
   <link rel="stylesheet" href="css/cv.css">
-  <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/search.css">
   <link rel="stylesheet" href="css/print.css">
   <link rel="modulepreload" href="js/lib/distance.js">
-  <link rel="modulepreload" href="js/lib/flock.js">
   <link rel="modulepreload" href="js/lib/ink.js">
   <link rel="modulepreload" href="js/lib/motion.js">
   <link rel="modulepreload" href="js/lib/period.js">
   <link rel="modulepreload" href="js/lib/search.js">
-  <link rel="modulepreload" href="js/lib/string.js">
   <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="js/map/contour.js">
+  <link rel="modulepreload" href="js/map/draw.js">
+  <link rel="modulepreload" href="js/map/land.js">
+  <link rel="modulepreload" href="js/map/life.js">
+  <link rel="modulepreload" href="js/map/noise.js">
+  <link rel="modulepreload" href="js/map/relief.js">
+  <link rel="modulepreload" href="js/map/route.js">
+  <link rel="modulepreload" href="js/map/town.js">
   <link rel="modulepreload" href="js/modules/actions.js">
   <link rel="modulepreload" href="js/modules/demo.js">
+  <link rel="modulepreload" href="js/modules/map.js">
   <link rel="modulepreload" href="js/modules/pause.js">
-  <link rel="modulepreload" href="js/modules/scene.js">
   <link rel="modulepreload" href="js/modules/search.js">
-  <link rel="modulepreload" href="js/modules/sky.js">
   <link rel="modulepreload" href="js/modules/theme.js">
-  <link rel="modulepreload" href="js/scenes/lake.js">
-  <link rel="modulepreload" href="js/scenes/meadow.js">
-  <link rel="modulepreload" href="js/scenes/slime.js">
-  <link rel="modulepreload" href="js/scenes/tree.js">
   <link rel="modulepreload" href="content/automations.js">
   <link rel="modulepreload" href="content/index.js">
+  <link rel="modulepreload" href="content/layers.js">
   <link rel="modulepreload" href="content/profile.js">
   <link rel="modulepreload" href="content/projects.js">
-  <link rel="modulepreload" href="content/rules.js">
-  <link rel="modulepreload" href="content/scenes.js">
   <link rel="modulepreload" href="content/skills.js">
   <link rel="modulepreload" href="content/stations.js">
   <script src="js/theme.js"></script>
@@ -61,10 +60,10 @@
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-  <canvas class="flock" id="himmel" aria-hidden="true"></canvas>
+  <div class="map" id="landkarte" aria-hidden="true"><div class="map-sheet"></div><div class="map-life"></div></div>
 
   <header class="bar">
-    <nav data-calm aria-label="Hauptnavigation">
+    <nav data-flat aria-label="Hauptnavigation">
       <a href="#projekte">Projekte</a>
       <a href="#automatisierung">Automatisierung</a>
       <a href="#werdegang">Werdegang</a>
@@ -73,40 +72,42 @@
   </header>
   <main id="inhalt">
   <section class="hero" id="oben">
-    <div class="hero-sky" data-sky></div>
-    <h1 data-name><span>Lukas</span> <span>Alischer</span></h1>
-    <div class="hero-text" data-wire="0.16">
-      <p class="lead" data-calm>Ich studiere Software Engineering in Heilbronn. Am liebsten baue ich Dinge, die anderen Handarbeit abnehmen.</p>
-      <p data-calm>Mein Praxissemester mache ich in der Softwareentwicklung bei Mayer &amp; Ott. Nebenher arbeite ich als Hilfskraft an der Hochschule.</p>
-      <p data-calm>Ich suche eine Stelle als Werkstudent und ein Thema für die Abschlussarbeit, beides gern rund um Automatisierung und Digitalisierung.</p>
+    <h1><span data-peak>Lukas</span> <span data-peak>Alischer</span></h1>
+    <i class="start" data-stop></i>
+    <div class="hero-text">
+      <p class="lead" data-flat>Ich studiere Software Engineering in Heilbronn und baue am liebsten Werkzeuge, die jemandem Arbeit abnehmen.</p>
+      <p data-flat>Gerade bin ich im Praxissemester in der Softwareentwicklung bei Mayer &amp; Ott, nebenbei Hilfskraft an der Hochschule.</p>
+      <p data-flat>Danach suche ich eine Stelle als Werkstudent und ein Thema für die Abschlussarbeit. Am liebsten Automatisierung und Digitalisierung.</p>
     </div>
   </section>
-  <section class="rules" id="schwarm" aria-labelledby="schwarm-titel">
-    <div class="rules-text" data-calm>
-      <h2 id="schwarm-titel">Diesen Schwarm führt niemand</h2>
-      <p>Hinter der Seite fliegen gerade <span data-count>ein paar Hundert</span> Vögel. Keiner kennt das Ziel. Jeder achtet nur auf die sieben, die ihm am nächsten sind, und hält sich an drei Regeln.</p>
-      <div class="switches">
-        <button type="button" role="switch" aria-checked="true" data-rule="apart" disabled><i></i><b>Abstand halten</b><small>Aus: Sie rücken zu einem dichten Knäuel zusammen.</small></button>
-        <button type="button" role="switch" aria-checked="true" data-rule="align" disabled><i></i><b>In dieselbe Richtung fliegen</b><small>Aus: Aus dem Schwarm wird ein Mückenhaufen.</small></button>
-        <button type="button" role="switch" aria-checked="true" data-rule="together" disabled><i></i><b>Beieinanderbleiben</b><small>Aus: Der Schwarm zerfällt in kleine Gruppen.</small></button>
+  <section class="land" id="karte" aria-labelledby="karte-titel">
+    <div class="land-text" data-flat>
+      <h2 id="karte-titel">Diese Karte hat dein Browser gerade berechnet</h2>
+      <p>Aus einer einzigen Zahl, der <span data-seed>2026</span>, werden Gipfel, Täler und Wälder. Oben liegt Schnee, ganz unten das Meer. Eine andere Zahl ergibt ein anderes Land.</p>
+      <button class="button" type="button" data-reroll hidden>Neue Landschaft</button>
+      <div class="layers">
+        <button type="button" role="switch" aria-checked="true" data-layer="relief" disabled><i></i><b>Sonne und Schatten</b><small>Dein Zeiger ist die Sonne. Hell wird, was sich zu ihr neigt.</small></button>
+        <button type="button" role="switch" aria-checked="true" data-layer="lines" disabled><i></i><b>Höhenlinien</b><small>Alle 40 Meter eine Linie, gefunden mit Marching Squares.</small></button>
+        <button type="button" role="switch" aria-checked="true" data-layer="water" disabled><i></i><b>Fluss</b><small>Sucht sich die tiefsten Täler bis zum Meer.</small></button>
+        <button type="button" role="switch" aria-checked="true" data-layer="trail" disabled><i></i><b>Wanderweg und Bahn</b><small>A* wählt die Strecke mit den wenigsten Höhenmetern.</small></button>
+        <button type="button" role="switch" aria-checked="true" data-layer="forest" disabled><i></i><b>Wald</b><small>Jeder Baum rückt in seinem Feld zufällig zur Seite.</small></button>
+        <button type="button" role="switch" aria-checked="true" data-layer="houses" disabled><i></i><b>Häuser</b><small>Bauland wird geteilt, bis genau ein Haus darauf passt.</small></button>
       </div>
-      <p>So mag ich Software auch: ein paar klare Regeln, und der Rest läuft von allein. Dein Zeiger ist übrigens der Falke.</p>
-      <p class="fine">Die Regeln hat Craig Reynolds 1987 aufgeschrieben. Dass echte Stare auf sechs bis sieben Nachbarn achten, haben Forscher 2008 über Rom gemessen.</p>
     </div>
-    <div class="rules-sky" data-sky></div>
+    <div class="land-view"><i class="spring" data-spring></i><i class="stop-a" data-stop></i><i class="village" data-town></i><i class="stop-b" data-stop></i></div>
   </section>
   <section class="projects" id="projekte" aria-labelledby="projekte-titel">
-    <h2 id="projekte-titel" data-calm>Vier Projekte, alle laufen direkt hier</h2>
+    <h2 id="projekte-titel" data-flat>Vier Projekte liegen am Weg, alle kannst du starten</h2>
 
   <article class="project" id="viewlive" aria-labelledby="viewlive-titel">
-    <div class="project-sky" data-sky></div>
-    <h3 id="viewlive-titel" data-calm>ViewLive</h3>
-    <div class="project-text" data-calm>
+    <div class="project-land"><i data-stop></i><i class="town" data-town></i><i data-stop></i></div>
+    <div class="project-text" data-flat>
+      <h3 id="viewlive-titel">ViewLive</h3>
       <p class="lead">Markdown schreiben, ohne Sternchen und Rauten zu sehen.</p>
       <p>Normalerweise steht in VS Code links der Quelltext und rechts die Vorschau. ViewLive behält nur die Vorschau, und du schreibst direkt hinein, auch in Tabellen, Formeln und Code. Gespeichert wird weiter reines Markdown, Git merkt also keinen Unterschied. Fertige Dokumente gibt es als PDF.</p>
       <p class="links"><a href="https://github.com/Suptimio/ViewLive">Quellcode</a><a href="demos/viewlive/index.html" target="_blank" rel="noopener">Im eigenen Tab</a></p>
     </div>
-    <div class="shots" data-calm data-count-shots="3">
+    <div class="shots" data-flat data-count-shots="3">
   <div class="shot" data-shape="wide">
     <img class="on-light" src="assets/viewlive-light.webp" width="1920" height="1200" alt="ViewLive mit einem geöffneten Dokument: Überschriften, ein Zitat und eine Tabelle, fertig formatiert." draggable="false" loading="lazy"><img class="on-dark" src="assets/viewlive-dark.webp" width="1920" height="1200" alt="ViewLive mit einem geöffneten Dokument: Überschriften, ein Zitat und eine Tabelle, fertig formatiert." draggable="false" loading="lazy">
     <button class="button" type="button" data-demo="viewlive" hidden>Editor starten</button>
@@ -119,7 +120,7 @@
     <img class="" src="assets/viewlive-mathe.webp" width="1920" height="1200" alt="Dasselbe Dokument im dunklen Design mit Formel, farbigem Code und Aufgabenliste." draggable="false" loading="lazy">
 
   </div></div>
-    <div class="project-facts" data-calm>
+    <div class="project-facts" data-flat>
       <dl><div><dt>Rolle</dt><dd>Allein entwickelt</dd></div><div><dt>Technik</dt><dd>TypeScript, Tree-sitter als WebAssembly, KaTeX, Vite, esbuild</dd></div><div><dt>Prüfung</dt><dd>Typen, Lint und Tests in einer echten VS-Code-Instanz</dd></div></dl>
 
       <h4>Letzte Commits</h4>
@@ -128,14 +129,14 @@
     </div>
   </article>
   <article class="project" id="kite" aria-labelledby="kite-titel">
-    <div class="project-sky" data-sky></div>
-    <h3 id="kite-titel" data-calm>KITE</h3>
-    <div class="project-text" data-calm>
+    <div class="project-land"><i data-stop></i><i class="town" data-town></i><i data-stop></i></div>
+    <div class="project-text" data-flat>
+      <h3 id="kite-titel">KITE</h3>
       <p class="lead">Unfaire Gespräche üben, bevor sie wirklich stattfinden.</p>
       <p>Gründerinnen spielen Gespräche mit der Bank, der Presse oder den eigenen Eltern durch. Sie wählen Antworten, lernen diskriminierende Muster zu erkennen und bekommen am Schluss eine Auswertung. Die App gab es schon in Unity, im Software-Engineering-Labor haben wir sie fürs Web von Grund auf neu gebaut.</p>
       <p class="links"><a href="https://kite-app.de">Offizielle App</a><a href="https://www.hs-heilbronn.de/de/kite-II">Forschungsprojekt</a><a href="demos/kite/index.html" target="_blank" rel="noopener">Im eigenen Tab</a></p>
     </div>
-    <div class="shots" data-calm data-count-shots="3">
+    <div class="shots" data-flat data-count-shots="3">
   <div class="shot" data-shape="phone">
     <img class="" src="assets/kite.webp" width="780" height="1560" alt="KITE auf dem Handy: Eine gezeichnete Figur begrüßt dich, darüber stehen drei Antworten zur Auswahl." draggable="false" loading="lazy">
     <button class="button" type="button" data-demo="kite" hidden>App starten</button>
@@ -148,21 +149,21 @@
     <img class="" src="assets/kite-wissen.webp" width="780" height="1560" alt="Der Bereich Wissen erklärt Biases im Gründungsprozess, mit Suche und aufklappbaren Themen." draggable="false" loading="lazy">
 
   </div></div>
-    <div class="project-facts" data-calm>
+    <div class="project-facts" data-flat>
       <dl><div><dt>Rolle</dt><dd>Teil eines internationalen, englischsprachigen Scrum-Teams, Sommersemester 2026</dd></div><div><dt>Technik</dt><dd>Web Components ohne Framework, eigener Router, Engine für Szenen aus JSON</dd></div><div><dt>Prüfung</dt><dd>GitLab CI testet jeden Push und veröffentlicht den Hauptzweig</dd></div></dl>
 
       <p class="fine">KITE ist ein Forschungsprojekt der Hochschule Heilbronn, hier läuft unser Stand aus dem Labor. Inhalte: Hochschule Heilbronn, Lab for Social Informatics, <a href="demos/kite/NOTICE.txt">CC BY-SA 4.0</a>.</p>
     </div>
   </article>
   <article class="project" id="blackout" aria-labelledby="blackout-titel">
-    <div class="project-sky" data-sky></div>
-    <h3 id="blackout-titel" data-calm>Blackout</h3>
-    <div class="project-text" data-calm>
+    <div class="project-land"><i data-stop></i><i class="town" data-town></i><i data-stop></i></div>
+    <div class="project-text" data-flat>
+      <h3 id="blackout-titel">Blackout</h3>
       <p class="lead">Ein Sonnensturm hat das Internet ausgeschaltet. Du bist ein Datenpaket und machst es wieder an.</p>
       <p>Der Cyberspace ist eine Stadt ohne Strom, und jeder Stadtteil hat sein eigenes Problem: Hebel am Generator, die Binärzahlen sind, ein verschlüsseltes Archiv, ein Netz mit ausgefallenen Knoten. Vorwissen brauchst du keines. Eine Runde dauert 30 bis 45 Minuten, ab etwa 12 Jahren, allein oder zu viert.</p>
       <p class="links"><a href="demos/blackout/material/anleitung.html" target="_blank" rel="noopener">Anleitung</a><a href="demos/blackout/material/blackout-zwischenpraesentation.pdf" target="_blank" rel="noopener">Präsentation (PDF)</a><a href="demos/blackout/index.html" target="_blank" rel="noopener">Im eigenen Tab</a></p>
     </div>
-    <div class="shots" data-calm data-count-shots="2">
+    <div class="shots" data-flat data-count-shots="2">
   <div class="shot" data-shape="wide">
     <img class="" src="assets/blackout.webp" width="1920" height="1200" alt="Startbildschirm von Blackout: der Titel in Leuchtschrift vor einer dunklen Stadt." draggable="false" loading="lazy">
     <button class="button" type="button" data-demo="blackout" hidden>Spiel starten</button>
@@ -171,66 +172,60 @@
     <img class="" src="assets/blackout-karte.webp" width="1920" height="1200" alt="Die Netzkarte im Spiel mit sechs Sektoren, rechts erklärt die Systemroutine ARIA den nächsten Schritt." draggable="false" loading="lazy">
 
   </div></div>
-    <div class="project-facts" data-calm>
+    <div class="project-facts" data-flat>
       <dl><div><dt>Rolle</dt><dd>Zu zweit mit Kevin Ganske, Kurs „MINT-Spiele entwickeln“, Wintersemester 2026/27</dd></div><div><dt>Technik</dt><dd>JavaScript, SVG und Canvas, Klang über Web Audio</dd></div><div><dt>Algorithmik</dt><dd>Dijkstra prüft, ob dein Weg durchs Netz der schnellste ist</dd></div></dl>
 
     </div>
   </article>
   <article class="project" id="website" aria-labelledby="website-titel">
-    <div class="project-sky" data-sky></div>
-    <h3 id="website-titel" data-calm>Diese Website</h3>
-    <div class="project-text" data-calm>
+    <div class="project-land"><i data-stop></i><i class="town" data-town></i><i data-stop></i></div>
+    <div class="project-text" data-flat>
+      <h3 id="website-titel">Diese Website</h3>
       <p class="lead">Man kann sie in sich selbst öffnen. Und darin noch einmal.</p>
-      <p>Projekte, Werdegang, Suche und der Lebenslauf zum Drucken kommen aus denselben kleinen Dateien. Ändere ich dort eine Zeile, stimmt sie überall. Es gibt kein Framework und keine Pakete, auch der Schwarm ist selbst geschrieben.</p>
+      <p>Projekte, Werdegang, Suche und der Lebenslauf zum Drucken kommen aus denselben kleinen Dateien. Ändere ich dort eine Zeile, stimmt sie überall. Es gibt kein Framework und keine Pakete, auch die Landkarte dahinter ist selbst geschrieben.</p>
       <p class="links"><a href="https://github.com/Suptimio/Suptimio.github.io">Quellcode</a></p>
     </div>
-    <div class="shots" data-calm data-count-shots="1">
+    <div class="shots" data-flat data-count-shots="1">
   <div class="shot" data-shape="wide">
     <img class="on-light" src="assets/website-light.webp" width="1920" height="1200" alt="Diese Website, wie du sie gerade vor dir hast, noch einmal in klein." draggable="false" loading="lazy"><img class="on-dark" src="assets/website-dark.webp" width="1920" height="1200" alt="Diese Website, wie du sie gerade vor dir hast, noch einmal in klein." draggable="false" loading="lazy">
     <button class="button" type="button" data-demo="website" hidden>Website in der Website öffnen</button>
   </div></div>
-    <div class="project-facts" data-calm>
-      <dl><div><dt>Rolle</dt><dd>Eigenes Projekt, gebaut mit KI-Agenten</dd></div><div><dt>Technik</dt><dd>JavaScript-Module, Canvas, View Transitions, Node.js</dd></div><div><dt>Prüfung</dt><dd>Ein Test baut die Seite und prüft Verweise, Suche und die Regeln des Schwarms</dd></div></dl>
+    <div class="project-facts" data-flat>
+      <dl><div><dt>Rolle</dt><dd>Eigenes Projekt, gebaut mit KI-Agenten</dd></div><div><dt>Technik</dt><dd>JavaScript-Module, Canvas, View Transitions, Node.js</dd></div><div><dt>Prüfung</dt><dd>Ein Test baut die Seite und prüft Verweise, Suche und das Gelände der Karte</dd></div></dl>
 
     </div>
   </article>
   </section>
   <section class="auto" id="automatisierung" aria-labelledby="automatisierung-titel">
-    <h2 id="automatisierung-titel" data-calm>Läuft auch, wenn ich schlafe</h2>
-    <canvas class="scene" data-scene="slime" aria-hidden="true"></canvas>
-    <div class="side-sky" data-sky="away"></div>
-    <ul class="jobs" data-calm>
-      <li data-wire="0.14"><b>Alle drei Stunden</b><p>Eine GitHub Action holt meine neuesten Commits, baut diese Website und veröffentlicht sie. <span>Diese Website, <a href="https://github.com/Suptimio/Suptimio.github.io/blob/main/.github/workflows/pages.yml">Workflow ansehen</a></span></p></li>
-      <li data-wire="0.14"><b>Bei jedem Push</b><p>GitLab CI lässt die Tests laufen und veröffentlicht den Hauptzweig. <span>KITE</span></p></li>
-      <li data-wire="0.14"><b>Auf einen Befehl</b><p>Editor und Erweiterung werden gebaut, Typen und Stil geprüft. Die Tests laufen in einer echten VS-Code-Instanz. <span>ViewLive</span></p></li>
-      <li data-wire="0.14"><b>Auf einen Befehl</b><p>Ein Skript öffnet die Projekte in einem unsichtbaren Browser und fotografiert die Bilder für diese Seite. <span>Diese Website</span></p></li>
+    <h2 id="automatisierung-titel" data-flat>Fährt nach Fahrplan, auch nachts</h2>
+    <div class="rail" data-rail><i data-stop></i></div>
+    <ul class="jobs" data-flat>
+      <li><b>Alle drei Stunden</b><p>Eine GitHub Action holt meine neuesten Commits, baut diese Website und veröffentlicht sie. <span>Diese Website, <a href="https://github.com/Suptimio/Suptimio.github.io/blob/main/.github/workflows/pages.yml">Workflow ansehen</a></span></p></li>
+      <li><b>Bei jedem Push</b><p>GitLab CI lässt die Tests laufen und veröffentlicht den Hauptzweig. <span>KITE</span></p></li>
+      <li><b>Auf einen Befehl</b><p>Editor und Erweiterung werden gebaut, Typen und Stil geprüft. Die Tests laufen in einer echten VS-Code-Instanz. <span>ViewLive</span></p></li>
+      <li><b>Auf einen Befehl</b><p>Ein Skript öffnet die Projekte in einem unsichtbaren Browser und fotografiert die Bilder für diese Seite. <span>Diese Website</span></p></li>
     </ul>
-    <p class="fine" data-calm>Dahinter sucht ein Schleimpilz kurze Wege zwischen den dicken Punkten. Jeder kleine Punkt folgt nur der stärksten Spur. 2010 hat ein echter Schleimpilz so fast das Bahnnetz von Tokio nachgebaut.</p>
   </section>
   <section class="about" id="ueber" aria-label="Über mich">
-    <div class="about-sky" data-sky></div>
-    <div class="about-text" data-calm><p class="about-lead">Spannend wird ein Projekt für mich, wenn es läuft. Dann merkt man, ob sich der Code auch nach einem Jahr noch ändern lässt.</p><p class="">Ich entwickle gern im Team. Mit Sprints und User Stories habe ich schon in einer internationalen Gruppe gearbeitet, komplett auf Englisch.</p><p class="">Wenn der Rechner aus ist, mache ich Musik an, meditiere oder spiele Strategiespiele mit Freunden. Die besten Ideen kommen mir abends, wenn es ruhig wird.</p></div>
-    <div class="lake" data-sky="away"><canvas class="scene" data-scene="lake" aria-hidden="true"></canvas></div>
-    <p class="fine" data-calm>Fahr mal durchs Wasser. Jede Stelle wird nur von ihren Nachbarn gezogen, daraus entstehen die Wellen.</p>
+    <i class="stop-c" data-stop></i>
+    <div class="about-text" data-flat><p class="about-lead">Interessant wird Code für mich, wenn er läuft und sich ein Jahr später noch ändern lässt.</p><p class="">Ich arbeite gern im Team. In einer internationalen Gruppe habe ich in Sprints und mit User Stories entwickelt, alles auf Englisch.</p><p class="">Ist der Rechner aus, läuft Musik, ich meditiere oder spiele mit Freunden Strategiespiele. Gute Ideen kommen mir meistens abends.</p></div>
+    <i class="stop-d" data-stop></i>
   </section>
   <section class="path" id="werdegang" aria-labelledby="werdegang-titel">
-    <h2 id="werdegang-titel" data-calm>Mein Weg bis hierher</h2>
-    <div class="side-sky tree" data-sky="away"><canvas class="scene" data-scene="tree" aria-hidden="true"></canvas></div>
-    <ol class="stations" data-calm>
-      <li id="praxissemester" data-wire="0.16"><time>seit 08/2026</time><b>Praktikum Softwareentwicklung</b><p><span>Mayer &amp; Ott</span> <small>Mein Praxissemester im Studium.</small></p></li>
-      <li id="hiwi" data-wire="0.16"><time>seit 08/2025</time><b>Wissenschaftliche Hilfskraft</b><p><span>Hochschule Heilbronn</span> <small>Am TechCampus, neben dem Studium.</small></p></li>
-      <li id="nachhilfe" data-wire="0.16"><time>05/2025 bis 06/2025</time><b>Nachhilfe in Scratch und Java</b><p><span>Sputnik e. V.</span> <small>Für Kinder und Jugendliche.</small></p></li>
-      <li id="mentoring" data-wire="0.16"><time>03/2025 bis 08/2025</time><b>Mentoring für Studierende</b><p><span>Hochschule Heilbronn</span> <small>Betreuung am TechCampus.</small></p></li>
-      <li id="studium" data-wire="0.16"><time>seit 09/2024</time><b>Software Engineering, B. Sc.</b><p><span>Hochschule Heilbronn</span> <small>Gerade im Praxissemester.</small></p></li>
-      <li id="abitur" data-wire="0.16"><time>2015 bis 2023</time><b>Abitur</b><p><span>Justinus-Kerner-Gymnasium</span> <small>Mit Latinum.</small></p></li>
+    <h2 id="werdegang-titel" data-flat>Der Weg bis hierher</h2>
+    <ol class="stations">
+      <li id="praxissemester"><i data-stop></i><div data-flat><time>seit 08/2026</time><b>Praktikum Softwareentwicklung</b><p>Mayer &amp; Ott. <small>Mein Praxissemester im Studium.</small></p></div></li>
+      <li id="hiwi"><i data-stop></i><div data-flat><time>seit 08/2025</time><b>Wissenschaftliche Hilfskraft</b><p>Hochschule Heilbronn. <small>Am TechCampus, neben dem Studium.</small></p></div></li>
+      <li id="nachhilfe"><i data-stop></i><div data-flat><time>05/2025 bis 06/2025</time><b>Nachhilfe in Scratch und Java</b><p>Sputnik e. V. <small>Für Kinder und Jugendliche.</small></p></div></li>
+      <li id="mentoring"><i data-stop></i><div data-flat><time>03/2025 bis 08/2025</time><b>Mentoring für Studierende</b><p>Hochschule Heilbronn. <small>Betreuung am TechCampus.</small></p></div></li>
+      <li id="studium"><i data-stop></i><div data-flat><time>seit 09/2024</time><b>Software Engineering, B. Sc.</b><p>Hochschule Heilbronn. <small>Gerade im Praxissemester.</small></p></div></li>
+      <li id="abitur"><i data-stop></i><div data-flat><time>2015 bis 2023</time><b>Abitur</b><p>Justinus-Kerner-Gymnasium. <small>Mit Latinum.</small></p></div></li>
     </ol>
-    <p class="fine" data-calm>Jeder Ast wächst zum nächsten freien Licht. Die Blätter sind Vögel, also Vorsicht mit dem Zeiger.</p>
   </section>
   <section class="know" id="kenntnisse" aria-labelledby="kenntnisse-titel">
-    <div class="know-sky" data-sky></div>
-    <div class="know-flower" data-calm data-flower></div>
-    <div class="know-text" data-calm>
-      <h2 id="kenntnisse-titel">Womit ich umgehen kann</h2>
+    <i class="stop-e" data-stop></i>
+    <div class="know-text" data-flat>
+      <h2 id="kenntnisse-titel">Im Rucksack</h2>
       <dl class="skills">
         <div><dt>Sprachen</dt><dd>Java, JavaScript, TypeScript, HTML &amp; CSS, Python, SQL, MATLAB</dd></div>
         <div><dt>Frameworks und Web</dt><dd>React, React Native, Expo, StyleX, Tailwind CSS, Web Components, JavaFX, JUnit, VS Code API, Canvas, Web Audio, WebGL, WebAssembly</dd></div>
@@ -238,40 +233,41 @@
         <div><dt>Arbeitsweise</dt><dd>Scrum, TDD, OOP, MVVM, Softwarearchitektur, Clean Code, UML &amp; C4, REST &amp; GraphQL, Testing, Algorithmen, Open-Source-Lizenzen</dd></div>
         <div><dt>Gesprochen</dt><dd>Deutsch, Englisch (C1), Rumänisch (B1), Latinum</dd></div>
       </dl>
-      <p class="fine">Die Vögel sitzen hier wie die Kerne einer Sonnenblume: jeder 137,5 Grad weiter als der vorige. Bei genau diesem Winkel bleibt keine Lücke.</p>
     </div>
   </section>
   <section class="contact" id="kontakt" aria-labelledby="kontakt-titel">
-    <div class="contact-sky" data-sky></div>
-    <h2 id="kontakt-titel" data-calm>Schreib mir</h2>
-    <ul class="wires" data-calm>
-      <li data-wire="0.75"><a class="mail" href="mailto:lukas.alischer04@gmail.com">lukas.alischer04<wbr>@gmail.com</a> <button type="button" data-copy="lukas.alischer04@gmail.com" hidden>Adresse kopieren</button></li>
-      <li data-wire="0.6"><a href="https://github.com/Suptimio">GitHub</a> <span>Suptimio</span></li>
-      <li data-wire="0.6"><a href="https://www.linkedin.com/in/Lukas-Alischer">LinkedIn</a> <span>Lukas-Alischer</span></li>
-      <li class="cv-print" data-wire="0.5"><button type="button" data-print hidden>Lebenslauf drucken</button> <span>Eine Seite, auch als PDF</span></li>
-    </ul>
-    <p class="fine" data-calm>Alle Linien auf dieser Seite sind Saiten. Fahr darüber oder tipp sie an.</p>
+    <i class="harbour" data-town></i>
+    <i class="stop-f" data-stop></i>
+    <div class="sea" data-coast>
+      <div class="contact-text" data-flat>
+        <h2 id="kontakt-titel">Schreib mir</h2>
+        <p><a class="mail" href="mailto:lukas.alischer04@gmail.com">lukas.alischer04<wbr>@gmail.com</a></p>
+        <p class="ways">
+          <button type="button" data-copy="lukas.alischer04@gmail.com" hidden>Adresse kopieren</button>
+          <a href="https://github.com/Suptimio">GitHub</a>
+          <a href="https://www.linkedin.com/in/Lukas-Alischer">LinkedIn</a>
+          <button type="button" data-print hidden>Lebenslauf drucken</button>
+        </p>
+      </div>
+    </div>
   </section>
   </main>
 
-  <footer class="foot" data-wire="0.4">
-    <p data-calm>© 2026 Lukas Alischer</p>
-    <nav data-calm aria-label="Rechtliches">
+  <footer class="foot" data-flat>
+    <p>© 2026 Lukas Alischer</p>
+    <nav aria-label="Rechtliches">
       <a href="https://github.com/Suptimio/Suptimio.github.io">Code dieser Seite</a>
       <a href="datenschutz.html">Datenschutz</a>
       <a href="datenschutz.html#lizenzen">Lizenzen und Quellen</a>
     </nav>
   </footer>
-  <div class="meadow" id="wiese" data-sky="away">
-    <canvas class="scene" data-scene="meadow" aria-hidden="true"></canvas>
-    <p class="fine" data-calm>Die Glühwürmchen blinken erst durcheinander. Jedes achtet nur auf die in seiner Nähe, und nach einer Weile blinken alle gemeinsam.</p>
-  </div>
 
   <div class="tools" role="group" aria-label="Werkzeuge">
+    <output class="tools-height" data-altitude aria-label="Höhe auf der Karte" title="So hoch bist du gerade"></output>
     <button type="button" data-open-search aria-label="Suchen" title="Suchen (Strg K)" hidden>
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.25"/><path d="m12.5 12.5 4 4"/></svg>
     </button>
-    <button class="tools-pause" type="button" data-pause aria-label="Schwarm anhalten" hidden>
+    <button class="tools-pause" type="button" data-pause aria-label="Bewegung anhalten" hidden>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path class="hold" d="M7 4.5v11M13 4.5v11"/><path class="go" d="M6.5 4.2v11.6l9-5.8z"/></svg>
     </button>
     <button class="tools-theme" type="button" data-theme-toggle aria-label="Dunkles Design" aria-pressed="false" hidden>

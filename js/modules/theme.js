@@ -4,18 +4,20 @@ import { still } from "../lib/motion.js";
 const root = document.documentElement;
 const DURATION = 1100;
 
-// Andere Module können den Wechsel auslösen oder auf "themechange" reagieren.
-export function toggleTheme(x = innerWidth / 2, y = innerHeight / 2) {
-  const swap = () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* gilt dann nur für diesen Besuch */ }
-    dispatchEvent(new Event("themechange"));
-  };
+// Ändert die Seite mit swap und legt das Neue als Tintenfleck ab der Stelle x, y frei.
+export function reveal(x, y, swap) {
   if (!document.startViewTransition || still.matches) return swap();
   document.startViewTransition(swap).ready.then(() => {
     root.animate(inkFrames(x, y, innerWidth, innerHeight), { duration: DURATION, pseudoElement: "::view-transition-new(root)" });
-  }).catch(() => { /* übersprungen, das neue Design steht trotzdem */ });
+  }).catch(() => { /* übersprungen, das Neue steht trotzdem */ });
 }
+
+// Andere Module können den Wechsel auslösen oder auf "themechange" reagieren.
+export const toggleTheme = (x = innerWidth / 2, y = innerHeight / 2) => reveal(x, y, () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch { /* gilt dann nur für diesen Besuch */ }
+  dispatchEvent(new Event("themechange"));
+});
 
 export default function theme(button) {
   const paint = () => {

@@ -80,12 +80,12 @@ export const projects = [
     id: "website",
     title: "Diese Website",
     lead: "Man kann sie in sich selbst öffnen. Und darin noch einmal.",
-    text: "Projekte, Werdegang, Suche und der Lebenslauf zum Drucken kommen aus denselben kleinen Dateien. Ändere ich dort eine Zeile, stimmt sie überall. Es gibt kein Framework und keine Pakete, auch der Schwarm ist selbst geschrieben.",
+    text: "Projekte, Werdegang, Suche und der Lebenslauf zum Drucken kommen aus denselben kleinen Dateien. Ändere ich dort eine Zeile, stimmt sie überall. Es gibt kein Framework und keine Pakete, auch die Landkarte dahinter ist selbst geschrieben.",
     from: "2026-12",
     facts: [
       ["Rolle", "Eigenes Projekt, gebaut mit KI-Agenten"],
       ["Technik", "JavaScript-Module, Canvas, View Transitions, Node.js"],
-      ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Suche und die Regeln des Schwarms"],
+      ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Suche und das Gelände der Karte"],
     ],
     demo: { label: "Website in der Website öffnen", src: "index.html", sandbox: `${POPUPS} allow-modals`, allow: "clipboard-write", nested: true },
     shots: [

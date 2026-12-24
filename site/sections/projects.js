@@ -18,15 +18,15 @@ const commits = (list) => html`
 
 const project = (recent) => (p) => html`
   <article class="project" id="${p.id}" aria-labelledby="${p.id}-titel">
-    <div class="project-sky" data-sky></div>
-    <h3 id="${p.id}-titel" data-calm>${p.title}</h3>
-    <div class="project-text" data-calm>
+    <div class="project-land"><i data-stop></i><i class="town" data-town></i><i data-stop></i></div>
+    <div class="project-text" data-flat>
+      <h3 id="${p.id}-titel">${p.title}</h3>
       <p class="lead">${p.lead}</p>
       <p>${p.text}</p>
       <p class="links">${p.links.map(link)}</p>
     </div>
-    <div class="shots" data-calm data-count-shots="${p.shots.length}">${p.shots.map(shot(p))}</div>
-    <div class="project-facts" data-calm>
+    <div class="shots" data-flat data-count-shots="${p.shots.length}">${p.shots.map(shot(p))}</div>
+    <div class="project-facts" data-flat>
       <dl>${p.facts.map(([term, value]) => html`<div><dt>${term}</dt><dd>${value}</dd></div>`)}</dl>
       ${recent[p.repo] ? commits(recent[p.repo]) : ""}
       ${p.note ? html`<p class="fine">${p.note.text} <a href="${p.note.link.href}">${p.note.link.label}</a>.</p>` : ""}
@@ -35,6 +35,6 @@ const project = (recent) => (p) => html`
 
 export const projectList = ({ projects, recent }) => html`
   <section class="projects" id="projekte" aria-labelledby="projekte-titel">
-    <h2 id="projekte-titel" data-calm>Vier Projekte, alle laufen direkt hier</h2>
+    <h2 id="projekte-titel" data-flat>Vier Projekte liegen am Weg, alle kannst du starten</h2>
     ${projects.map(project(recent))}
   </section>`;

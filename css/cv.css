@@ -1,40 +1,47 @@
 .auto, .path, .about, .know { padding: 0 var(--edge); margin-top: var(--air); }
-/* Links Himmel, rechts die Liste, jede Zeile hängt an einer Leitung */
-:is(.auto, .path) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.7fr); gap: clamp(36px, 4vw, 64px) var(--gap); }
-:is(.auto, .path) h2 { grid-column: 1 / -1; }
-:is(.auto, .path) > .fine { grid-column: 2; max-width: 38em; }
-.auto { position: relative; }
-.auto .scene { inset: calc(var(--air) * -0.45) 0; height: calc(100% + var(--air) * 0.9); }
-.tree { position: relative; }
-.tree .scene { inset: -20px 0 0 calc(var(--edge) * -0.8); width: calc(100% + var(--edge) * 0.8 + var(--gap) * 0.7); height: calc(100% + 20px); }
-:is(.jobs, .stations) li { display: grid; gap: 4px var(--gap); padding: 18px 0 26px; border-top: 1px solid var(--line); }
-.jobs li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-.jobs b { font-size: 21px; font-weight: 500; line-height: 27px; }
+/* Zwischen Überschrift und Fahrplan fährt der Zug quer über die Seite. */
+.rail { height: clamp(240px, 26vw, 440px); margin: 0 calc(-1 * var(--edge)); display: grid; place-items: end center; padding-bottom: 24px; }
+.jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 36px var(--gap); }
+.jobs b { display: block; margin-bottom: 6px; font-size: 22px; font-weight: 640; font-stretch: 112%; letter-spacing: -0.015em; }
 .jobs span, .stations :is(time, small) { color: var(--soft); }
-.stations li { grid-template-columns: 10em minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 28px; align-items: baseline; scroll-margin-top: 100px; }
-.stations b { font-size: clamp(21px, 1.7vw, 30px); font-weight: 350; line-height: 1.2; letter-spacing: -0.02em; }
-.stations p span { display: block; }
-.stations small { font-size: 15px; }
-.lake { position: relative; height: clamp(190px, 25vw, 420px); margin: clamp(28px, 4vw, 64px) calc(-1 * var(--edge)) 20px; }
-.about > .fine { max-width: 38em; }
-/* Der erste Satz groß, die anderen beiden daneben, dazwischen Himmel */
-.about-text { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gap); }
-.about-sky { height: clamp(180px, 24vw, 380px); }
-.about-lead { grid-column: 1 / -1; max-width: 20em; font-size: clamp(30px, 4.1vw, 68px); font-weight: 300; line-height: 1.14; letter-spacing: -0.032em; text-wrap: balance; }
-.about p:nth-of-type(2) { grid-column: 2; }
-.know { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--gap); align-items: center; }
-.know-sky { grid-column: 1 / -1; height: clamp(100px, 12vw, 200px); }
-.know-flower { aspect-ratio: 1; max-height: 86svh; justify-self: center; width: 100%; }
-.know-text { display: grid; gap: 28px; }
-.know h2 { font-size: clamp(36px, 4vw, 66px); }
-.skills div { padding: 11px 0; }
+.about { position: relative; }
+.stop-c { position: absolute; left: 22%; top: calc(var(--air) * -0.45); }
+.stop-d { position: absolute; right: 16%; bottom: calc(var(--air) * -0.35); }
+.about-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); max-width: 1080px; margin-left: auto; }
+.about-lead { grid-column: 1 / -1; font-size: clamp(28px, 3.5vw, 60px); font-weight: 640; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.028em; text-wrap: balance; }
+/* Jede Station ist ein Halt am Weg, abwechselnd weiter links und rechts. */
+.stations { display: grid; gap: clamp(44px, 5vw, 84px); margin: 56px 0 0 40%; }
+.stations li { position: relative; scroll-margin-top: 120px; }
+.stations [data-stop] { position: absolute; top: 40px; left: -46%; }
+.stations li:nth-child(even) [data-stop] { left: -16%; }
+.stations div { width: fit-content; display: grid; gap: 4px; justify-items: start; }
+.stations b { hyphens: auto; overflow-wrap: anywhere; font-size: clamp(22px, 2vw, 34px); font-weight: 640; font-stretch: 112%; line-height: 1.15; letter-spacing: -0.02em; }
+.stations small { font-size: inherit; }
+.know { position: relative; }
+.stop-e { position: absolute; right: 13%; top: 34%; }
+.know-text { display: grid; gap: 32px; max-width: 64%; }
+.skills div { padding: 10px 0; }
 .skills dt { font-size: 15px; color: var(--soft); }
-.skills dd { font-size: 18px; line-height: 1.5; }
+.skills dd { font-size: clamp(18px, 1.4vw, 22px); line-height: 1.45; }
+/* Hafen, Strand, Meer */
+.contact { position: relative; margin-top: calc(var(--air) * 0.7); }
+.harbour { width: 46%; height: clamp(220px, 24vw, 400px); margin-left: 44%; }
+.stop-f { position: absolute; left: 60%; top: clamp(120px, 14vw, 230px); }
+.sea { min-height: 96svh; display: grid; align-content: center; padding: clamp(200px, 24vw, 380px) var(--edge) 120px; }
+.contact-text { display: grid; gap: 20px; justify-items: start; justify-self: start; }
+.contact h2 { font-size: clamp(46px, 9.6vw, 180px); font-weight: 800; font-stretch: 125%; letter-spacing: -0.045em; }
+.mail { font-size: clamp(22px, 3.2vw, 52px); font-weight: 560; letter-spacing: -0.025em; }
+.ways { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+.ways :is(a, button) { min-height: 44px; padding: 8px 0; text-align: left; text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.22em; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 20px var(--edge) 88px; font-size: 15px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+@media (hover: hover) and (pointer: fine) { .ways :is(a, button):hover { text-decoration-color: currentColor; } }
 @media screen and (max-width: 820px) {
-  .auto, .path, .jobs li, .stations li, .know, .about-text { grid-template-columns: minmax(0, 1fr); }
-  .side-sky { height: 44vw; }
-  .side-sky.tree { height: 96vw; }
-  .tree .scene { inset: -40px 0 0; width: 100%; height: calc(100% + 40px); }
-  :is(.auto, .path) > .fine { grid-column: 1; }
-  .about p:nth-of-type(2) { grid-column: 1; }
+  .about-text { grid-template-columns: minmax(0, 1fr); }
+  .stations { margin-left: 74px; }
+  .stations [data-stop] { left: -52px; top: 34px; }
+  .stations li:nth-child(even) [data-stop] { left: -34px; }
+  .know-text { max-width: none; }
+  .stop-e { top: calc(var(--air) * -0.4); }
 }
+@media screen and (max-width: 700px) { .foot :is(a, p) { padding: 10px 0; } }

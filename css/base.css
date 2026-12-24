@@ -1,33 +1,29 @@
 @font-face {
-  font-family: "Mona Sans";
-  src: url("../assets/fonts/mona-sans.woff2") format("woff2");
-  font-weight: 200 900;
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-display: swap;
 }
 
-/* Der Himmel: --day beim Laden, nach unten wird es Abend (--dusk). */
 :root {
   color-scheme: light;
   --ground: #ffffff;
-  --day: linear-gradient(#ffffff 0 42%, #eef3fa 66%, #fbe6d8 90%, #f7cdb4);
-  --ink: #161b2b;
-  --accent: #b4431f;
-  --bird: #1c2338;
-  --soft: color-mix(in srgb, var(--ink) 72%, transparent);
-  --line: color-mix(in srgb, var(--ink) 24%, transparent);
+  --ink: #18202e;
+  --accent: #c42f1a;
+  --soft: color-mix(in srgb, var(--ink) 74%, transparent);
+  --line: color-mix(in srgb, var(--ink) 26%, transparent);
   --mark: color-mix(in srgb, var(--ink) 7%, transparent);
-  --edge: clamp(20px, 4vw, 72px);
+  --edge: clamp(28px, 5vw, 96px); /* auf dem Handy läuft hier der Weg */
   --gap: clamp(24px, 4vw, 72px);
-  --air: clamp(120px, 17vw, 280px);
+  --air: clamp(150px, 19vw, 320px);
   --out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground: #080c17;
-  --day: linear-gradient(#080c17 0 42%, #0d1629 66%, #18233a 82%, #3f2f33);
-  --ink: #edf0f7;
-  --accent: #ffb27a;
-  --bird: #dfe6f5;
+  --ground: #0f1623;
+  --ink: #eceff6;
+  --accent: #ff8a5c;
 }
 
 *, ::before, ::after { box-sizing: border-box; }
@@ -38,15 +34,16 @@ html {
 }
 body {
   margin: 0;
-  background: var(--ground) var(--day);
+  position: relative;
+  background: var(--ground);
   color: var(--ink);
-  font: 400 clamp(17px, 13px + 0.28vw, 20px)/1.6 "Mona Sans", system-ui, sans-serif;
+  font: 400 clamp(17px, 13px + 0.28vw, 20px)/1.6 Archivo, system-ui, sans-serif;
   overflow-x: clip;
 }
 h1, h2, h3, h4, p, ul, ol, dl, dd, pre { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { font-weight: 300; line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
-h2 { font-size: clamp(36px, 5vw, 84px); }
+h1, h2, h3 { font-weight: 640; font-stretch: 112%; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: clamp(34px, 4.3vw, 76px); }
 code, kbd { font-family: inherit; font-size: inherit; }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
@@ -56,12 +53,6 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 ::selection { background: var(--ink); color: var(--ground); }
 
-/* Die Vögel fliegen hinter allem, ihre Farbe steht hier (js/modules/sky.js). */
-.flock { position: fixed; inset: 0 0 auto; z-index: -1; width: 100%; height: 100lvh; color: var(--bird); pointer-events: none; }
-/* Hintergrund eines einzelnen Abschnitts (js/modules/scene.js) */
-.scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--bird); pointer-events: none; }
-/* Solange eine Linie schwingt, zeichnet js/modules/sky.js sie. */
-.swings { border-top-color: transparent !important; }
 .fine { font-size: 15px; line-height: 1.55; color: var(--soft); }
 
 .skip { position: absolute; left: var(--edge); top: -60px; z-index: 20; padding: 10px 16px; background: var(--ink); color: var(--ground); }
@@ -70,7 +61,7 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 .button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
   border: 1px solid var(--ink); border-radius: 999px;
-  font: 500 15px/1 "Mona Sans", sans-serif; text-decoration: none;
+  font: 500 15px/1 Archivo, sans-serif; text-decoration: none;
   transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--out);
 }
 .button:active { transform: scale(0.97); }

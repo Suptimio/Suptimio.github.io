@@ -1,9 +1,8 @@
 import { copy, printCv } from "./modules/actions.js";
 import demo from "./modules/demo.js";
+import map from "./modules/map.js";
 import pause from "./modules/pause.js";
-import scene from "./modules/scene.js";
 import search from "./modules/search.js";
-import sky from "./modules/sky.js";
 import theme from "./modules/theme.js";
 
 // Welches Modul zu welchem Element gehört. Neues Verhalten: Datei in modules/ anlegen und hier eintragen.
@@ -14,11 +13,10 @@ const MODULES = {
   "[data-copy]": copy,
   "[data-print]": printCv,
   "#suche": search,
-  "#himmel": sky,
-  "[data-scene]": scene,
+  "#landkarte": map,
 };
-// Die Schrift muss vor dem Himmel da sein, die Vögel landen auf ihren Buchstaben.
-await document.fonts.load("300 1em 'Mona Sans'").catch(() => { /* dann mit Ersatzschrift */ });
+// Die Schrift muss vor der Karte da sein, aus ihren Buchstaben wird das Gebirge.
+await document.fonts.load("700 1em Archivo").catch(() => { /* dann mit Ersatzschrift */ });
 for (const [selector, start] of Object.entries(MODULES)) {
   document.querySelectorAll(selector).forEach((el) => start(el));
 }

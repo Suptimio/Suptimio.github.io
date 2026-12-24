@@ -1,13 +1,16 @@
-/* Oben Himmel, darunter der Name, darunter eine Leitung mit dem Text */
-.hero { display: grid; grid-template-rows: minmax(200px, 1fr) auto auto; min-height: 100svh; padding: 72px var(--edge) 84px; }
-.hero h1 { display: flex; flex-wrap: wrap; gap: 0 0.24em; margin-left: -0.05em; font-size: clamp(64px, 15.5vw, 330px); font-weight: 250; line-height: 0.98; letter-spacing: -0.055em; }
-.hero-text { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 20px var(--gap); margin-top: clamp(28px, 3.4vw, 56px); padding-top: 22px; border-top: 1px solid var(--line); }
-.hero .lead { font-size: clamp(20px, 1.75vw, 28px); line-height: 1.35; letter-spacing: -0.012em; text-wrap: balance; }
+/* Oben der Name als Gebirge, darunter im Tal der Text */
+.hero { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 100svh; padding: 84px var(--edge) 96px; }
+.hero h1 { align-self: center; display: grid; justify-items: start; margin-left: -0.05em; font-size: min(15.6vw, 33svh); font-weight: 800; font-stretch: 125%; line-height: 0.94; letter-spacing: -0.035em; }
+/* Sobald die Karte steht, stehen die Buchstaben als Berge da. */
+@media screen { .mapped .hero h1 { color: transparent; } }
+.start { position: absolute; grid-area: 1 / 1 / 2 / 2; right: 7%; bottom: 8%; }
+.hero-text { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 20px var(--gap); margin-top: 48px; }
+.hero .lead { font-size: clamp(20px, 1.7vw, 27px); font-weight: 560; line-height: 1.32; letter-spacing: -0.012em; text-wrap: balance; }
 @media screen and (max-width: 900px) {
   .hero-text { grid-template-columns: 1fr 1fr; }
   .hero .lead { grid-column: 1 / -1; }
 }
 @media screen and (max-width: 700px) {
-  .hero h1 { font-size: 23.5vw; line-height: 0.92; }
+  .hero h1 { font-size: 17.2vw; }
   .hero-text { grid-template-columns: 1fr; }
 }

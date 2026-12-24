@@ -33,7 +33,7 @@ const SHOTS = [
   kite("kite-wissen.webp", "#/knowledge"),
   website("dark"),
   website("light"),
-  { id: "share.png", path: "index.html", size: { width: 1200, height: 630, deviceScaleFactor: 1 }, wait: 5000, after: ['document.querySelector(".tools").hidden = true'] },
+  { id: "share.jpg", path: "index.html", size: { width: 1200, height: 630, deviceScaleFactor: 1 }, wait: 5000, after: ['document.querySelector(".tools").hidden = true'] },
 ];
 const ONLY = process.argv.slice(2);
 
@@ -105,7 +105,7 @@ async function main() {
         await send("Runtime.evaluate", { expression });
         await sleep(1500);
       }
-      const result = await send("Page.captureScreenshot", shot.id.endsWith(".png") ? { format: "png" } : { format: "webp", quality: 82 });
+      const result = await send("Page.captureScreenshot", shot.id.endsWith(".jpg") ? { format: "jpeg", quality: 84 } : { format: "webp", quality: 82 });
       if (!result.result?.data) throw new Error(`Screenshot fehlgeschlagen: ${shot.id}`);
       const file = join(OUT, shot.id);
       await writeFile(file, Buffer.from(result.result.data, "base64"));

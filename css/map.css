@@ -1,0 +1,48 @@
+/* Farben der Landkarte, gelesen von js/modules/map.js. Die Geländefarben stehen in js/map/relief.js. */
+.map {
+  --map-contour: #ab7f56; --map-water: #4c96b8; --map-tree: #7fa67d; --map-leaf: #a3c39c; --map-house: #49505f; --map-lit: ;
+  --map-trail: #d2321a; --map-rail: #2a3040; --map-halo: #ffffff; --map-shade: #2c3a58;
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+}
+:root[data-theme="dark"] .map {
+  --map-contour: #53698c; --map-water: #2f78a4; --map-tree: #1f4540; --map-leaf: #2f6257; --map-house: #3d4a63; --map-lit: #ffd27d;
+  --map-trail: #ff7a4d; --map-rail: #93a2bd; --map-halo: #0f1623; --map-shade: #000308;
+}
+.map-sheet > div { position: absolute; left: 0; width: 100%; height: 480px; overflow: hidden; }
+.map canvas { position: absolute; top: 0; left: 0; }
+.map-life i { position: absolute; left: 0; top: 0; will-change: transform; }
+.hiker { width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: var(--map-trail); border: 4px solid var(--map-halo); box-shadow: 0 0 0 2px var(--map-trail); }
+.wagon { width: 18px; height: 8px; margin: -4px -9px; border-radius: 2px; background: var(--map-trail); outline: 1.5px solid var(--map-halo); }
+.wagon.engine { background: var(--map-rail); }
+/* Boot: Rumpf von oben, dahinter das Kielwasser */
+.boat { width: 20px; height: 8px; margin: -4px -10px; border-radius: 30% 100% 100% 30% / 50%; background: #fff; box-shadow: 0 2px 3px rgb(20 40 70 / 0.35); }
+.boat::before { content: ""; position: absolute; right: 100%; top: 0; width: 34px; height: 8px; background: linear-gradient(to left, rgb(255 255 255 / 0.75), transparent); clip-path: polygon(100% 35%, 0 0, 0 100%, 100% 65%); }
+
+h2[data-flat] { width: fit-content; }
+@media screen and (max-width: 700px) { .hiker { width: 18px; height: 18px; margin: -9px; } }
+
+/* Wo Wege, Orte und Quelle liegen, steht als leeres Element im Abschnitt. */
+[data-stop], [data-town], [data-spring] { display: block; }
+[data-stop], [data-spring] { width: 1px; height: 1px; }
+
+.land { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--gap); padding: 0 var(--edge); margin-top: calc(var(--air) * 0.7); }
+.land-text { display: grid; justify-items: start; gap: 24px; }
+.land-text > p { max-width: 34em; }
+.land-view { position: relative; min-height: 420px; }
+.land-view > i { position: absolute; }
+.spring { right: 10%; top: 4%; }
+.village { left: 22%; top: 42%; width: 52%; height: 42%; }
+.stop-a { left: 38%; top: 16%; }
+.stop-b { left: 50%; top: 66%; }
+.layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 32px; }
+.layers button { display: grid; grid-template-columns: 40px 1fr; gap: 0 14px; align-content: start; padding: 10px 0; text-align: left; }
+.layers i { position: relative; width: 40px; height: 22px; border: 1.5px solid var(--ink); border-radius: 99px; background: var(--ground); }
+.layers i::before { content: ""; position: absolute; left: 3px; top: 2.5px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); opacity: 0.4; transition: transform 200ms var(--out), opacity 200ms ease; }
+.layers [aria-checked="true"] i::before { transform: translateX(17px); opacity: 1; }
+.layers b { font-weight: 600; line-height: 22px; }
+.layers small { grid-column: 2; font-size: 15px; line-height: 1.45; color: var(--soft); }
+@media screen and (max-width: 1100px) { .layers { grid-template-columns: minmax(0, 1fr); } }
+@media screen and (max-width: 820px) {
+  .land { grid-template-columns: minmax(0, 1fr); }
+  .land-view { min-height: 88vw; }
+}
