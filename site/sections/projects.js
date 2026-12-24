@@ -1,4 +1,5 @@
 import { html } from "../html.js";
+import { view } from "../view.js";
 
 const image = (shot, className) => html`<img class="${className}" src="assets/${shot.src}" width="${shot.width}" height="${shot.height}" alt="${shot.alt}" draggable="false" loading="lazy">`;
 
@@ -16,9 +17,8 @@ const commits = (list) => html`
       <h4>Letzte Commits</h4>
       <ol class="commits">${list.map(({ message, date, url }) => html`<li><time datetime="${date}">${date.slice(0, 10).split("-").reverse().join(".")}</time><a href="${url}" lang="en">${message}</a></li>`)}</ol>`;
 
-const project = (recent) => (p) => html`
+const project = (recent, finds) => (p) => html`${p.view ? view(p.view, p.stratum, finds) : ""}
   <article class="project" id="${p.id}" aria-labelledby="${p.id}-titel">
-    <div class="project-land"><i data-stop></i><i class="town" data-town></i><i data-stop></i></div>
     <div class="project-text" data-flat>
       <h3 id="${p.id}-titel">${p.title}</h3>
       <p class="lead">${p.lead}</p>
@@ -33,8 +33,9 @@ const project = (recent) => (p) => html`
     </div>
   </article>`;
 
-export const projectList = ({ projects, recent }) => html`
+export const projectList = ({ projects, recent, finds }) => html`
   <section class="projects" id="projekte" aria-labelledby="projekte-titel">
-    <h2 id="projekte-titel" data-flat>Vier Projekte liegen am Weg, alle kannst du starten</h2>
-    ${projects.map(project(recent))}
+    ${view("roots", "erde", finds)}
+    <h2 id="projekte-titel" data-flat>Unter der Oberfläche liegen vier Projekte, alle kannst du starten</h2>
+    ${projects.map(project(recent, finds))}
   </section>`;

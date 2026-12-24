@@ -3,7 +3,8 @@ import { html } from "../html.js";
 // Bleibt beim Scrollen stehen, unten rechts
 export const tools = () => html`
   <div class="tools" role="group" aria-label="Werkzeuge">
-    <output class="tools-height" data-altitude aria-label="Höhe auf der Karte" title="So hoch bist du gerade"></output>
+    <span class="tools-log" data-log aria-hidden="true"></span>
+    <span class="tools-depth" data-depth title="So hoch oder tief bist du gerade" aria-hidden="true"></span>
     <button type="button" data-open-search aria-label="Suchen" title="Suchen (Strg K)" hidden>
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.25"/><path d="m12.5 12.5 4 4"/></svg>
     </button>

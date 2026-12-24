@@ -1,4 +1,5 @@
 // Ein Projekt je Eintrag. Neues Projekt: Eintrag ergänzen, Bilder nach assets/ legen, "npm run build".
+// view, stratum: Szene davor und Schicht, die dort beginnt (site/view.js).
 // repo: Name bei GitHub, dann stehen die letzten Commits dabei. shots: Bilder in assets/. demo: läuft auf der Seite im abgeschotteten iframe.
 const POPUPS = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
 
@@ -29,6 +30,7 @@ export const projects = [
   },
   {
     id: "kite",
+    view: "ants", stratum: "sand",
     title: "KITE",
     lead: "Unfaire Gespräche üben, bevor sie wirklich stattfinden.",
     text: "Gründerinnen spielen Gespräche mit der Bank, der Presse oder den eigenen Eltern durch. Sie wählen Antworten, lernen diskriminierende Muster zu erkennen und bekommen am Schluss eine Auswertung. Die App gab es schon in Unity, im Software-Engineering-Labor haben wir sie fürs Web von Grund auf neu gebaut.",
@@ -55,6 +57,7 @@ export const projects = [
   },
   {
     id: "blackout",
+    view: "metro", stratum: "lehm",
     title: "Blackout",
     lead: "Ein Sonnensturm hat das Internet ausgeschaltet. Du bist ein Datenpaket und machst es wieder an.",
     text: "Der Cyberspace ist eine Stadt ohne Strom, und jeder Stadtteil hat sein eigenes Problem: Hebel am Generator, die Binärzahlen sind, ein verschlüsseltes Archiv, ein Netz mit ausgefallenen Knoten. Vorwissen brauchst du keines. Eine Runde dauert 30 bis 45 Minuten, ab etwa 12 Jahren, allein oder zu viert.",
@@ -78,14 +81,15 @@ export const projects = [
   },
   {
     id: "website",
+    view: "relics", stratum: "ton",
     title: "Diese Website",
     lead: "Man kann sie in sich selbst öffnen. Und darin noch einmal.",
-    text: "Projekte, Werdegang, Suche und der Lebenslauf zum Drucken kommen aus denselben kleinen Dateien. Ändere ich dort eine Zeile, stimmt sie überall. Es gibt kein Framework und keine Pakete, auch die Landkarte dahinter ist selbst geschrieben.",
+    text: "Projekte, Werdegang, Suche und der Lebenslauf zum Drucken kommen aus denselben kleinen Dateien. Ändere ich dort eine Zeile, stimmt sie überall. Es gibt kein Framework und keine Pakete, auch die Welt dahinter ist selbst geschrieben, aus kleinen Szenen, die über Wetter und Ereignisse zusammenhängen.",
     from: "2026-12",
     facts: [
       ["Rolle", "Eigenes Projekt, gebaut mit KI-Agenten"],
       ["Technik", "JavaScript-Module, Canvas, View Transitions, Node.js"],
-      ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Suche und das Gelände der Karte"],
+      ["Prüfung", "Ein Test baut die Seite und prüft Verweise, Suche, Ameisen, Seile und die Ketten der Ereignisse"],
     ],
     demo: { label: "Website in der Website öffnen", src: "index.html", sandbox: `${POPUPS} allow-modals`, allow: "clipboard-write", nested: true },
     shots: [

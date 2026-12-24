@@ -35,7 +35,10 @@ export function createSearch(entries) {
   };
 }
 
-export function entriesFrom({ projects, stations, skills, automations, layers }, period) {
+// In welchem Abschnitt die Fundstücke einer Szene liegen
+const FINDS = { roots: "projekte", ants: "kite", metro: "blackout", relics: "website", machine: "automatisierung", cave: "ueber", deep: "kenntnisse", vents: "kontakt" };
+
+export function entriesFrom({ projects, stations, skills, automations, triggers, finds }, period) {
   const names = Object.fromEntries([...projects, ...stations].map((x) => [x.id, x.title]));
   return [
     ...projects.map((p) => ({ group: "Projekt", title: p.title, detail: p.lead, keywords: `${p.text} ${p.facts.flat().join(" ")} ${p.keywords}`, target: p.id })),
@@ -44,7 +47,7 @@ export function entriesFrom({ projects, stations, skills, automations, layers },
       group: "Kenntnis", title: item.name, detail: item.in ? item.in.map((id) => names[id]).join(", ") : group, keywords: `${group} ${item.keywords ?? ""}`, target: "kenntnisse",
     }))),
     ...automations.map((a) => ({ group: "Automatisierung", title: a.when, detail: a.what, keywords: names[a.project], target: "automatisierung" })),
-    { group: "Landkarte", title: "Neue Landschaft", detail: "Dieselbe Seite in einem anderen Land", keywords: "Karte Hintergrund Zufall Seed Algorithmus Simulation", target: "karte" },
-    ...layers.map((l) => ({ group: "Landkarte", title: l.title, detail: l.how, keywords: `Karte Hintergrund Algorithmus ${l.keywords}`, target: "karte" })),
+    ...triggers.map((x) => ({ group: "Welt", title: x.title, detail: x.how, keywords: `Hintergrund Simulation Ereignis ${x.keywords}`, target: "zusammenhang" })),
+    ...finds.map((f) => ({ group: "Fundstück", title: f.year, detail: f.text, keywords: "Geschichte Informatik", target: FINDS[f.scene] })),
   ];
 }

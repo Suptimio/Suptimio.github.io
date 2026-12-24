@@ -1,29 +1,28 @@
 @font-face {
-  font-family: "Archivo";
-  src: url("../assets/fonts/archivo.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-family: Recursive;
+  src: url("../assets/fonts/recursive.woff2") format("woff2");
+  font-weight: 300 1000;
   font-display: swap;
 }
 
 :root {
   color-scheme: light;
   --ground: #ffffff;
-  --ink: #18202e;
-  --accent: #c42f1a;
-  --soft: color-mix(in srgb, var(--ink) 74%, transparent);
+  --ink: #1b1938;
+  --accent: #3a46a0;
+  --soft: color-mix(in srgb, var(--ink) 82%, transparent);
   --line: color-mix(in srgb, var(--ink) 26%, transparent);
   --mark: color-mix(in srgb, var(--ink) 7%, transparent);
-  --edge: clamp(28px, 5vw, 96px); /* auf dem Handy läuft hier der Weg */
+  --edge: clamp(34px, 7vw, 128px); /* rechts fährt hier der Aufzug, links läuft die Wasserleitung */
   --gap: clamp(24px, 4vw, 72px);
-  --air: clamp(150px, 19vw, 320px);
+  --air: clamp(110px, 13vw, 220px);
   --out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground: #0f1623;
-  --ink: #eceff6;
-  --accent: #ff8a5c;
+  --ground: #12132b;
+  --ink: #f3efe4;
+  --accent: #ffb68f;
 }
 
 *, ::before, ::after { box-sizing: border-box; }
@@ -37,13 +36,13 @@ body {
   position: relative;
   background: var(--ground);
   color: var(--ink);
-  font: 400 clamp(17px, 13px + 0.28vw, 20px)/1.6 Archivo, system-ui, sans-serif;
+  font: 400 clamp(17px, 13px + 0.28vw, 20px)/1.6 Recursive, system-ui, sans-serif;
   overflow-x: clip;
 }
 h1, h2, h3, h4, p, ul, ol, dl, dd, pre { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { font-weight: 640; font-stretch: 112%; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
-h2 { font-size: clamp(34px, 4.3vw, 76px); }
+h1, h2, h3 { font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
+h2 { width: fit-content; max-width: 15em; font-size: clamp(32px, 4vw, 68px); }
 code, kbd { font-family: inherit; font-size: inherit; }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
@@ -61,7 +60,7 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, 
 .button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
   border: 1px solid var(--ink); border-radius: 999px;
-  font: 500 15px/1 Archivo, sans-serif; text-decoration: none;
+  font: 500 15px/1 Recursive, sans-serif; text-decoration: none;
   transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--out);
 }
 .button:active { transform: scale(0.97); }

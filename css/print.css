@@ -3,7 +3,7 @@
   @page { size: A4; margin: 14mm 15mm; }
   :root, :root[data-theme] { color-scheme: light; --ground: #fff; --ink: #000; --edge: 0px; --soft: #444; }
   body { font-size: 10pt; line-height: 1.4; }
-  .map, .bar, .tools, .land, .projects, .auto, .foot, .search, .skip, .contact h2, .fine, [data-stop], [data-town], .ways button { display: none !important; }
+  .world, .bar, .tools, .tie, .view, .projects, .auto, .foot, .search, .skip, .contact h2, .contact-text > p:not(:has(.mail, a)), .fine, .contact button { display: none !important; }
   main { display: flex; flex-direction: column; }
   p { text-wrap: wrap !important; }
   .about, .contact { order: 1; }
@@ -11,9 +11,10 @@
   .hero h1 { display: block; font-size: 26pt; font-weight: 700; line-height: 1.1; color: #000; }
   .hero-text { display: grid; grid-template-columns: 1fr; gap: 1mm; margin: 2mm 0 0; padding: 0; border: 0; }
   .hero .lead { font-size: 10pt; letter-spacing: 0; }
-  .path, .know, .about { display: block; margin: 0; }
+  .path, .know, .about { display: block; margin: 0; padding: 0; }
+  .stations li { margin: 0 !important; }
   .path h2, .know h2 { margin: 6mm 0 1.5mm; width: auto; font-size: 13pt; font-weight: 600; letter-spacing: 0; }
-  /* Auf Papier fehlt die Karte, dort sollen die Überschriften sachlich sein. */
+  /* Auf Papier fehlt die Welt, dort sollen die Überschriften sachlich sein. */
   :is(.path, .know) h2 { font-size: 0; }
   :is(.path, .know) h2::after { font-size: 13pt; content: "Werdegang"; }
   .know h2::after { content: "Kenntnisse"; }
@@ -26,8 +27,7 @@
   .skills :is(dt, dd) { font-size: 10pt; line-height: 1.4; }
   .about-text { display: block; max-width: none; margin-top: 6mm; }
   .about-text p { margin-top: 1mm; font-size: 10pt; font-weight: 400; line-height: 1.45; letter-spacing: 0; max-width: none; }
-  .contact { margin: 6mm 0 0; padding: 0; }
-  .sea { display: block; min-height: 0; padding: 0; }
+  .contact { display: block; min-height: 0; margin: 6mm 0 0; padding: 0; }
   .contact-text { display: flex; flex-wrap: wrap; gap: 1mm 8mm; align-items: baseline; }
   .mail { font-size: 11pt; font-weight: 600; letter-spacing: 0; }
   .ways { gap: 1mm 8mm; }

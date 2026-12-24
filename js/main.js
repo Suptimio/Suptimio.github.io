@@ -1,9 +1,9 @@
 import { copy, printCv } from "./modules/actions.js";
 import demo from "./modules/demo.js";
-import map from "./modules/map.js";
 import pause from "./modules/pause.js";
 import search from "./modules/search.js";
 import theme from "./modules/theme.js";
+import world from "./modules/world.js";
 
 // Welches Modul zu welchem Element gehört. Neues Verhalten: Datei in modules/ anlegen und hier eintragen.
 const MODULES = {
@@ -13,10 +13,10 @@ const MODULES = {
   "[data-copy]": copy,
   "[data-print]": printCv,
   "#suche": search,
-  "#landkarte": map,
+  "#welt": world,
 };
-// Die Schrift muss vor der Karte da sein, aus ihren Buchstaben wird das Gebirge.
-await document.fonts.load("700 1em Archivo").catch(() => { /* dann mit Ersatzschrift */ });
+// Die Schrift muss vor der Welt da sein, auf ihren Buchstaben landen die Vögel.
+await document.fonts.load("800 1em Recursive").catch(() => { /* dann mit Ersatzschrift */ });
 for (const [selector, start] of Object.entries(MODULES)) {
   document.querySelectorAll(selector).forEach((el) => start(el));
 }

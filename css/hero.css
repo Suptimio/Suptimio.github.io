@@ -1,16 +1,13 @@
-/* Oben der Name als Gebirge, darunter im Tal der Text */
-.hero { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 100svh; padding: 84px var(--edge) 96px; }
-.hero h1 { align-self: center; display: grid; justify-items: start; margin-left: -0.05em; font-size: min(15.6vw, 33svh); font-weight: 800; font-stretch: 125%; line-height: 0.94; letter-spacing: -0.035em; }
-/* Sobald die Karte steht, stehen die Buchstaben als Berge da. */
-@media screen { .mapped .hero h1 { color: transparent; } }
-.start { position: absolute; grid-area: 1 / 1 / 2 / 2; right: 7%; bottom: 8%; }
-.hero-text { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 20px var(--gap); margin-top: 48px; }
-.hero .lead { font-size: clamp(20px, 1.7vw, 27px); font-weight: 560; line-height: 1.32; letter-spacing: -0.012em; text-wrap: balance; }
+/* Oben der Name, auf dem die Vögel landen, darunter wer hier wohnt */
+.hero { display: grid; grid-template-rows: 1fr auto; min-height: 100svh; padding: 96px var(--edge) 72px; }
+.hero h1 { align-self: center; display: grid; justify-items: start; margin-left: -0.04em; font-size: min(14.6vw, 31svh); font-weight: 900; line-height: 0.98; letter-spacing: -0.06em; }
+.hero-text { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 20px var(--gap); margin-top: 40px; }
+.hero .lead { font-size: clamp(20px, 1.6vw, 26px); font-weight: 640; line-height: 1.34; letter-spacing: -0.02em; text-wrap: balance; }
 @media screen and (max-width: 900px) {
   .hero-text { grid-template-columns: 1fr 1fr; }
   .hero .lead { grid-column: 1 / -1; }
 }
 @media screen and (max-width: 700px) {
-  .hero h1 { font-size: 17.2vw; }
+  .hero h1 { font-size: 18.4vw; }
   .hero-text { grid-template-columns: 1fr; }
 }

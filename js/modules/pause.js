@@ -1,6 +1,6 @@
 import { still } from "../lib/motion.js";
 
-// Wer im System weniger Bewegung eingestellt hat, bekommt ein Standbild und kann die Karte selbst starten.
+// Wer im System weniger Bewegung eingestellt hat, bekommt ein Standbild und kann die Bewegung selbst starten.
 let stopped = still.matches;
 export const paused = () => stopped;
 
