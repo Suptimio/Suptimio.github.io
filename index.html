@@ -17,6 +17,57 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <!-- Icons stehen hier statt in einer eigenen Datei: Auf ein externes <use> wartet Chromium im Hintergrund-Tab endlos (Ladekreis). -->
+  <svg hidden aria-hidden="true">
+    <defs>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.7 6.7 0 0 0 9.9 9.9z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+      <symbol id="i-skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l9 6.5-9 6.5z"/><path d="M18.5 5.5v13"/></symbol>
+      <symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.6 7l-.8 2a2.5 2.5 0 0 1-4.2.6L15 15H9l-1.6 1.6a2.5 2.5 0 0 1-4.2-.6l-.8-2A5 5 0 0 1 7 7z"/><path d="M8 10v3M6.5 11.5h3"/><circle cx="15.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="12.5" r=".6" fill="currentColor"/></symbol>
+      <symbol id="i-blocks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="6" rx="1.2"/><rect x="3.5" y="14.5" width="6" height="6" rx="1.2" fill="currentColor"/><rect x="9.5" y="14.5" width="5" height="6" rx="1.2" fill="currentColor"/><rect x="14.5" y="14.5" width="6" height="6" rx="1.2"/></symbol>
+      <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="15.5" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="15.5" width="6" height="6" rx="1.5"/><rect x="2.5" y="9" width="6" height="6" rx="1.5"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5H10"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M13 15h4"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7l-5 5 5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+      <symbol id="i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="5.5" r="2.2"/><circle cx="6.5" cy="18.5" r="2.2"/><circle cx="17.5" cy="8" r="2.2"/><path d="M6.5 7.7v8.6M17.5 10.2c0 4.3-6.5 3.6-10.3 6.4"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol>
+      <symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 4.5a2 2 0 1 1 4 0V6h4a1 1 0 0 1 1 1v4h-1.5a2 2 0 1 0 0 4H19v4a1 1 0 0 1-1 1h-4v-1.5a2 2 0 1 0-4 0V20H6a1 1 0 0 1-1-1v-4h1.5a2 2 0 1 0 0-4H5V7a1 1 0 0 1 1-1h4z"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10h11.5v4a5 5 0 0 1-5 5h-1.5a5 5 0 0 1-5-5z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.5 1.2 1.6 1.2 3.2M11.6 3.5c0 1.5 1.2 1.6 1.2 3.2M3.5 21.5h14"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l9 4.8-9 4.8-9-4.8z"/><path d="M3 12.6l9 4.8 9-4.8M3 16.4l9 4.8 9-4.8"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.5"/><path d="M20 3.5v5h-5"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8.5 4.6v8.8L12 21l-8.5-4.6V7.6z"/><path d="M3.5 7.6L12 12.2l8.5-4.6M12 12.2V21"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.5 2.5L4.5 14h7l-1 7.5 9-11.5h-7z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3s6.5 6.6 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.6 12 3 12 3z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M4.5 19.5h15"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" fill="currentColor"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" fill="currentColor"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+      <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.9 11.6a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7M10.5 11v5M13.5 11v5"/></symbol>
+      <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="5" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/><path d="M6.5 9v3.5a2 2 0 0 0 2 2h4M15.5 12.5l2 2-2 2"/><circle cx="17.5" cy="6.5" r="2.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5l4 4L8 20H4v-4z"/><path d="M13 7l4 4"/></symbol>
+    </defs>
+  </svg>
+
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
@@ -33,7 +84,7 @@
           <li class="nav__projects">
             <button class="nav__link nav__trigger" type="button" id="projects-trigger" aria-expanded="false" aria-controls="projects-menu" data-section="projekte">
               Projekte
-              <svg class="icon icon--sm nav__chevron" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg>
+              <svg class="icon icon--sm nav__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
             </button>
             <div class="mega" id="projects-menu" hidden>
             </div>
@@ -47,12 +98,12 @@
 
       <div class="toolbar__actions">
         <button class="icon-btn icon-btn--wide" type="button" id="palette-open" aria-label="Befehlspalette öffnen (Strg+K)" title="Befehle &amp; Suche (Strg+K)">
-          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
           <kbd class="kbd-hint">Strg K</kbd>
         </button>
         <button class="icon-btn" type="button" id="theme-toggle" aria-label="Zum hellen Design wechseln" title="Hell / Dunkel">
-          <svg class="icon theme-icon theme-icon--sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>
-          <svg class="icon theme-icon theme-icon--moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
+          <svg class="icon theme-icon theme-icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon theme-icon theme-icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
         <div class="picker">
           <button class="icon-btn" type="button" id="color-toggle" aria-expanded="false" aria-controls="color-panel" aria-label="Akzentfarbe wählen" title="Akzentfarbe">
@@ -77,8 +128,8 @@
           </div>
         </div>
         <button class="icon-btn toolbar__burger" type="button" id="burger" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
-          <svg class="icon icon--open" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg>
-          <svg class="icon icon--close" aria-hidden="true"><use href="assets/icons.svg#i-close"/></svg>
+          <svg class="icon icon--open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
         </button>
       </div>
     </nav>
@@ -97,7 +148,7 @@
         <div class="hero__cta">
           <a class="btn btn--primary" href="#projekte">
             Projekte ansehen
-            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </a>
           <a class="btn btn--ghost" href="#kontakt">Kontakt</a>
         </div>
@@ -106,7 +157,7 @@
       <div class="algo-dock" id="algo-dock" role="group" aria-label="Hintergrund-Animation">
         <span class="algo-dock__live" aria-hidden="true"></span>
         <button class="algo-dock__text" type="button" id="algo-menu-toggle" aria-expanded="false" aria-controls="algo-menu" title="Algorithmus auswählen">
-          <span class="algo-dock__label"><span id="algo-label">Algorithmus</span><svg class="icon icon--sm algo-dock__chevron" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></span>
+          <span class="algo-dock__label"><span id="algo-label">Algorithmus</span><svg class="icon icon--sm algo-dock__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span>
           <span class="algo-dock__stat mono" id="algo-stat"></span>
         </button>
         <div class="algo-menu" id="algo-menu" hidden>
@@ -114,27 +165,27 @@
           <ul></ul>
         </div>
         <button class="dock-btn" type="button" id="algo-pause" aria-label="Animation pausieren" title="Pause">
-          <svg class="icon icon--sm dock-icon--pause" aria-hidden="true"><use href="assets/icons.svg#i-pause"/></svg>
-          <svg class="icon icon--sm dock-icon--play" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg>
+          <svg class="icon icon--sm dock-icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="icon icon--sm dock-icon--play" aria-hidden="true"><use href="#i-play"/></svg>
         </button>
         <button class="dock-btn" type="button" id="algo-next" aria-label="Nächster Algorithmus" title="Nächster Algorithmus">
-          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-skip"/></svg>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-skip"/></svg>
         </button>
         <span class="algo-dock__sep" aria-hidden="true"></span>
         <button class="dock-btn dock-btn--label" type="button" id="algo-life" title="Game of Life selbst zeichnen">
-          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-grid"/></svg>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-grid"/></svg>
           <span>Life</span>
         </button>
         <button class="dock-btn dock-btn--label" type="button" id="algo-snake" title="Snake spielen">
-          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-gamepad"/></svg>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-gamepad"/></svg>
           <span>Snake</span>
         </button>
         <button class="dock-btn dock-btn--label" type="button" id="algo-blocks" title="Blockstapel spielen">
-          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-blocks"/></svg>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-blocks"/></svg>
           <span>Blöcke</span>
         </button>
         <button class="dock-btn dock-btn--label" type="button" id="algo-signal" title="Signalfolge spielen (Merkspiel)">
-          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-signal"/></svg>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-signal"/></svg>
           <span>Signal</span>
         </button>
       </div>
@@ -151,14 +202,14 @@
             <div class="game-hud__stats mono"><span>Gen <b id="life-gen">0</b></span><span>Zellen <b id="life-pop">0</b></span></div>
             <div class="life-panel__actions">
               <button class="dock-btn life-panel__play is-running" type="button" id="life-play" aria-pressed="true" aria-label="Pause (Leertaste)" title="Pause / weiter (Leertaste)">
-                <svg class="icon icon--sm life-icon--play" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg>
-                <svg class="icon icon--sm life-icon--pause" aria-hidden="true"><use href="assets/icons.svg#i-pause"/></svg>
+                <svg class="icon icon--sm life-icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+                <svg class="icon icon--sm life-icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
               </button>
               <button class="dock-btn" type="button" id="life-random" aria-label="Zufällig füllen (R)" title="Zufällig füllen (R)">
-                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-dice"/></svg>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-dice"/></svg>
               </button>
               <button class="dock-btn" type="button" id="life-clear" aria-label="Alles leeren (C)" title="Alles leeren (C)">
-                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-trash"/></svg>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-trash"/></svg>
               </button>
             </div>
           </div>
@@ -176,8 +227,8 @@
         </div>
         <div class="life-dock__row">
           <button class="life-bubble is-running" type="button" id="life-bubble" aria-expanded="true" aria-controls="life-panel" aria-label="Werkzeuge einfahren" title="Werkzeuge ein-/ausfahren">
-            <svg class="icon life-bubble__icon life-bubble__icon--tools" aria-hidden="true"><use href="assets/icons.svg#i-grid"/></svg>
-            <svg class="icon life-bubble__icon life-bubble__icon--close" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg>
+            <svg class="icon life-bubble__icon life-bubble__icon--tools" aria-hidden="true"><use href="#i-grid"/></svg>
+            <svg class="icon life-bubble__icon life-bubble__icon--close" aria-hidden="true"><use href="#i-chevron"/></svg>
           </button>
           <button class="life-held" type="button" id="life-held" title="Muster ablegen" hidden></button>
         </div>
@@ -267,7 +318,7 @@
           <article class="panel auto__pipeline reveal" aria-labelledby="pipeline-title">
             <div class="panel__head">
               <h3 class="panel__title" id="pipeline-title">
-                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-flow"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg>
                 So aktualisiert sich diese Seite
               </h3>
               <span class="panel__meta" id="pipeline-meta"></span>
@@ -278,7 +329,7 @@
             </div>
             <div class="pipeline__foot">
               <button class="btn btn--primary btn--sm" type="button" id="pipeline-run">
-                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-play"/></svg>
                 Pipeline abspielen
               </button>
               <span class="muted mono" id="pipeline-next"></span>
@@ -288,7 +339,7 @@
           <article class="panel auto__calc reveal" aria-labelledby="calc-title">
             <div class="panel__head">
               <h3 class="panel__title" id="calc-title">
-                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-clock"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
                 Lohnt sich das?
               </h3>
               <span class="panel__meta">gerechnet auf 5 Jahre</span>
@@ -301,7 +352,7 @@
         <article class="panel flow reveal" aria-labelledby="flow-title">
           <div class="panel__head">
             <h3 class="panel__title" id="flow-title">
-              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-branch"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg>
               Workflow: Rechnungseingang
             </h3>
             <span class="panel__meta">Beispiel · läuft nur in deinem Browser</span>
@@ -329,12 +380,12 @@
 
         <div class="features">
           <article class="feature reveal">
-            <svg class="icon icon--lg" aria-hidden="true"><use href="assets/icons.svg#i-box"/></svg>
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-box"/></svg>
             <h3>Demos in der Sandbox</h3>
             <p>Jede Projekt-Demo läuft in einem abgeschotteten <code>iframe</code> ohne Zugriff auf diese Seite.</p>
           </article>
           <article class="feature reveal">
-            <svg class="icon icon--lg" aria-hidden="true"><use href="assets/icons.svg#i-branch"/></svg>
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-branch"/></svg>
             <h3>GitHub-Snapshot</h3>
             <p>Eine GitHub Action holt alle 3 Stunden die öffentliche Aktivität und legt sie als JSON ab. Dein Browser spricht nicht mit der GitHub-API.</p>
           </article>
@@ -459,7 +510,7 @@
         </div>
         <h2 class="pd__title" id="pd-title"></h2>
         <button class="icon-btn pd__close" type="button" id="pd-close" aria-label="Schließen">
-          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-close"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
         </button>
       </header>
       <div class="pd__body">
@@ -470,13 +521,13 @@
             <span class="stage__url mono" id="stage-url"></span>
             <div class="stage__actions">
               <button class="dock-btn" type="button" id="stage-rebuild" aria-label="Neu bauen" title="Neu bauen">
-                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-refresh"/></svg>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-refresh"/></svg>
               </button>
               <button class="dock-btn" type="button" id="stage-full" aria-label="Vollbild" title="Vollbild">
-                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-expand"/></svg>
               </button>
               <a class="dock-btn" id="stage-newtab" href="#" target="_blank" rel="noopener" aria-label="In neuem Tab öffnen" title="In neuem Tab öffnen">
-                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons.svg#i-external"/></svg>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg>
               </a>
             </div>
           </div>
@@ -493,7 +544,7 @@
   <dialog class="palette" id="palette" aria-label="Befehlspalette">
     <div class="palette__box">
       <div class="palette__search">
-        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
         <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Wohin? Projekte, Theme, Snake …" spellcheck="false" autocomplete="off">
         <kbd>Esc</kbd>
       </div>

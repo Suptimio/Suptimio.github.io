@@ -1514,7 +1514,7 @@ export function initHero() {
   };
   const toolButtons = [
     h("button", { class: "life-tool", type: "button", dataset: { tool: "pen" }, onclick: () => selectTool("pen") },
-      svg("svg", { class: "life-tool__icon", "aria-hidden": "true" }, svg("use", { href: "assets/icons.svg#i-pen" })), "Stift"),
+      svg("svg", { class: "life-tool__icon", "aria-hidden": "true" }, svg("use", { href: "#i-pen" })), "Stift"),
     ...Object.entries(PATTERNS).map(([id, p]) => h("button", { class: "life-tool", type: "button", dataset: { tool: id }, onclick: () => selectTool(id) },
       glyph(p.cells), p.name)),
   ];
