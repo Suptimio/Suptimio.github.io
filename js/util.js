@@ -37,7 +37,7 @@ export function svg(tag, attrs = {}, ...children) {
 }
 
 export function icon(name, cls = "icon") {
-  return svg("svg", { class: cls, "aria-hidden": "true" }, svg("use", { href: `assets/icons.svg#i-${name}` }));
+  return svg("svg", { class: cls, "aria-hidden": "true" }, svg("use", { href: `#i-${name}` }));
 }
 
 export function text(value, tag = "span", cls = "") {
